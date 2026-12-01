@@ -11,21 +11,27 @@
       "genre": "أكشن RPG",
       "engine": "Unreal Engine 5",
       "status": "قيد التطوير",
-      "stage_note": "المرحلة 1 مكتملة (القوائم والواجهات)",
-      "progress": 40,
-      "version": "v0.4-alpha",
+      "stage_note": "Phase 2 - Part 1: اكتملت ترجمة المهام والشخصيات والمذكرات (جاري العمل على حوارات القصة)",
+      "progress": 60,
+      "version": "v0.6-alpha",
       "file_size": "1.41 MB",
       "updated_at": "2026-12-01",
       "cover": "covers/phantom-blade-zero.jpg",
       "cover_mode": "cover",
       "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/download/pbz-ar/PhantomBladeZero-Arabic-v0.4-alpha.zip",
-      "description": "تعريب احترافي للعبة الأكشن المنتظرة Phantom Blade Zero باللغة العربية الفصحى، مع دعم كامل للواجهات والخطوط العربية المخصصة لمحرك Unreal Engine 5.",
+      "description": "تعريب احترافي للعبة الأكشن المنتظرة Phantom Blade Zero باللغة العربية الفصحى، مع دعم كامل للواجهات والخطوط العربية المخصصة لمحرك Unreal Engine 5. اكتملت ترجمة القوائم والواجهات ونصوص المهام والشخصيات والمذكرات (Phase 2 - Part 1)، ويستمر العمل حالياً على حوارات القصة.",
       "features": [
         "تعريب القوائم الرئيسية وإعدادات اللعبة بالكامل.",
+        "اكتملت ترجمة نصوص المهام والشخصيات والمذكرات (Phase 2 - Part 1).",
         "دمج خط عربي عالي الدقة متوافق مع واجهة Unreal Engine 5.",
         "ضبط الهوامش والاتجاه من اليمين إلى اليسار (RTL) دون تداخل."
       ],
       "changelog": [
+        {
+          "version": "v0.6-alpha",
+          "date": "2026-12-01",
+          "notes": "Phase 2 - Part 1: إتمام ترجمة نصوص المهام والشخصيات والمذكرات واستمرار العمل على حوارات القصة."
+        },
         {
           "version": "v0.4-alpha",
           "date": "2026-12-01",
