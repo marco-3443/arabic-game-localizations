@@ -184,7 +184,7 @@ def main() -> None:
             "updated_at": str(date.today()),
             "cover": cover_rel,
             "cover_mode": cover_mode,
-            "download_url": f"https://github.com/{repo}/releases/tag/{tag}" if repo else "#",
+            "download_url": "",
             "description": f"تعريب احترافي للعبة {title_en} بإشراف wessam alghamdy63.",
             "features": [
                 "تعريب احترافي متكامل للنصوص والقوائم.",

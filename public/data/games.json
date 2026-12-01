@@ -18,7 +18,7 @@
       "updated_at": "2026-12-01",
       "cover": "covers/phantom-blade-zero.jpg",
       "cover_mode": "cover",
-      "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/tag/pbz-ar",
+      "download_url": "",
       "description": "تعريب احترافي للعبة الأكشن المنتظرة Phantom Blade Zero باللغة العربية الفصحى، مع دعم كامل للواجهات والخطوط العربية المخصصة لمحرك Unreal Engine 5.",
       "features": [
         "تعريب القوائم الرئيسية وإعدادات اللعبة بالكامل.",
@@ -50,7 +50,7 @@
       "updated_at": "2026-12-01",
       "cover": "covers/phoenix-wright-trilogy.jpg",
       "cover_mode": "cover",
-      "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/tag/pw-trilogy-ar",
+      "download_url": "",
       "description": "تعريب كامل لثلاثية المحامي Phoenix Wright يشمل جميع القضايا والحوارات وسجل الأدلة والقوائم بلغة عربية فصحى متقنة.",
       "features": [
         "تعريب 100% لجميع حوارات الأجزاء الثلاثة وسجل الأدلة.",
@@ -82,7 +82,7 @@
       "updated_at": "2026-12-01",
       "cover": "covers/oneshot.jpg",
       "cover_mode": "cover",
-      "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/tag/oneshot-ar",
+      "download_url": "",
       "description": "تعريب كامل للعبة OneShot يشمل الحوارات والألغاز التفاعلية ورسائل النظام مع خطوط عربية متوافقة مع محرك اللعبة.",
       "features": [
         "تعريب كافة النصوص والحوارات والألغاز التفاعلية.",
@@ -113,7 +113,7 @@
       "updated_at": "2026-12-01",
       "cover": "covers/changed.jpg",
       "cover_mode": "cover",
-      "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/tag/changed-ar",
+      "download_url": "",
       "description": "تعريب كامل لنصوص وقوائم ومذكرات لعبة Changed مع ضبط الهوامش ومنع تداخل النصوص العربية داخل مربعات الحوار.",
       "features": [
         "تعريب 100% للقوائم والحوارات والمذكرات.",
@@ -144,7 +144,7 @@
       "updated_at": "2026-12-01",
       "cover": "covers/atlauncher.png",
       "cover_mode": "contain",
-      "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/tag/atlauncher-ar",
+      "download_url": "",
       "description": "تعريب كامل لواجهة مشغّل ATLauncher وقوائم إدارة الحزم والإعدادات لتسهيل استخدامه باللغة العربية.",
       "features": [
         "تعريب كافة قوائم المشغّل وإعدادات الجافا والحزم.",

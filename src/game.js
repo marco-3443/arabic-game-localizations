@@ -151,14 +151,25 @@ function renderGamePage(game) {
             </div>
           </dl>
 
-          <a
-            href="${escapeHtml(game.download_url || '#')}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="block w-full text-center py-3.5 px-5 rounded-xl text-base font-extrabold bg-gradient-to-r from-amber-500 to-amber-400 text-obsidian hover:brightness-110 transition shadow-lg shadow-amber-500/20"
-          >
-            تحميل التعريب الآن
-          </a>
+          ${
+            game.download_url && game.download_url.trim() !== '' && game.download_url !== '#'
+              ? `<a
+                  href="${escapeHtml(game.download_url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="block w-full text-center py-3.5 px-5 rounded-xl text-base font-extrabold bg-gradient-to-r from-amber-500 to-amber-400 text-obsidian hover:brightness-110 transition shadow-lg shadow-amber-500/20"
+                >
+                  تحميل التعريب مباشر
+                </a>`
+              : `<button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  class="block w-full text-center py-3.5 px-5 rounded-xl text-sm font-bold bg-slate-800/80 text-slate-400 border border-slate-700 cursor-not-allowed opacity-80"
+                >
+                  قريباً — بانتظار رفع الملف
+                </button>`
+          }
 
           <p class="text-[11px] text-slate-500 text-center">
             بإشراف: <strong class="text-slate-300">wessam alghamdy63</strong> • وسم: <code class="text-sky-300">${escapeHtml(game.release_tag)}</code>
