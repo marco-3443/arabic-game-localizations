@@ -12,6 +12,7 @@ export default defineConfig({
         game: resolve(__dirname, 'game.html'),
         auth: resolve(__dirname, 'auth.html'),
         reports: resolve(__dirname, 'reports.html'),
+        tickets: resolve(__dirname, 'tickets.html'),
         admin: resolve(__dirname, 'admin.html'),
       },
       output: {

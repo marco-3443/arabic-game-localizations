@@ -10,15 +10,45 @@ export function escapeHtml(value) {
     .replace(/"/g, '&quot;');
 }
 
+async function countOpenTickets(user, admin) {
+  if (!user) return 0;
+  try {
+    let query = supabase.from('reports').select('id, status, admin_reply');
+    if (!admin) {
+      query = query.eq('user_id', user.id);
+    }
+    const { data: reports } = await query;
+    if (!reports || reports.length === 0) return 0;
+
+    const active = reports.filter((r) => r.status !== 'مغلق');
+    if (admin) return active.length;
+
+    const ids = active.map((r) => r.id);
+    const { data: msgs } = await supabase
+      .from('report_messages')
+      .select('report_id, is_admin')
+      .in('report_id', ids)
+      .eq('is_admin', true);
+
+    const repliedIds = new Set((msgs || []).map((m) => m.report_id));
+    return active.filter((r) => Boolean(r.admin_reply) || repliedIds.has(r.id)).length;
+  } catch {
+    return 0;
+  }
+}
+
 export async function initNavbarAuth(containerId = 'navActions') {
   const host = document.getElementById(containerId);
   if (!host) return null;
 
-  const render = (user) => {
+  const render = async (user) => {
     const admin = isAdminUser(user);
     const reportsHref = `${BASE}reports.html`;
+    const ticketsHref = `${BASE}tickets.html`;
     const authHref = `${BASE}auth.html`;
     const adminHref = `${BASE}admin.html`;
+
+    const ticketCount = user ? await countOpenTickets(user, admin) : 0;
 
     host.innerHTML = `
       <a
@@ -27,6 +57,21 @@ export async function initNavbarAuth(containerId = 'navActions') {
       >
         الإبلاغ عن مشكلة
       </a>
+      ${
+        user
+          ? `<a
+              href="${ticketsHref}"
+              class="px-3 py-2 rounded-xl bg-sky-400/10 hover:bg-sky-400/20 border border-sky-400/35 text-xs sm:text-sm font-bold text-sky-300 transition flex items-center gap-1.5"
+            >
+              <span>تذاكري</span>
+              ${
+                ticketCount > 0
+                  ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-400 text-obsidian leading-none">${ticketCount}</span>`
+                  : ''
+              }
+            </a>`
+          : ''
+      }
       ${
         admin
           ? `<a
@@ -43,7 +88,7 @@ export async function initNavbarAuth(containerId = 'navActions') {
           ? `<div class="flex items-center gap-2">
               <a
                 href="${authHref}"
-                class="px-3 py-2 rounded-xl bg-sky-400/10 border border-sky-400/30 text-xs font-bold text-sky-300 hover:bg-sky-400/20 transition max-w-[160px] truncate"
+                class="px-3 py-2 rounded-xl bg-card border border-slate-700 text-xs font-bold text-slate-200 hover:border-sky-400/40 transition max-w-[150px] truncate"
                 title="${escapeHtml(user.email)}"
               >
                 ${admin ? '👑 ' : ''}${escapeHtml(user.email)}
@@ -75,10 +120,10 @@ export async function initNavbarAuth(containerId = 'navActions') {
   };
 
   const { data } = await supabase.auth.getUser();
-  render(data?.user ?? null);
+  await render(data?.user ?? null);
 
   supabase.auth.onAuthStateChange((_event, session) => {
-    render(session?.user ?? null);
+    void render(session?.user ?? null);
   });
 
   return data?.user ?? null;
