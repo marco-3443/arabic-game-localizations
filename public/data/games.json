@@ -19,6 +19,7 @@
       "cover": "covers/phantom-blade-zero.jpg",
       "cover_mode": "cover",
       "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/download/pbz-ar/PhantomBladeZero-Arabic-v0.75-alpha.zip",
+      "sha256": "eb57700559b6dff81c965a86c8bb17d6b33e4bd848b8272d696d00b105ac568e",
       "description": "تعريب احترافي للعبة الأكشن المنتظرة Phantom Blade Zero باللغة العربية الفصحى، مع دعم كامل للواجهات والخطوط العربية المخصصة لمحرك Unreal Engine 5. اكتملت ترجمة القوائم والواجهات ونصوص المهام والشخصيات والمذكرات (Phase 2 - Part 1)، ويستمر العمل حالياً على حوارات القصة.",
       "features": [
         "تعريب القوائم الرئيسية وإعدادات اللعبة بالكامل.",
@@ -67,6 +68,7 @@
       "cover": "covers/phoenix-wright-trilogy.jpg",
       "cover_mode": "cover",
       "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/download/pw-trilogy-ar/PhoenixWrightTrilogy-Arabic-v1.0.zip",
+      "sha256": "fdf884c5764a0b830cd642869b75025bd3bd58647bfa48ad279f1da9059acc32",
       "description": "تعريب كامل لثلاثية المحامي Phoenix Wright يشمل جميع القضايا والحوارات وسجل الأدلة والقوائم بلغة عربية فصحى متقنة.",
       "features": [
         "تعريب 100% لجميع حوارات الأجزاء الثلاثة وسجل الأدلة.",
@@ -103,6 +105,7 @@
       "cover": "covers/oneshot.jpg",
       "cover_mode": "cover",
       "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/download/oneshot-ar/OneShot-Arabic-v1.0.zip",
+      "sha256": "b7367e5899a531fff4c458ee8e58728caffce5afd7605cc629f869f21eedaeae",
       "description": "تعريب كامل للعبة OneShot يشمل الحوارات والألغاز التفاعلية ورسائل النظام مع خطوط عربية متوافقة مع محرك اللعبة.",
       "features": [
         "تعريب كافة النصوص والحوارات والألغاز التفاعلية.",
@@ -139,6 +142,7 @@
       "cover": "covers/changed.jpg",
       "cover_mode": "cover",
       "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/download/changed-ar/Changed-Arabic-v1.0.zip",
+      "sha256": "77581c7b4ae94a1a5ab53f6e10164a7cc8ca647cdf485adbde1cbc94b1a80717",
       "description": "تعريب كامل لنصوص وقوائم ومذكرات لعبة Changed مع ضبط الهوامش ومنع تداخل النصوص العربية داخل مربعات الحوار.",
       "features": [
         "تعريب 100% للقوائم والحوارات والمذكرات.",

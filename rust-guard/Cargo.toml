@@ -1,0 +1,5 @@
+[package]
+name = "rust_guard"
+version = "0.1.0"
+edition = "2021"
+description = "Security CLI for arabic-game-localizations: secret scanner, SHA-256 checksum generator, link verifier, and backup"

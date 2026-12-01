@@ -27,10 +27,17 @@ jobs:
           node-version: 20
           cache: npm
 
+      - name: Setup Rust & wasm32 target
+        run: |
+          rustup target add wasm32-unknown-unknown
+
+      - name: Run Rust Guard security audit
+        run: cargo run --manifest-path rust-guard/Cargo.toml -- --check-only
+
       - name: Install dependencies
         run: npm ci
 
-      - name: Build Vite site
+      - name: Build Rust Wasm & Vite site
         run: npm run build
 
       - name: Setup Pages

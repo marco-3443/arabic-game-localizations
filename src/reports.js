@@ -3,6 +3,12 @@ import { supabase } from './supabaseClient.js';
 import { escapeHtml, initNavbarAuth } from './authNav.js';
 import { initFooter } from './footer.js';
 import { fetchMessagesGrouped } from './reportChat.js';
+import {
+  initSecurityWasm,
+  wasmCheckRateLimit,
+  wasmSanitizeFilename,
+  wasmSanitizeText,
+} from './securityWasm.js';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -40,11 +46,19 @@ function showFeedback(msg, isError = false) {
 
 function addFiles(fileList) {
   let added = false;
+  const allowedTypes = new Set(['image/png', 'image/jpeg', 'image/webp']);
+  const maxBytes = 5 * 1024 * 1024;
   for (const file of fileList) {
-    if (file.type.startsWith('image/')) {
-      queuedFiles.push(file);
-      added = true;
+    if (!allowedTypes.has(file.type)) {
+      showFeedback('يُسمح فقط برفع صور PNG أو JPEG أو WEBP.', true);
+      continue;
     }
+    if (file.size > maxBytes) {
+      showFeedback('الحد الأقصى لحجم الصورة الواحدة هو 5 ميجابايت.', true);
+      continue;
+    }
+    queuedFiles.push(file);
+    added = true;
   }
   if (added) {
     dropZone.classList.remove('border-red-500');
@@ -221,6 +235,13 @@ reportForm.addEventListener('submit', async (e) => {
     return;
   }
 
+  const remainingMs = wasmCheckRateLimit(30000);
+  if (remainingMs > 0) {
+    const secs = Math.ceil(remainingMs / 1000);
+    showFeedback(`يرجى الانتظار ${secs} ثانية قبل إرسال بلاغ جديد (حماية من الإغراق).`, true);
+    return;
+  }
+
   reportSubmitBtn.disabled = true;
   reportSubmitBtn.textContent = 'جاري رفع الصور وإرسال البلاغ...';
 
@@ -228,7 +249,8 @@ reportForm.addEventListener('submit', async (e) => {
     const uploadedUrls = [];
     for (let i = 0; i < queuedFiles.length; i++) {
       const file = queuedFiles[i];
-      const ext = file.name.includes('.') ? file.name.split('.').pop() : 'png';
+      const safeName = wasmSanitizeFilename(file.name);
+      const ext = safeName.includes('.') ? safeName.split('.').pop() : 'png';
       const path = `${currentUser.id}/${Date.now()}-${i}.${ext}`;
       const { error: upErr } = await supabase.storage
         .from('report-images')
@@ -239,13 +261,15 @@ reportForm.addEventListener('submit', async (e) => {
     }
 
     const gameId = reportGame.value;
+    const cleanTitle = wasmSanitizeText(reportTitle.value.trim());
+    const cleanDesc = wasmSanitizeText(reportDesc.value.trim());
     const { error: insErr } = await supabase.from('reports').insert({
       user_id: currentUser.id,
       user_email: currentUser.email,
       game_id: gameId,
       game_title: gamesMap.get(gameId) || gameId,
-      title: reportTitle.value.trim(),
-      description: reportDesc.value.trim(),
+      title: cleanTitle,
+      description: cleanDesc,
       image_urls: uploadedUrls,
       status: 'قيد المراجعة',
     });
@@ -267,6 +291,7 @@ reportForm.addEventListener('submit', async (e) => {
 
 async function init() {
   initFooter();
+  await initSecurityWasm();
   currentUser = await initNavbarAuth();
   await loadGames();
 

@@ -1,6 +1,7 @@
 import './style.css';
 import { initNavbarAuth } from './authNav.js';
 import { initFooter } from './footer.js';
+import { initSecurityWasm, isWasmActive, wasmVerifyGameEntry } from './securityWasm.js';
 
 const BASE = import.meta.env.BASE_URL;
 const root = document.getElementById('gamePageRoot');
@@ -101,7 +102,24 @@ function renderGamePage(game) {
     : '';
 
   const hasDownload = Boolean(game.download_url && game.download_url.trim() !== '' && game.download_url !== '#');
-  const downloadCtaHtml = hasDownload
+  const integrityOk = wasmVerifyGameEntry(game.download_url, game.sha256);
+  const wasmReady = isWasmActive();
+  const shaBoxHtml = game.sha256
+    ? `<div class="rounded-xl bg-[#060911] border border-emerald-400/45 p-3 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs sm:text-sm font-black text-emerald-300">🛡️ موثق بـ Rust Wasm + SHA-256</span>
+          <button id="copyShaBtn" type="button" class="px-2 py-0.5 rounded bg-[#0f1626] hover:bg-[#1e293b] text-xs font-bold text-white border border-[#1e293b] cursor-pointer shrink-0">
+            📋 نسخ البصمة
+          </button>
+        </div>
+        <code id="gameShaCode" dir="ltr" class="block text-[11px] sm:text-xs font-bold text-slate-200 break-all select-all">${escapeHtml(game.sha256)}</code>
+        <div class="text-xs font-bold ${integrityOk ? 'text-emerald-300' : 'text-red-300'}">
+          ${integrityOk ? `✓ تم التحقق من سلامة الرابط والبصمة (${wasmReady ? 'Rust Wasm' : 'Fallback'})` : '⚠ تعذر التحقق من تطابق الرابط'}
+        </div>
+      </div>`
+    : '';
+
+  const downloadCtaHtml = hasDownload && integrityOk
     ? `<a
         href="${escapeHtml(game.download_url)}"
         target="_blank"
@@ -116,7 +134,7 @@ function renderGamePage(game) {
         disabled
         class="w-full py-3.5 px-5 rounded-xl text-base font-extrabold bg-[#060911] text-slate-300 border border-[#1e293b] cursor-not-allowed"
       >
-        قريباً — بانتظار رفع الملف
+        ${hasDownload ? '⚠ تم حجب الرابط لعدم اجتياز التحقق الأمني' : 'قريباً — بانتظار رفع الملف'}
       </button>`;
 
   const reportHref = `${BASE}reports.html?game=${encodeURIComponent(game.id)}`;
@@ -195,7 +213,9 @@ function renderGamePage(game) {
         <!-- Left Sticky Sidebar: Download, Tech Info, Updates Alert, Actions -->
         <aside class="lg:col-span-4 space-y-4 lg:sticky lg:top-20">
           <div class="surface-card rounded-2xl p-5 space-y-4 border-[#38bdf8]/40">
+            <!-- Big Gold Download Button -->
             ${downloadCtaHtml}
+            ${shaBoxHtml}
 
             <div class="space-y-3">
               <div>
@@ -280,11 +300,27 @@ function renderGamePage(game) {
       }
     });
   }
+
+  const copyShaBtn = document.getElementById('copyShaBtn');
+  if (copyShaBtn && game.sha256) {
+    copyShaBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(game.sha256);
+        copyShaBtn.textContent = '✓ تم النسخ!';
+        setTimeout(() => {
+          copyShaBtn.textContent = '📋 نسخ البصمة';
+        }, 2000);
+      } catch {
+        // Ignore clipboard errors
+      }
+    });
+  }
 }
 
 async function init() {
   void initNavbarAuth();
   initFooter();
+  await initSecurityWasm();
   const params = new URLSearchParams(window.location.search);
   const id = params.get('id');
   if (!id) {

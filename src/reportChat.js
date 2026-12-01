@@ -1,5 +1,6 @@
 import { supabase } from './supabaseClient.js';
 import { escapeHtml } from './authNav.js';
+import { wasmSanitizeFilename, wasmSanitizeText } from './securityWasm.js';
 
 export async function fetchMessagesGrouped(reportIds) {
   const map = new Map();
@@ -233,7 +234,8 @@ export function mountTicketChat({
       const uploadedUrls = [];
       for (let i = 0; i < pendingFiles.length; i++) {
         const f = pendingFiles[i];
-        const ext = f.name.includes('.') ? f.name.split('.').pop() : 'png';
+        const safeName = wasmSanitizeFilename(f.name);
+        const ext = safeName.includes('.') ? safeName.split('.').pop() : 'png';
         const path = `${currentUser.id}/chat-${report.id}-${Date.now()}-${i}.${ext}`;
         const { error: upErr } = await supabase.storage
           .from('report-images')
@@ -243,12 +245,13 @@ export function mountTicketChat({
         uploadedUrls.push(pub.publicUrl);
       }
 
+      const cleanMessage = wasmSanitizeText(message);
       const { error: insErr } = await supabase.from('report_messages').insert({
         report_id: report.id,
         user_id: currentUser.id,
         sender_email: currentUser.email,
         is_admin: isAdminView,
-        message,
+        message: cleanMessage,
         image_urls: uploadedUrls,
       });
       if (insErr) throw insErr;
