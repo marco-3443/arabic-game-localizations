@@ -1,178 +1,157 @@
 (() => {
-  const grid = document.getElementById('gamesGrid');
-  const emptyState = document.getElementById('emptyState');
+  const gamesGrid = document.getElementById('gamesGrid');
   const searchInput = document.getElementById('searchInput');
-  const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
-
-  const countAll = document.getElementById('countAll');
-  const countCompleted = document.getElementById('countCompleted');
-  const countProgress = document.getElementById('countProgress');
+  const filterPills = document.getElementById('filterPills');
+  const statTotal = document.getElementById('statTotal');
+  const statCompleted = document.getElementById('statCompleted');
+  const statInProgress = document.getElementById('statInProgress');
+  const yearNow = document.getElementById('yearNow');
 
   const modal = document.getElementById('gameModal');
-  const modalClose = document.getElementById('modalClose');
+  const modalCloseBtn = document.getElementById('modalCloseBtn');
+  const modalCloseFooter = document.getElementById('modalCloseFooter');
   const modalCover = document.getElementById('modalCover');
-  const modalBadge = document.getElementById('modalBadge');
+  const modalStatus = document.getElementById('modalStatus');
   const modalTitle = document.getElementById('modalTitle');
-  const modalSubtitle = document.getElementById('modalSubtitle');
-  const modalEngine = document.getElementById('modalEngine');
+  const modalTitleEn = document.getElementById('modalTitleEn');
   const modalVersion = document.getElementById('modalVersion');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalEngine = document.getElementById('modalEngine');
+  const modalProgress = document.getElementById('modalProgress');
   const modalSize = document.getElementById('modalSize');
-  const modalPlatform = document.getElementById('modalPlatform');
-  const modalDescription = document.getElementById('modalDescription');
-  const modalFeatures = document.getElementById('modalFeatures');
+  const modalUpdated = document.getElementById('modalUpdated');
   const modalSteps = document.getElementById('modalSteps');
   const modalDownloadBtn = document.getElementById('modalDownloadBtn');
-  const modalDownloadLabel = document.getElementById('modalDownloadLabel');
-  const modalDownloadHint = document.getElementById('modalDownloadHint');
+
+  if (yearNow) {
+    yearNow.textContent = String(new Date().getFullYear());
+  }
 
   let allGames = [];
   let activeFilter = 'all';
   let searchQuery = '';
 
-  function createEl(tag, className, textContent) {
-    const el = document.createElement(tag);
-    if (className) el.className = className;
-    if (textContent !== undefined) el.textContent = textContent;
-    return el;
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
-  function updateCounts() {
-    countAll.textContent = String(allGames.length);
-    countCompleted.textContent = String(allGames.filter((g) => g.status === 'completed').length);
-    countProgress.textContent = String(allGames.filter((g) => g.status !== 'completed').length);
-  }
-
-  function getFilteredGames() {
-    const q = searchQuery.trim().toLowerCase();
-    return allGames.filter((game) => {
-      const matchesFilter =
-        activeFilter === 'all' ||
-        (activeFilter === 'completed' && game.status === 'completed') ||
-        (activeFilter === 'in_progress' && game.status !== 'completed');
-
-      if (!matchesFilter) return false;
-      if (!q) return true;
-
-      return (
-        game.titleAr.toLowerCase().includes(q) ||
-        game.titleEn.toLowerCase().includes(q) ||
-        game.engine.toLowerCase().includes(q)
-      );
-    });
+  function updateStats(games) {
+    const total = games.length;
+    const completed = games.filter((g) => g.status === 'مكتمل').length;
+    const wip = games.filter((g) => g.status === 'قيد التطوير').length;
+    statTotal.textContent = String(total);
+    statCompleted.textContent = String(completed);
+    statInProgress.textContent = String(wip);
   }
 
   function openModal(game) {
     modalCover.src = game.cover;
-    modalCover.alt = game.titleEn;
+    modalCover.alt = game.title_en;
+    modalStatus.textContent = game.status;
+    modalStatus.className = `modal-badge ${
+      game.status === 'مكتمل' ? 'status-complete' : 'status-wip'
+    }`;
+    modalTitle.textContent = game.title_ar;
+    modalTitleEn.textContent = `${game.title_en} • ${game.release_tag}`;
+    modalVersion.textContent = game.version || 'v1.0';
+    modalDesc.textContent = game.description || '';
+    modalEngine.textContent = `${game.engine || '-'} (${game.type || 'لعبة'})`;
+    modalProgress.textContent = `${game.progress}% — ${game.stage_note || ''}`;
+    modalSize.textContent = game.file_size || 'غير محدد';
+    modalUpdated.textContent = game.updated_at || '-';
 
-    modalBadge.className = `status-badge ${game.status === 'completed' ? 'completed' : 'in_progress'}`;
-    modalBadge.textContent = game.statusLabel;
+    modalSteps.innerHTML = '';
+    (game.install_steps || []).forEach((step) => {
+      const li = document.createElement('li');
+      li.textContent = step;
+      modalSteps.appendChild(li);
+    });
 
-    modalTitle.textContent = game.titleAr;
-    modalSubtitle.textContent = game.titleEn;
-    modalEngine.textContent = game.engine;
-    modalVersion.textContent = game.version;
-    modalSize.textContent = game.fileSize;
-    modalPlatform.textContent = game.platform;
-    modalDescription.textContent = game.description;
-
-    modalFeatures.replaceChildren(
-      ...game.features.map((feat) => createEl('li', '', feat))
-    );
-    modalSteps.replaceChildren(
-      ...game.installSteps.map((step) => createEl('li', '', step))
-    );
-
-    const hasRealUrl = game.downloadUrl && game.downloadUrl !== '#';
-    modalDownloadBtn.href = hasRealUrl ? game.downloadUrl : '#';
-    modalDownloadBtn.classList.toggle('is-placeholder', !hasRealUrl);
-    modalDownloadLabel.textContent = hasRealUrl
-      ? 'تحميل التعريب مجاناً'
-      : 'رابط التحميل قيد الإضافة (GitHub Release)';
-
-    if (hasRealUrl) {
-      modalDownloadBtn.setAttribute('target', '_blank');
-      modalDownloadHint.classList.add('hidden');
-      modalDownloadBtn.onclick = null;
-    } else {
-      modalDownloadBtn.removeAttribute('target');
-      modalDownloadHint.textContent = 'أضف رابط GitHub Release في حقل downloadUrl داخل games.json لتفعيل التحميل المباشر.';
-      modalDownloadHint.classList.remove('hidden');
-      modalDownloadBtn.onclick = (e) => {
-        e.preventDefault();
-      };
-    }
-
-    modal.classList.remove('hidden');
+    modalDownloadBtn.href = game.download_url || '#';
+    modal.hidden = false;
     document.body.style.overflow = 'hidden';
   }
 
   function closeModal() {
-    modal.classList.add('hidden');
+    modal.hidden = true;
     document.body.style.overflow = '';
   }
 
   function renderGames() {
-    const filtered = getFilteredGames();
-    grid.replaceChildren();
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = allGames.filter((g) => {
+      const matchesStatus = activeFilter === 'all' || g.status === activeFilter;
+      if (!matchesStatus) return false;
+      if (!q) return true;
+      const haystack = [
+        g.title_ar,
+        g.title_en,
+        g.engine,
+        g.genre,
+        g.type,
+        g.release_tag,
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    });
 
     if (filtered.length === 0) {
-      emptyState.classList.remove('hidden');
+      gamesGrid.innerHTML =
+        '<div class="empty-state">لا توجد نتائج مطابقة لبحثك حالياً.</div>';
       return;
     }
 
-    emptyState.classList.add('hidden');
+    gamesGrid.innerHTML = filtered
+      .map((game) => {
+        const isComplete = game.status === 'مكتمل';
+        const statusClass = isComplete ? 'status-complete' : 'status-wip';
+        return `
+          <article class="game-card" data-id="${escapeHtml(game.id)}" tabindex="0">
+            <div class="card-cover">
+              <img src="${escapeHtml(game.cover)}" alt="${escapeHtml(game.title_en)}" loading="lazy" />
+              <span class="status-badge ${statusClass}">${escapeHtml(game.status)}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <div>
+                  <h3 class="card-title">${escapeHtml(game.title_ar)}</h3>
+                  <div class="card-title-en">${escapeHtml(game.title_en)}</div>
+                </div>
+                <span class="version-chip">${escapeHtml(game.version)}</span>
+              </div>
+              <div class="card-meta">
+                <span>${escapeHtml(game.type || 'لعبة')}</span>
+                <span>${escapeHtml(game.engine || '')}</span>
+                <span>${escapeHtml(game.file_size || '')}</span>
+              </div>
+              <div class="progress-wrap">
+                <div class="progress-head">
+                  <span>${escapeHtml(game.stage_note || game.status)}</span>
+                  <strong>${Number(game.progress)}%</strong>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: ${Number(game.progress)}%"></div>
+                </div>
+              </div>
+              <div class="card-footer">
+                <span>آخر تحديث: ${escapeHtml(game.updated_at)}</span>
+                <span class="card-action">التفاصيل والتحميل ←</span>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
 
-    filtered.forEach((game) => {
-      const card = createEl('article', 'game-card');
-      card.tabIndex = 0;
-
-      const coverWrap = createEl('div', 'card-cover-wrap');
-      const img = createEl('img', 'card-cover');
-      img.src = game.cover;
-      img.alt = game.titleEn;
-      img.loading = 'lazy';
-
-      const badgeOverlay = createEl('div', 'card-badge-overlay');
-      const badge = createEl(
-        'span',
-        `status-badge ${game.status === 'completed' ? 'completed' : 'in_progress'}`,
-        game.statusLabel
-      );
-      badgeOverlay.appendChild(badge);
-      coverWrap.append(img, badgeOverlay);
-
-      const body = createEl('div', 'card-body');
-      const titles = createEl('div', 'card-titles');
-      titles.append(
-        createEl('h2', '', game.titleAr),
-        createEl('div', 'card-title-en', game.titleEn)
-      );
-
-      const progressWrap = createEl('div', 'progress-wrap');
-      const progressHeader = createEl('div', 'progress-header');
-      progressHeader.append(
-        createEl('span', '', 'نسبة الإنجاز'),
-        createEl('strong', '', `${game.progress}%`)
-      );
-      const track = createEl('div', 'progress-track');
-      const fill = createEl(
-        'div',
-        `progress-fill ${game.status === 'completed' ? 'completed' : ''}`
-      );
-      fill.style.width = `${Math.max(0, Math.min(100, game.progress))}%`;
-      track.appendChild(fill);
-      progressWrap.append(progressHeader, track);
-
-      const meta = createEl('div', 'card-meta');
-      meta.append(
-        createEl('span', '', `الحجم: ${game.fileSize}`),
-        createEl('span', '', `الإصدار: ${game.version}`)
-      );
-
-      const btn = createEl('button', 'card-action-btn', 'التفاصيل والتحميل');
-      btn.type = 'button';
-
+    gamesGrid.querySelectorAll('.game-card').forEach((card) => {
+      const id = card.getAttribute('data-id');
+      const game = allGames.find((g) => g.id === id);
+      if (!game) return;
       card.addEventListener('click', () => openModal(game));
       card.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -180,25 +159,21 @@
           openModal(game);
         }
       });
-
-      body.append(titles, progressWrap, meta, btn);
-      card.append(coverWrap, body);
-      grid.appendChild(card);
     });
   }
 
   async function init() {
     try {
-      const response = await fetch('games.json', { cache: 'no-store' });
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-      allGames = await response.json();
-      updateCounts();
+      const res = await fetch('games.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      allGames = Array.isArray(data.games) ? data.games : [];
+      updateStats(allGames);
       renderGames();
     } catch (err) {
-      console.error('Failed to load games.json:', err);
-      emptyState.classList.remove('hidden');
+      gamesGrid.innerHTML = `<div class="empty-state">تعذر تحميل بيانات التعريبات (${escapeHtml(
+        err.message
+      )}).</div>`;
     }
   }
 
@@ -207,23 +182,22 @@
     renderGames();
   });
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeFilter = btn.dataset.filter || 'all';
-      renderGames();
-    });
+  filterPills.addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    filterPills.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.getAttribute('data-filter') || 'all';
+    renderGames();
   });
 
-  modalClose.addEventListener('click', closeModal);
+  modalCloseBtn.addEventListener('click', closeModal);
+  modalCloseFooter.addEventListener('click', closeModal);
   modal.addEventListener('click', (e) => {
     if (e.target === modal) closeModal();
   });
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-      closeModal();
-    }
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
   });
 
   init();

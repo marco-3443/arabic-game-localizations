@@ -1,84 +1,124 @@
-[
-  {
-    "id": "phantom-blade-zero",
-    "titleEn": "Phantom Blade Zero",
-    "titleAr": "فانتوم بليد زيرو",
-    "cover": "assets/covers/phantom-blade-zero.svg",
-    "status": "in_progress",
-    "statusLabel": "المرحلة 1 مكتملة - القوائم والعتاد",
-    "progress": 40,
-    "engine": "Unreal Engine 5",
-    "platform": "PC (Windows)",
-    "version": "v0.4.0-beta",
-    "fileSize": "18.4 MB",
-    "releaseDate": "2026-12-01",
-    "downloadUrl": "#",
-    "description": "تعريب احترافي للعبة الأكشن والقتال Phantom Blade Zero. المرحلة الأولى تغطي تعريب جميع القوائم الرئيسية، شاشات العتاد والمهارات، والإعدادات مع دعم كامل لخط عربي مقروء ومتناسق مع هوية اللعبة.",
-    "features": [
-      "دعم كامل للخط العربي واتجاه العرض RTL داخل الواجهات",
-      "تعريب القوائم، العتاد، الأسلحة، وشرح المهارات",
-      "متوافق مع محرك Unreal Engine 5 دون تعديل ملفات اللعبة الأساسية",
-      "ملف ~mods جاهز للإزالة أو التحديث في أي وقت"
-    ],
-    "installSteps": [
-      "حمّل ملف التعريب المضغوط وفك الضغط عنه للحصول على مجلد أو ملف .pak.",
-      "افتح مجلد تثبيت اللعبة الرئيسي ثم انتقل إلى المسار: ProjectPBZ\\Content\\Paks\\~mods (أنشئ مجلد ~mods إذا لم يكن موجوداً).",
-      "انسخ ملفات التعريب داخل مجلد ~mods.",
-      "شغّل اللعبة واستمتع بالتعريب مباشرة."
-    ]
-  },
-  {
-    "id": "oneshot",
-    "titleEn": "OneShot",
-    "titleAr": "وان شوت",
-    "cover": "assets/covers/oneshot.svg",
-    "status": "completed",
-    "statusLabel": "مكتمل 100%",
-    "progress": 100,
-    "engine": "RPG Maker / ModShot",
-    "platform": "PC (Windows)",
-    "version": "v1.2.0",
-    "fileSize": "12.8 MB",
-    "releaseDate": "2026-11-15",
-    "downloadUrl": "#",
-    "description": "تعريب كامل وشامل للعبة الألغاز والمغامرة القصصية OneShot، يشمل كافة الحوارات، الألغاز، نوافذ النظام التفاعلية، والقوائم بأسلوب عربي فصيح يحافظ على روح اللعبة.",
-    "features": [
-      "تعريب 100% من الحوارات والسيناريو والنهايات",
-      "تعريب القوائم والواجهات والأدوات بالكامل",
-      "معالجة النصوص العربية وربط الحروف بشكل سليم",
-      "توافق كامل مع آخر إصدار من اللعبة على Steam"
-    ],
-    "installSteps": [
-      "قم بتحميل حزمة التعريب وفك الضغط عنها.",
-      "انسخ الملفات الناتجة إلى مجلد اللعبة الرئيسي ووافق على الاستبدال عند الطلب.",
-      "شغّل اللعبة وتأكد من ضبط اللغة على العربية من الإعدادات إذا لزم الأمر."
-    ]
-  },
-  {
-    "id": "changed",
-    "titleEn": "Changed",
-    "titleAr": "تشيينجد",
-    "cover": "assets/covers/changed.svg",
-    "status": "completed",
-    "statusLabel": "مكتمل 100%",
-    "progress": 100,
-    "engine": "RPG Maker VX Ace",
-    "platform": "PC (Windows)",
-    "version": "v1.1.0",
-    "fileSize": "9.6 MB",
-    "releaseDate": "2026-10-28",
-    "downloadUrl": "#",
-    "description": "تعريب كامل للعبة Changed يشمل جميع النصوص، الملاحظات، القوائم، وشاشات البداية والنهاية مع إعادة ضبط الهوامش ومنع تداخل النصوص العربية.",
-    "features": [
-      "تعريب شامل لجميع الحوارات والملاحظات داخل المختبر",
-      "ضبط الهوامش والأسطر لمنع قص أو تداخل الحروف",
-      "خط عربي واضح ومريح للعين في القراءة",
-      "تركيب مباشر وسريع في مجلد اللعبة"
-    ],
-    "installSteps": [
-      "حمّل ملف التعريب وفك الضغط عن المحتويات.",
-      "انسخ مجلد Data والملفات المرفقة إلى مجلد اللعبة الرئيسي.",
-      "وافق على استبدال الملفات، ثم شغّل اللعبة."
-    ]
-  }
-]
+{
+  "site_title": "تعريبات وسام | Arabic Game Localizations",
+  "author": "wessam alghamdy63",
+  "repo": "marco-3443/arabic-game-localizations",
+  "games": [
+    {
+      "id": "phantom-blade-zero",
+      "release_tag": "pbz-ar",
+      "title_ar": "فانتوم بليد زيرو",
+      "title_en": "Phantom Blade Zero",
+      "type": "لعبة",
+      "genre": "أكشن RPG",
+      "engine": "Unreal Engine 5",
+      "status": "قيد التطوير",
+      "stage_note": "المرحلة 1 مكتملة (القوائم والواجهات)",
+      "progress": 40,
+      "version": "v0.4-alpha",
+      "file_size": "قريباً",
+      "updated_at": "2026-12-01",
+      "cover": "assets/covers/phantom-blade-zero.svg",
+      "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/tag/pbz-ar",
+      "description": "تعريب احترافي للعبة الأكشن المنتظرة Phantom Blade Zero، يشمل تعريب القوائم والواجهات والخطوط العربية المخصصة مع دعم كامل للاتجاه من اليمين إلى اليسار.",
+      "install_steps": [
+        "حمّل ملف التعريب المضغوط (.zip أو .pak) عند توفره.",
+        "انتقل إلى مجلد اللعبة الرئيسي ثم إلى المسار: Content/Paks/~mods.",
+        "انسخ ملف التعريب (.pak) داخل مجلد ~mods (أنشئه إذا لم يكن موجوداً).",
+        "شغّل اللعبة واختر اللغة العربية من الإعدادات."
+      ]
+    },
+    {
+      "id": "phoenix-wright-trilogy",
+      "release_tag": "pw-trilogy-ar",
+      "title_ar": "فينيكس رايت: ثلاثية المحامي",
+      "title_en": "Phoenix Wright: Ace Attorney Trilogy",
+      "type": "لعبة",
+      "genre": "رواية بصرية / تحقيق",
+      "engine": "Unity / Custom",
+      "status": "مكتمل",
+      "stage_note": "التعريب الكامل + تدقيق الفصحى",
+      "progress": 100,
+      "version": "v1.0",
+      "file_size": "48.5 MB",
+      "updated_at": "2026-12-01",
+      "cover": "assets/covers/phoenix-wright-trilogy.svg",
+      "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/tag/pw-trilogy-ar",
+      "description": "تعريب كامل لثلاثية المحامي فينيكس رايت يشمل جميع القضايا والحوارات وسجل الأدلة والقوائم، مع الحفاظ على الطابع القانوني والدرامي للغة العربية الفصحى.",
+      "install_steps": [
+        "فك الضغط عن ملف التعريب الذي قمت بتحميله.",
+        "انسخ محتويات مجلد التعريب إلى مجلد تثبيت اللعبة الرئيسي ووافق على الاستبدال.",
+        "تأكد من إغلاق اللعبة قبل تطبيق الملفات.",
+        "شغّل اللعبة واستمتع بالتعريب الكامل."
+      ]
+    },
+    {
+      "id": "oneshot",
+      "release_tag": "oneshot-ar",
+      "title_ar": "ون شوت",
+      "title_en": "OneShot",
+      "type": "لعبة",
+      "genre": "مغامرة / ألغاز",
+      "engine": "RPG Maker / MKXP",
+      "status": "مكتمل",
+      "stage_note": "مكتمل 100% مع دعم الألغاز",
+      "progress": 100,
+      "version": "v1.0",
+      "file_size": "24.2 MB",
+      "updated_at": "2026-12-01",
+      "cover": "assets/covers/oneshot.svg",
+      "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/tag/oneshot-ar",
+      "description": "تعريب كامل للعبة OneShot يشمل الحوارات والألغاز التفاعلية ورسائل النظام مع خطوط عربية متوافقة مع محرك اللعبة.",
+      "install_steps": [
+        "قم بتحميل حزمة التعريب وفك ضغطها في مجلد مؤقت.",
+        "افتح مجلد اللعبة على جهازك والصق ملفات التعريب مع استبدال الملفات المطلوبة.",
+        "شغّل اللعبة من Steam أو من الملف التنفيذي مباشرة."
+      ]
+    },
+    {
+      "id": "changed",
+      "release_tag": "changed-ar",
+      "title_ar": "تشانجد",
+      "title_en": "Changed",
+      "type": "لعبة",
+      "genre": "بقاء / ألغاز",
+      "engine": "RPG Maker VX",
+      "status": "مكتمل",
+      "stage_note": "مكتمل 100%",
+      "progress": 100,
+      "version": "v1.0",
+      "file_size": "19.8 MB",
+      "updated_at": "2026-12-01",
+      "cover": "assets/covers/changed.svg",
+      "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/tag/changed-ar",
+      "description": "تعريب كامل لنصوص وقوائم ومذكرات لعبة Changed مع ضبط الهوامش ومنع تداخل النصوص العربية داخل مربعات الحوار.",
+      "install_steps": [
+        "فك ضغط ملف التعريب (.zip).",
+        "انسخ الملفات الناتجة إلى مجلد اللعبة الرئيسي ووافق على الاستبدال.",
+        "شغّل اللعبة وستعمل باللغة العربية مباشرة."
+      ]
+    },
+    {
+      "id": "atlauncher",
+      "release_tag": "atlauncher-ar",
+      "title_ar": "إيه تي لانشر",
+      "title_en": "ATLauncher",
+      "type": "تطبيق/مشغّل",
+      "genre": "مشغّل ألعاب ومودات",
+      "engine": "Java / Swing",
+      "status": "مكتمل",
+      "stage_note": "تعريب الواجهة والإعدادات 100%",
+      "progress": 100,
+      "version": "v1.0",
+      "file_size": "12.4 MB",
+      "updated_at": "2026-12-01",
+      "cover": "assets/covers/atlauncher.svg",
+      "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/tag/atlauncher-ar",
+      "description": "تعريب كامل لواجهة مشغّل ATLauncher وقوائم إدارة الحزم والإعدادات لتسهيل استخدامه باللغة العربية.",
+      "install_steps": [
+        "حمّل ملف التعريب أو ملف اللغة المرفق.",
+        "ضع ملف اللغة في مجلد اللغات الخاص بالمشغّل أو استبدل الحزمة حسب التعليمات المرفقة.",
+        "أعد تشغيل ATLauncher واختر اللغة العربية من الإعدادات."
+      ]
+    }
+  ]
+}
