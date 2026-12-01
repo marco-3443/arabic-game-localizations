@@ -11,3 +11,14 @@
     @apply bg-gradient-to-br from-amber-500/20 to-sky-400/20 text-amber-300 border-amber-400/50;
   }
 }
+
+select.appearance-none {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: none;
+}
+
+select.appearance-none::-ms-expand {
+  display: none;
+}
