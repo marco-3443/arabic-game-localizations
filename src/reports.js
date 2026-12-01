@@ -37,10 +37,17 @@ function showFeedback(msg, isError = false) {
 }
 
 function addFiles(fileList) {
+  let added = false;
   for (const file of fileList) {
     if (file.type.startsWith('image/')) {
       queuedFiles.push(file);
+      added = true;
     }
+  }
+  if (added) {
+    dropZone.classList.remove('border-red-500');
+    dropZone.classList.add('border-slate-700');
+    reportFeedback.classList.add('hidden');
   }
   renderPreviews();
 }
@@ -199,6 +206,15 @@ window.addEventListener('paste', (e) => {
 reportForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!currentUser) return;
+
+  if (queuedFiles.length === 0) {
+    dropZone.classList.remove('border-slate-700');
+    dropZone.classList.add('border-red-500');
+    showFeedback('يرجى إرفاق صورة واحدة على الأقل توضح المشكلة قبل إرسال البلاغ.', true);
+    dropZone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
   reportSubmitBtn.disabled = true;
   reportSubmitBtn.textContent = 'جاري رفع الصور وإرسال البلاغ...';
 
