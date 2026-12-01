@@ -29,8 +29,10 @@ function escapeHtml(value) {
 function resolveAsset(path) {
   if (!path) return '';
   if (/^https?:\/\//i.test(path)) return path;
-  return `${BASE}${path.replace(/^\/+/, '')}`;
+  return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}?v=${CACHE_BUSTER}`;
 }
+
+const CACHE_BUSTER = Date.now();
 
 function isContainCover(game) {
   return game.cover_mode === 'contain' || (game.cover && game.cover.endsWith('.png'));
@@ -127,7 +129,9 @@ function renderGames() {
 
 async function init() {
   try {
-    const res = await fetch(`${BASE}data/games.json?t=${Date.now()}`, { cache: 'no-store' });
+    const res = await fetch(`${import.meta.env.BASE_URL}data/games.json?t=${Date.now()}`, {
+      cache: 'no-store',
+    });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     allGames = Array.isArray(data.games) ? data.games : [];
