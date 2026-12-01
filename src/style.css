@@ -3,13 +3,32 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    font-size: 16px;
+  }
+
   html,
   body {
     background: linear-gradient(160deg, #050811 0%, #080e1d 55%, #0c1322 100%);
     background-attachment: fixed;
-    color: #f1f5f9;
+    color: #e2e8f0;
     font-family: 'Cairo', 'Tajawal', sans-serif;
+    font-size: 1rem;
+    line-height: 1.8;
     overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #f8fafc;
+  }
+
+  p,
+  li,
+  dd {
+    line-height: 1.8;
   }
 }
 
