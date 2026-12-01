@@ -7,7 +7,7 @@ export function initFooter(footerId = 'siteFooter') {
   const year = new Date().getFullYear();
   footer.className = 'border-t border-white/10 bg-[#050811]/85 backdrop-blur-md py-8 text-[15px] sm:text-base text-[#e2e8f0] mt-auto';
   footer.innerHTML = `
-    <div class="max-w-7xl w-[94%] mx-auto flex flex-wrap items-center justify-between gap-4">
+    <div class="w-[92%] max-w-[1800px] mx-auto flex flex-wrap items-center justify-between gap-4">
       <div class="space-y-1.5">
         <div class="font-bold text-[#f8fafc]">جميع الحقوق محفوظة © ${year} — <strong class="text-sky-300">wessam alghamdy63</strong></div>
         <p class="text-[15px] sm:text-base text-[#cbd5e1] leading-relaxed">
