@@ -6,7 +6,6 @@
     {
       "id": "phantom-blade-zero",
       "release_tag": "pbz-ar",
-      "title_ar": "فانتوم بليد زيرو",
       "title_en": "Phantom Blade Zero",
       "type": "لعبة",
       "genre": "أكشن RPG",
@@ -30,7 +29,6 @@
     {
       "id": "phoenix-wright-trilogy",
       "release_tag": "pw-trilogy-ar",
-      "title_ar": "فينيكس رايت: ثلاثية المحامي",
       "title_en": "Phoenix Wright: Ace Attorney Trilogy",
       "type": "لعبة",
       "genre": "رواية بصرية / تحقيق",
@@ -54,7 +52,6 @@
     {
       "id": "oneshot",
       "release_tag": "oneshot-ar",
-      "title_ar": "ون شوت",
       "title_en": "OneShot",
       "type": "لعبة",
       "genre": "مغامرة / ألغاز",
@@ -77,7 +74,6 @@
     {
       "id": "changed",
       "release_tag": "changed-ar",
-      "title_ar": "تشانجد",
       "title_en": "Changed",
       "type": "لعبة",
       "genre": "بقاء / ألغاز",
@@ -100,7 +96,6 @@
     {
       "id": "atlauncher",
       "release_tag": "atlauncher-ar",
-      "title_ar": "إيه تي لانشر",
       "title_en": "ATLauncher",
       "type": "تطبيق/مشغّل",
       "genre": "مشغّل ألعاب ومودات",

@@ -56,8 +56,8 @@
     modalStatus.className = `modal-badge ${
       game.status === 'مكتمل' ? 'status-complete' : 'status-wip'
     }`;
-    modalTitle.textContent = game.title_ar;
-    modalTitleEn.textContent = `${game.title_en} • ${game.release_tag}`;
+    modalTitle.textContent = game.title_en;
+    modalTitleEn.textContent = `${game.genre || game.type || 'لعبة'} • ${game.release_tag}`;
     modalVersion.textContent = game.version || 'v1.0';
     modalDesc.textContent = game.description || '';
     modalEngine.textContent = `${game.engine || '-'} (${game.type || 'لعبة'})`;
@@ -89,7 +89,6 @@
       if (!matchesStatus) return false;
       if (!q) return true;
       const haystack = [
-        g.title_ar,
         g.title_en,
         g.engine,
         g.genre,
@@ -122,8 +121,8 @@
             <div class="card-body">
               <div class="card-title-row">
                 <div>
-                  <h3 class="card-title">${escapeHtml(game.title_ar)}</h3>
-                  <div class="card-title-en">${escapeHtml(game.title_en)}</div>
+                  <h3 class="card-title" dir="ltr">${escapeHtml(game.title_en)}</h3>
+                  <div class="card-title-en">${escapeHtml(game.genre || game.type || '')}</div>
                 </div>
                 <span class="version-chip">${escapeHtml(game.version)}</span>
               </div>

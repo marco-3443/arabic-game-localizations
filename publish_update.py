@@ -88,10 +88,9 @@ def download_cover_from_url(url: str, dest_base: Path) -> str | None:
 
 def add_new_game(root: Path, games_path: Path, db: dict, git_bin: str) -> dict | None:
     print("\n--- إضافة لعبة / مشروع جديد ---")
-    title_en = input("اسم اللعبة بالإنجليزية: ").strip()
-    title_ar = input("اسم اللعبة بالعربية: ").strip()
-    if not title_en or not title_ar:
-        print("الاسمان العربي والإنجليزي مطلوبان.")
+    title_en = input("الاسم الرسمي للعبة أو التطبيق (بالإنجليزية): ").strip()
+    if not title_en:
+        print("الاسم الرسمي مطلوب.")
         return None
 
     game_id = slugify(title_en)
@@ -126,7 +125,6 @@ def add_new_game(root: Path, games_path: Path, db: dict, git_bin: str) -> dict |
     new_entry = {
         "id": game_id,
         "release_tag": release_tag,
-        "title_ar": title_ar,
         "title_en": title_en,
         "type": "لعبة",
         "genre": "تعريب",
@@ -171,7 +169,7 @@ def main() -> None:
     print("  [0] + إضافة لعبة جديدة (مع جلب الغلاف تلقائياً من Steam أو رابط)")
     for idx, game in enumerate(games, start=1):
         print(
-            f"  [{idx}] {game['title_en']} ({game['title_ar']})  |  tag: {game['release_tag']}  |  {game['version']}"
+            f"  [{idx}] {game['title_en']}  |  tag: {game['release_tag']}  |  {game['version']}"
         )
 
     try:

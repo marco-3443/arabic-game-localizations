@@ -296,7 +296,7 @@ body {
 
 .card-cover {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 460 / 215;
   overflow: hidden;
   background: #090d16;
 }
@@ -358,6 +358,7 @@ body {
   font-size: 17px;
   font-weight: 800;
   color: var(--text-primary);
+  text-align: start;
 }
 
 .card-title-en {
