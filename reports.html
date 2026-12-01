@@ -13,7 +13,7 @@
   <div class="pointer-events-none fixed -bottom-44 -left-36 w-[32rem] h-[32rem] rounded-full bg-sky-400/15 blur-[130px]" aria-hidden="true"></div>
 
   <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-obsidian/85 backdrop-blur-md">
-    <div class="max-w-[1700px] w-[94%] mx-auto py-3.5 flex items-center justify-between gap-4">
+    <div class="max-w-[1700px] w-[94%] mx-auto py-3.5 flex flex-wrap items-center justify-between gap-3">
       <a href="./" class="flex items-center gap-3.5 group">
         <span class="w-11 h-11 rounded-xl border border-slate-700/70 bg-slate-900/60 group-hover:border-amber-400/60 transition grid place-items-center shrink-0">
           <svg viewBox="0 0 40 40" width="28" height="28" fill="none" aria-hidden="true">
@@ -28,30 +28,71 @@
         </div>
       </a>
       <div class="flex flex-wrap items-center gap-2">
-        <div id="navActions" class="flex flex-wrap items-center gap-2"></div>
-        <a href="./" class="px-3.5 py-2 rounded-xl bg-card hover:bg-cardHover border border-slate-800 text-xs sm:text-sm font-bold text-slate-100 transition">
+        <nav id="navActions" class="flex flex-wrap items-center gap-2"></nav>
+        <a href="./" class="px-3.5 py-2 rounded-xl bg-card hover:bg-cardHover border border-slate-800 text-xs sm:text-sm font-bold text-slate-200 transition">
           ← الرئيسية
         </a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-4xl w-[94%] mx-auto relative z-10 py-8 sm:py-10 space-y-8">
-    <section class="space-y-2">
-      <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-sky-400/10 text-sky-300 border border-sky-400/30">
-        الدعم الفني وجودة التعريب
-      </span>
+  <main class="max-w-4xl w-[94%] mx-auto py-8 sm:py-10 space-y-8 relative z-10">
+    <div>
       <h2 class="text-2xl sm:text-3xl font-extrabold text-white">الإبلاغ عن مشكلة في التعريب</h2>
-      <p class="text-sm text-slate-400">
-        أبلغ عن أخطاء الترجمة، تداخل النصوص، أو المشاكل التقنية مع إرفاق لقطات الشاشة ليتم إصلاحها في التحديث القادم.
-      </p>
-    </section>
+      <p class="text-sm text-slate-400 mt-1">أرسل تفاصيل المشكلة (خطأ ترجمة، تداخل نصوص، أو خطأ تقني) مع إمكانية إرفاق الصور أو لصقها مباشرة بـ <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300 text-xs">Ctrl + V</kbd>.</p>
+    </div>
 
-    <section id="reportFormSection" class="bg-card border border-slate-800 rounded-2xl p-6 shadow-xl">
-      <div class="text-center py-8 text-slate-400 text-sm">جاري التحقق من الحساب...</div>
-    </section>
+    <!-- Login Prompt -->
+    <div id="loginRequiredBox" class="hidden bg-card border border-amber-400/30 rounded-2xl p-6 text-center space-y-4">
+      <p class="text-sm sm:text-base text-slate-200 font-bold">يجب تسجيل الدخول أولاً لإرسال بلاغ ومتابعة حالة الردود.</p>
+      <a id="loginRedirectBtn" href="./auth.html" class="inline-block px-6 py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-amber-500 to-amber-400 text-obsidian">
+        تسجيل الدخول / إنشاء حساب
+      </a>
+    </div>
 
-    <section id="myReportsSection" class="space-y-4 hidden">
+    <!-- Report Form -->
+    <form id="reportForm" class="hidden bg-card border border-slate-800 rounded-2xl p-6 space-y-5 shadow-xl">
+      <div>
+        <label for="reportGame" class="block text-xs font-bold text-slate-300 mb-1.5">اللعبة / المشروع</label>
+        <select id="reportGame" required class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-800 focus:border-sky-400 text-sm text-white focus:outline-none"></select>
+      </div>
+
+      <div>
+        <label for="reportTitle" class="block text-xs font-bold text-slate-300 mb-1.5">عنوان المشكلة</label>
+        <input id="reportTitle" type="text" required placeholder="مثال: تداخل نص في قائمة الإعدادات" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-800 focus:border-sky-400 text-sm text-white focus:outline-none" />
+      </div>
+
+      <div>
+        <label for="reportDesc" class="block text-xs font-bold text-slate-300 mb-1.5">تفاصيل المشكلة</label>
+        <textarea id="reportDesc" rows="4" required placeholder="اشرح مكان ظهور المشكلة أو خطوات تكرارها..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-800 focus:border-sky-400 text-sm text-white focus:outline-none"></textarea>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1.5">إرفاق صور المشكلة (PNG, JPG, WEBP, GIF, BMP)</label>
+        <div
+          id="dropZone"
+          class="border-2 border-dashed border-slate-700 hover:border-sky-400/60 rounded-2xl p-6 text-center bg-obsidian/60 transition cursor-pointer"
+        >
+          <input id="imageInput" type="file" accept="image/*" multiple class="hidden" />
+          <p class="text-sm text-slate-300 font-bold">اضغط لاختيار الصور، أو اسحبها وأفلتها هنا، أو الصقها مباشرة بـ Ctrl + V</p>
+          <p class="text-xs text-slate-500 mt-1">يدعم جميع صيغ الصور (image/*)</p>
+        </div>
+        <div id="previewGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3"></div>
+      </div>
+
+      <div id="reportFeedback" class="hidden text-xs sm:text-sm rounded-xl p-3 border"></div>
+
+      <button
+        id="reportSubmitBtn"
+        type="submit"
+        class="px-6 py-3 rounded-xl text-sm font-extrabold bg-gradient-to-r from-amber-500 to-amber-400 text-obsidian hover:brightness-110 transition cursor-pointer"
+      >
+        إرسال البلاغ
+      </button>
+    </form>
+
+    <!-- User's Previous Reports -->
+    <section id="myReportsSection" class="hidden space-y-4">
       <h3 class="text-xl font-extrabold text-white">بلاغاتي السابقة</h3>
       <div id="myReportsList" class="space-y-4"></div>
     </section>
@@ -59,8 +100,8 @@
 
   <!-- Lightbox Modal -->
   <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4">
-    <button id="lightboxClose" type="button" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-slate-900 border border-slate-700 text-white text-lg cursor-pointer">✕</button>
-    <img id="lightboxImg" src="" alt="معاينة الصورة" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain" />
+    <button id="lightboxClose" type="button" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-slate-800 text-white font-bold cursor-pointer">✕</button>
+    <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain" />
   </div>
 
   <script type="module" src="/src/reports.js"></script>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لوحة تحكم المدير — إدارة البلاغات | wessam alghamdy63</title>
+  <title>لوحة إدارة البلاغات | wessam alghamdy63</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -13,7 +13,7 @@
   <div class="pointer-events-none fixed -bottom-44 -left-36 w-[32rem] h-[32rem] rounded-full bg-sky-400/15 blur-[130px]" aria-hidden="true"></div>
 
   <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-obsidian/85 backdrop-blur-md">
-    <div class="max-w-[1700px] w-[94%] mx-auto py-3.5 flex items-center justify-between gap-4">
+    <div class="max-w-[1700px] w-[94%] mx-auto py-3.5 flex flex-wrap items-center justify-between gap-3">
       <a href="./" class="flex items-center gap-3.5 group">
         <span class="w-11 h-11 rounded-xl border border-slate-700/70 bg-slate-900/60 group-hover:border-amber-400/60 transition grid place-items-center shrink-0">
           <svg viewBox="0 0 40 40" width="28" height="28" fill="none" aria-hidden="true">
@@ -23,49 +23,47 @@
           </svg>
         </span>
         <div>
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-100 group-hover:text-amber-300 transition">لوحة تحكم المدير</h1>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-100 group-hover:text-amber-300 transition">لوحة تحكم المطور</h1>
           <p class="text-xs text-slate-400">إدارة البلاغات — <span class="text-amber-400 font-semibold">wessam alghamdy63</span></p>
         </div>
       </a>
       <div class="flex flex-wrap items-center gap-2">
-        <div id="navActions" class="flex flex-wrap items-center gap-2"></div>
-        <a href="./" class="px-3.5 py-2 rounded-xl bg-card hover:bg-cardHover border border-slate-800 text-xs sm:text-sm font-bold text-slate-100 transition">
+        <nav id="navActions" class="flex flex-wrap items-center gap-2"></nav>
+        <a href="./" class="px-3.5 py-2 rounded-xl bg-card hover:bg-cardHover border border-slate-800 text-xs sm:text-sm font-bold text-slate-200 transition">
           ← الرئيسية
         </a>
       </div>
     </div>
   </header>
 
-  <main id="adminRoot" class="max-w-[1500px] w-[94%] mx-auto relative z-10 py-8 sm:py-10 space-y-6 hidden">
-    <section class="flex flex-wrap items-center justify-between gap-4">
+  <main id="adminRoot" class="hidden max-w-6xl w-[94%] mx-auto py-8 sm:py-10 space-y-6 relative z-10">
+    <div class="flex flex-wrap items-center justify-between gap-4">
       <div>
-        <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/40 mb-2">
-          صلاحيات المدير (Admin)
-        </span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">إدارة بلاغات المستخدمين</h2>
+        <p class="text-sm text-slate-400 mt-1">مرتبة من الأحدث للأقدم مع دعم الردود وتغيير الحالة ومعاينة الصور.</p>
       </div>
-      <div class="flex flex-wrap gap-3">
-        <select id="filterGame" class="px-3.5 py-2 rounded-xl bg-card border border-slate-800 text-xs sm:text-sm text-white focus:border-sky-400 focus:outline-none">
-          <option value="all">جميع الألعاب</option>
+      <div class="flex flex-wrap gap-2.5">
+        <select id="adminFilterGame" class="px-3.5 py-2 rounded-xl bg-card border border-slate-800 text-xs sm:text-sm text-white">
+          <option value="all">كل الألعاب</option>
         </select>
-        <select id="filterStatus" class="px-3.5 py-2 rounded-xl bg-card border border-slate-800 text-xs sm:text-sm text-white focus:border-sky-400 focus:outline-none">
-          <option value="all">جميع الحالات</option>
+        <select id="adminFilterStatus" class="px-3.5 py-2 rounded-xl bg-card border border-slate-800 text-xs sm:text-sm text-white">
+          <option value="all">كل الحالات</option>
           <option value="قيد المراجعة">قيد المراجعة</option>
           <option value="تم الحل">تم الحل</option>
           <option value="مغلق">مغلق</option>
         </select>
       </div>
-    </section>
+    </div>
 
-    <section id="adminReportsList" class="space-y-4">
-      <div class="text-center py-12 bg-card border border-slate-800 rounded-2xl text-slate-400">جاري تحميل البلاغات...</div>
-    </section>
+    <div id="adminReportsList" class="space-y-4">
+      <div class="bg-card border border-slate-800 rounded-2xl p-8 text-center text-slate-400">جاري تحميل البلاغات...</div>
+    </div>
   </main>
 
   <!-- Lightbox Modal -->
   <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4">
-    <button id="lightboxClose" type="button" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-slate-900 border border-slate-700 text-white text-lg cursor-pointer">✕</button>
-    <img id="lightboxImg" src="" alt="معاينة الصورة" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain" />
+    <button id="lightboxClose" type="button" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-slate-800 text-white font-bold cursor-pointer">✕</button>
+    <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain" />
   </div>
 
   <script type="module" src="/src/admin.js"></script>

@@ -1,5 +1,5 @@
 import './style.css';
-import { initAuthNav } from './authNav';
+import { initNavbarAuth } from './navAuth.js';
 
 const BASE = import.meta.env.BASE_URL;
 const root = document.getElementById('gamePageRoot');
@@ -175,8 +175,8 @@ function renderGamePage(game) {
           }
 
           <a
-            href="${escapeHtml(BASE)}reports.html?game=${encodeURIComponent(game.id)}"
-            class="block w-full text-center py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-obsidian/80 hover:bg-slate-800 text-sky-300 border border-slate-700 hover:border-sky-400/50 transition"
+            href="${escapeHtml(`${import.meta.env.BASE_URL}reports.html?game=${encodeURIComponent(game.id)}`)}"
+            class="block w-full text-center py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-obsidian/80 hover:bg-slate-800 text-sky-300 border border-sky-400/30 transition"
           >
             الإبلاغ عن مشكلة في التعريب
           </a>
@@ -191,6 +191,7 @@ function renderGamePage(game) {
 }
 
 async function init() {
+  void initNavbarAuth();
   const params = new URLSearchParams(window.location.search);
   const id = params.get('id');
   if (!id) {
@@ -216,5 +217,4 @@ async function init() {
   }
 }
 
-initAuthNav();
 init();

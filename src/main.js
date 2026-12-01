@@ -1,5 +1,5 @@
 import './style.css';
-import { initAuthNav } from './authNav';
+import { initNavbarAuth } from './navAuth.js';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -129,6 +129,7 @@ function renderGames() {
 }
 
 async function init() {
+  void initNavbarAuth();
   try {
     const res = await fetch(`${import.meta.env.BASE_URL}data/games.json?t=${Date.now()}`, {
       cache: 'no-store',
@@ -157,5 +158,4 @@ filterPills.addEventListener('click', (e) => {
   renderGames();
 });
 
-initAuthNav();
 init();
