@@ -14,11 +14,11 @@
       "stage_note": "المرحلة 1 مكتملة (القوائم والواجهات)",
       "progress": 40,
       "version": "v0.4-alpha",
-      "file_size": "قريباً",
+      "file_size": "1.41 MB",
       "updated_at": "2026-12-01",
       "cover": "covers/phantom-blade-zero.jpg",
       "cover_mode": "cover",
-      "download_url": "",
+      "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/download/pbz-ar/PhantomBladeZero-Arabic-v0.4-alpha.zip",
       "description": "تعريب احترافي للعبة الأكشن المنتظرة Phantom Blade Zero باللغة العربية الفصحى، مع دعم كامل للواجهات والخطوط العربية المخصصة لمحرك Unreal Engine 5.",
       "features": [
         "تعريب القوائم الرئيسية وإعدادات اللعبة بالكامل.",
@@ -26,13 +26,17 @@
         "ضبط الهوامش والاتجاه من اليمين إلى اليسار (RTL) دون تداخل."
       ],
       "changelog": [
-        { "version": "v0.4-alpha", "date": "2026-12-01", "notes": "إتمام المرحلة الأولى: تعريب القوائم والواجهات الأساسية." }
+        {
+          "version": "v0.4-alpha",
+          "date": "2026-12-01",
+          "notes": "إتمام المرحلة الأولى: تعريب القوائم والواجهات الأساسية."
+        }
       ],
       "install_steps": [
-        "حمّل ملف التعريب المضغوط (.zip أو .pak) عند توفره.",
-        "انتقل إلى مجلد اللعبة الرئيسي ثم إلى المسار: Content/Paks/~mods.",
-        "انسخ ملف التعريب (.pak) داخل مجلد ~mods (أنشئه إذا لم يكن موجوداً).",
-        "شغّل اللعبة واختر اللغة العربية من الإعدادات."
+        "حمّل ملف التعريب PhantomBladeZero-Arabic-v0.4-alpha.zip وفك الضغط عنه.",
+        "انسخ مجلد PBZ (أو انقل الملف ProjectPBZ-Windows_99_Arabic_P.pak) إلى مسار اللعبة: ProjectPBZ/Content/Paks/~mods.",
+        "أنشئ مجلد ~mods داخل Paks إذا لم يكن موجوداً.",
+        "شغّل اللعبة وستعمل القوائم والواجهات باللغة العربية."
       ]
     },
     {
@@ -46,11 +50,11 @@
       "stage_note": "التعريب الكامل + تدقيق الفصحى",
       "progress": 100,
       "version": "v1.0",
-      "file_size": "48.5 MB",
+      "file_size": "31.23 MB",
       "updated_at": "2026-12-01",
       "cover": "covers/phoenix-wright-trilogy.jpg",
       "cover_mode": "cover",
-      "download_url": "",
+      "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/download/pw-trilogy-ar/PhoenixWrightTrilogy-Arabic-v1.0.zip",
       "description": "تعريب كامل لثلاثية المحامي Phoenix Wright يشمل جميع القضايا والحوارات وسجل الأدلة والقوائم بلغة عربية فصحى متقنة.",
       "features": [
         "تعريب 100% لجميع حوارات الأجزاء الثلاثة وسجل الأدلة.",
@@ -58,13 +62,16 @@
         "ضبط تخطيط النصوص العربية داخل مربعات المحاكمة والتحقيق."
       ],
       "changelog": [
-        { "version": "v1.0", "date": "2026-12-01", "notes": "الإصدار الكامل للثلاثية بعد 5 جولات تدقيق لغوي وهندسي." }
+        {
+          "version": "v1.0",
+          "date": "2026-12-01",
+          "notes": "الإصدار الكامل للثلاثية بعد 5 جولات تدقيق لغوي وهندسي."
+        }
       ],
       "install_steps": [
-        "فك الضغط عن ملف التعريب الذي قمت بتحميله.",
-        "انسخ محتويات مجلد التعريب إلى مجلد تثبيت اللعبة الرئيسي ووافق على الاستبدال.",
-        "تأكد من إغلاق اللعبة قبل تطبيق الملفات.",
-        "شغّل اللعبة واستمتع بالتعريب الكامل."
+        "حمّل ملف التعريب PhoenixWrightTrilogy-Arabic-v1.0.zip وفك الضغط عنه.",
+        "انسخ مجلد PWAAT_Data إلى مجلد تثبيت اللعبة الرئيسي ووافق على الاستبدال.",
+        "تأكد من إغلاق اللعبة قبل النسخ ثم شغّلها للاستمتاع بالتعريب."
       ]
     },
     {
@@ -78,11 +85,11 @@
       "stage_note": "مكتمل 100% مع دعم الألغاز",
       "progress": 100,
       "version": "v1.0",
-      "file_size": "24.2 MB",
+      "file_size": "1.34 MB",
       "updated_at": "2026-12-01",
       "cover": "covers/oneshot.jpg",
       "cover_mode": "cover",
-      "download_url": "",
+      "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/download/oneshot-ar/OneShot-Arabic-v1.0.zip",
       "description": "تعريب كامل للعبة OneShot يشمل الحوارات والألغاز التفاعلية ورسائل النظام مع خطوط عربية متوافقة مع محرك اللعبة.",
       "features": [
         "تعريب كافة النصوص والحوارات والألغاز التفاعلية.",
@@ -90,12 +97,16 @@
         "الحفاظ على الوسوم البرمجية وتأثيرات النصوص الأصلية."
       ],
       "changelog": [
-        { "version": "v1.0", "date": "2026-12-01", "notes": "إطلاق النسخة الكاملة من تعريب OneShot." }
+        {
+          "version": "v1.0",
+          "date": "2026-12-01",
+          "notes": "إطلاق النسخة الكاملة من تعريب OneShot."
+        }
       ],
       "install_steps": [
-        "قم بتحميل حزمة التعريب وفك ضغطها في مجلد مؤقت.",
-        "افتح مجلد اللعبة على جهازك والصق ملفات التعريب مع استبدال الملفات المطلوبة.",
-        "شغّل اللعبة من Steam أو من الملف التنفيذي مباشرة."
+        "حمّل ملف التعريب OneShot-Arabic-v1.0.zip وفك الضغط عنه.",
+        "انسخ المجلدات (Data و Fonts و Languages) إلى مجلد تثبيت لعبة OneShot الرئيسي ووافق على الاستبدال.",
+        "شغّل اللعبة واستمتع بالتعريب الكامل."
       ]
     },
     {
@@ -109,11 +120,11 @@
       "stage_note": "مكتمل 100%",
       "progress": 100,
       "version": "v1.0",
-      "file_size": "19.8 MB",
+      "file_size": "0.75 MB",
       "updated_at": "2026-12-01",
       "cover": "covers/changed.jpg",
       "cover_mode": "cover",
-      "download_url": "",
+      "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/download/changed-ar/Changed-Arabic-v1.0.zip",
       "description": "تعريب كامل لنصوص وقوائم ومذكرات لعبة Changed مع ضبط الهوامش ومنع تداخل النصوص العربية داخل مربعات الحوار.",
       "features": [
         "تعريب 100% للقوائم والحوارات والمذكرات.",
@@ -121,11 +132,15 @@
         "متوافق مع النسخة الرسمية على Steam."
       ],
       "changelog": [
-        { "version": "v1.0", "date": "2026-12-01", "notes": "الإصدار الكامل 100%." }
+        {
+          "version": "v1.0",
+          "date": "2026-12-01",
+          "notes": "الإصدار الكامل 100%."
+        }
       ],
       "install_steps": [
-        "فك ضغط ملف التعريب (.zip).",
-        "انسخ الملفات الناتجة إلى مجلد اللعبة الرئيسي ووافق على الاستبدال.",
+        "حمّل ملف التعريب Changed-Arabic-v1.0.zip وفك الضغط عنه.",
+        "انسخ المجلدين (Data و Audio) إلى مجلد تثبيت لعبة Changed الرئيسي ووافق على الاستبدال.",
         "شغّل اللعبة وستعمل باللغة العربية مباشرة."
       ]
     },
@@ -152,7 +167,11 @@
         "تركيب سريع وسهل دون التأثير على الحزم المثبتة."
       ],
       "changelog": [
-        { "version": "v1.0", "date": "2026-12-01", "notes": "تعريب كامل للواجهة والإعدادات." }
+        {
+          "version": "v1.0",
+          "date": "2026-12-01",
+          "notes": "تعريب كامل للواجهة والإعدادات."
+        }
       ],
       "install_steps": [
         "حمّل ملف التعريب أو ملف اللغة المرفق.",
