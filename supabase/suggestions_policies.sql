@@ -14,6 +14,7 @@ CREATE TABLE IF NOT EXISTS public.game_suggestions (
   user_email text NOT NULL,
   notes text,
   status text NOT NULL DEFAULT 'قيد المراجعة',
+  admin_note text,
   votes_count int NOT NULL DEFAULT 1,
   created_at timestamptz NOT NULL DEFAULT now()
 );

@@ -29,6 +29,7 @@ const duplicateVoteBtn = document.getElementById('duplicateVoteBtn');
 const suggestionNotes = document.getElementById('suggestionNotes');
 const suggestionFeedback = document.getElementById('suggestionFeedback');
 const submitSuggestionBtn = document.getElementById('submitSuggestionBtn');
+const suggestionFilterPills = document.getElementById('suggestionFilterPills');
 const suggestionsGrid = document.getElementById('suggestionsGrid');
 
 let currentUser = null;
@@ -36,6 +37,7 @@ let isAdmin = false;
 let allSuggestions = [];
 let myVotesSet = new Set();
 let selectedSteamGame = null;
+let activeStatusFilter = 'all';
 let searchDebounce = null;
 
 const STATUS_OPTIONS = [
@@ -45,11 +47,33 @@ const STATUS_OPTIONS = [
   'مرفوض',
 ];
 
-function statusBadgeClass(status) {
-  if (status === 'جاري التعريب') return 'bg-[#38bdf8] text-[#060911]';
-  if (status === 'مقبول / قيد التخطيط') return 'bg-emerald-500 text-[#060911]';
-  if (status === 'مرفوض') return 'bg-red-500/80 text-white';
-  return 'bg-[#fbbf24] text-[#060911]';
+function getStatusBannerMeta(status) {
+  if (status === 'مقبول / قيد التخطيط') {
+    return {
+      label: '✅ تمت الموافقة — قيد التخطيط',
+      bannerCls: 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200',
+      badgeCls: 'bg-emerald-500 text-[#060911]',
+    };
+  }
+  if (status === 'جاري التعريب') {
+    return {
+      label: '🚀 جاري التعريب حالياً',
+      bannerCls: 'bg-[#38bdf8]/20 border-[#38bdf8]/70 text-[#38bdf8]',
+      badgeCls: 'bg-[#38bdf8] text-[#060911]',
+    };
+  }
+  if (status === 'مرفوض') {
+    return {
+      label: '❌ مرفوض',
+      bannerCls: 'bg-red-500/20 border-red-400/50 text-red-200',
+      badgeCls: 'bg-red-500/90 text-white',
+    };
+  }
+  return {
+    label: '⏳ قيد المراجعة',
+    bannerCls: 'bg-[#fbbf24]/20 border-[#fbbf24]/60 text-[#fbbf24]',
+    badgeCls: 'bg-[#fbbf24] text-[#060911]',
+  };
 }
 
 function showFeedback(msg, isError = false) {
@@ -208,7 +232,6 @@ async function verifySteamUrl() {
         `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${appId}/header.jpg`,
     });
   } catch {
-    // Fallback if Steam appdetails is rate-limited: verify slug/app_id URL directly
     selectSteamGame({
       app_id: appId,
       title: slugTitle,
@@ -241,31 +264,72 @@ async function toggleVote(suggestionId) {
   await loadSuggestions();
 }
 
-function renderSuggestions() {
+function updateFilterCounts() {
   suggestionsCount.textContent = String(allSuggestions.length);
+  const countElAll = suggestionFilterPills?.querySelector('[data-count="all"]');
+  if (countElAll) countElAll.textContent = String(allSuggestions.length);
 
-  if (allSuggestions.length === 0) {
+  for (const st of STATUS_OPTIONS) {
+    const el = suggestionFilterPills?.querySelector(`[data-count="${st}"]`);
+    if (el) {
+      el.textContent = String(allSuggestions.filter((s) => s.status === st).length);
+    }
+  }
+}
+
+function renderSuggestions() {
+  updateFilterCounts();
+
+  const visible =
+    activeStatusFilter === 'all'
+      ? allSuggestions
+      : allSuggestions.filter((s) => s.status === activeStatusFilter);
+
+  if (visible.length === 0) {
     suggestionsGrid.innerHTML =
-      '<div class="col-span-full text-center py-12 surface-card rounded-2xl text-base font-bold text-slate-200">لا توجد اقتراحات حتى الآن — كن أول من يقترح لعبة من Steam!</div>';
+      '<div class="col-span-full text-center py-12 surface-card rounded-2xl text-base font-bold text-slate-200">لا توجد اقتراحات مطابقة لهذه الحالة حالياً.</div>';
     return;
   }
 
-  suggestionsGrid.innerHTML = allSuggestions
+  suggestionsGrid.innerHTML = visible
     .map((s) => {
       const voted = myVotesSet.has(s.id);
-      const canOwnerDelete = currentUser && currentUser.id === s.user_id && s.status === 'قيد المراجعة';
-      const canDelete = isAdmin || canOwnerDelete;
+      const isMine = Boolean(currentUser && currentUser.id === s.user_id);
+      const canOwnerDelete = isMine && s.status === 'قيد المراجعة';
+      const meta = getStatusBannerMeta(s.status);
+      const proposerName = s.user_email ? s.user_email.split('@')[0] : 'لاعب';
+
+      const adminNoteHtml = s.admin_note
+        ? `<div class="rounded-xl bg-[#060911] border border-[#fbbf24]/50 p-3 space-y-1">
+            <div class="text-xs sm:text-sm font-black text-[#fbbf24]">💬 رد مطور التعريب:</div>
+            <p class="text-sm text-white whitespace-pre-wrap">${escapeHtml(s.admin_note)}</p>
+          </div>`
+        : '';
 
       const adminControlsHtml = isAdmin
-        ? `<div class="pt-3 border-t border-[#1e293b] flex items-center gap-2">
-            <select data-admin-status="${escapeHtml(s.id)}" class="ui-select py-1.5 text-sm flex-1 min-w-0">
-              ${STATUS_OPTIONS.map(
-                (st) => `<option value="${escapeHtml(st)}" ${s.status === st ? 'selected' : ''}>${escapeHtml(st)}</option>`
-              ).join('')}
-            </select>
-            <button type="button" data-del-suggestion="${escapeHtml(s.id)}" class="px-3 py-2 rounded-xl bg-red-500/20 border border-red-400/50 text-red-200 text-xs sm:text-sm font-extrabold hover:bg-red-500/30 cursor-pointer shrink-0">
-              حذف
-            </button>
+        ? `<div class="pt-3 border-t border-[#1e293b] space-y-2">
+            <div class="flex items-center gap-2">
+              <select data-admin-status="${escapeHtml(s.id)}" class="ui-select py-1.5 text-sm flex-1 min-w-0">
+                ${STATUS_OPTIONS.map(
+                  (st) => `<option value="${escapeHtml(st)}" ${s.status === st ? 'selected' : ''}>${escapeHtml(st)}</option>`
+                ).join('')}
+              </select>
+              <button type="button" data-del-suggestion="${escapeHtml(s.id)}" class="px-3 py-2 rounded-xl bg-red-500/20 border border-red-400/50 text-red-200 text-xs sm:text-sm font-extrabold hover:bg-red-500/30 cursor-pointer shrink-0">
+                حذف
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <input
+                type="text"
+                data-admin-note="${escapeHtml(s.id)}"
+                value="${escapeHtml(s.admin_note || '')}"
+                placeholder="اكتب رد المطور أو سبب الموافقة/الرفض..."
+                class="ui-input py-1.5 text-sm flex-1 min-w-0"
+              />
+              <button type="button" data-save-admin="${escapeHtml(s.id)}" class="btn-sky py-1.5 px-3 text-xs sm:text-sm shrink-0">
+                حفظ
+              </button>
+            </div>
           </div>`
         : canOwnerDelete
           ? `<div class="pt-2 flex justify-end">
@@ -279,7 +343,14 @@ function renderSuggestions() {
         <article class="surface-card-hover rounded-2xl overflow-hidden flex flex-col">
           <div class="relative aspect-video w-full bg-[#060911] border-b border-[#1e293b] overflow-hidden">
             <img src="${escapeHtml(s.header_image || '')}" alt="${escapeHtml(s.game_title)}" class="w-full h-full object-cover" loading="lazy" />
-            <span class="absolute top-3 left-3 px-3 py-1 rounded-lg text-xs sm:text-sm font-black shadow ${statusBadgeClass(s.status)}">
+            ${
+              isMine
+                ? `<span class="absolute top-3 right-3 px-3 py-1 rounded-lg text-xs font-black bg-[#060911]/90 text-[#fbbf24] border border-[#fbbf24]/60 shadow">
+                    ⭐ اقتراحك
+                  </span>`
+                : ''
+            }
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-lg text-xs font-black shadow ${meta.badgeCls}">
               ${escapeHtml(s.status)}
             </span>
           </div>
@@ -289,15 +360,23 @@ function renderSuggestions() {
               <h3 dir="ltr" class="text-xl font-black text-white text-start truncate" title="${escapeHtml(s.game_title)}">
                 ${escapeHtml(s.game_title)}
               </h3>
-              <div class="flex items-center justify-between gap-2 mt-1 text-xs sm:text-sm">
+
+              <!-- Prominent Wide Status Banner Inside Card Body -->
+              <div class="mt-2 px-3.5 py-2 rounded-xl border text-sm sm:text-base font-black ${meta.bannerCls}">
+                ${escapeHtml(meta.label)}
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 mt-2 text-xs sm:text-sm">
                 <a href="${escapeHtml(s.steam_url)}" target="_blank" rel="noopener noreferrer" class="text-[#38bdf8] hover:underline font-extrabold">
-                  🔗 صفحة Steam (App #${escapeHtml(s.steam_app_id)})
+                  🔗 Steam (#${escapeHtml(s.steam_app_id)})
                 </a>
-                <span class="text-slate-300 font-semibold">${new Date(s.created_at).toLocaleDateString('ar-SA')}</span>
+                <span class="text-slate-300 font-bold">اقترحها: <strong class="text-white">${escapeHtml(proposerName)}</strong></span>
               </div>
             </div>
 
             ${s.notes ? `<p class="text-sm text-slate-200 bg-[#060911] border border-[#1e293b] rounded-xl p-3">${escapeHtml(s.notes)}</p>` : ''}
+
+            ${adminNoteHtml}
 
             <div class="mt-auto pt-2">
               <button
@@ -329,15 +408,26 @@ function renderSuggestions() {
     });
   });
 
-  suggestionsGrid.querySelectorAll('select[data-admin-status]').forEach((sel) => {
-    sel.addEventListener('change', async () => {
-      const id = sel.getAttribute('data-admin-status');
+  suggestionsGrid.querySelectorAll('button[data-save-admin]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.getAttribute('data-save-admin');
+      const sel = suggestionsGrid.querySelector(`select[data-admin-status="${id}"]`);
+      const noteInput = suggestionsGrid.querySelector(`input[data-admin-note="${id}"]`);
+      const cleanNote = wasmSanitizeText((noteInput?.value || '').trim());
+      btn.disabled = true;
       const { error } = await supabase
         .from('game_suggestions')
-        .update({ status: sel.value })
+        .update({
+          status: sel ? sel.value : 'قيد المراجعة',
+          admin_note: cleanNote || null,
+        })
         .eq('id', id);
-      if (error) alert(`تعذر تحديث الحالة: ${error.message}`);
-      else await loadSuggestions();
+      if (error) {
+        alert(`تعذر حفظ التحديث: ${error.message}`);
+        btn.disabled = false;
+      } else {
+        await loadSuggestions();
+      }
     });
   });
 
@@ -379,6 +469,17 @@ async function loadSuggestions() {
 
   renderSuggestions();
 }
+
+suggestionFilterPills?.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-status-filter]');
+  if (!btn) return;
+  activeStatusFilter = btn.getAttribute('data-status-filter') || 'all';
+  suggestionFilterPills
+    .querySelectorAll('button[data-status-filter]')
+    .forEach((b) => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSuggestions();
+});
 
 steamSearchBtn.addEventListener('click', () => void searchSteamGames());
 steamSearchInput.addEventListener('input', () => {

@@ -136,11 +136,19 @@
       </button>
     </form>
 
-    <!-- Suggestions List Sorted by Votes -->
+    <!-- Suggestions Filter & List Sorted by Votes -->
     <section class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="surface-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
         <h2 class="text-xl sm:text-2xl font-black text-white">🔥 الألعاب المقترحة (الأكثر تصويتاً)</h2>
+        <div id="suggestionFilterPills" class="flex flex-wrap gap-2" role="tablist" aria-label="تصفية الاقتراحات حسب الحالة">
+          <button type="button" data-status-filter="all" class="filter-btn active">الكل (<span data-count="all">0</span>)</button>
+          <button type="button" data-status-filter="قيد المراجعة" class="filter-btn">⏳ قيد المراجعة (<span data-count="قيد المراجعة">0</span>)</button>
+          <button type="button" data-status-filter="مقبول / قيد التخطيط" class="filter-btn">✅ تمت الموافقة (<span data-count="مقبول / قيد التخطيط">0</span>)</button>
+          <button type="button" data-status-filter="جاري التعريب" class="filter-btn">🚀 جاري التعريب (<span data-count="جاري التعريب">0</span>)</button>
+          <button type="button" data-status-filter="مرفوض" class="filter-btn">❌ مرفوض (<span data-count="مرفوض">0</span>)</button>
+        </div>
       </div>
+
       <div id="suggestionsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 pb-4">
         <div class="col-span-full text-center py-12 surface-card rounded-2xl text-base font-bold text-white">
           جاري تحميل قائمة الاقتراحات...
