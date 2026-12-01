@@ -9,6 +9,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
+        methodology: resolve(__dirname, 'methodology.html'),
         game: resolve(__dirname, 'game.html'),
         auth: resolve(__dirname, 'auth.html'),
         reports: resolve(__dirname, 'reports.html'),

@@ -46,6 +46,7 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
 
   const currentPath = window.location.pathname;
   const isHome = currentPath === BASE || currentPath.endsWith('/index.html');
+  const isMethodology = currentPath.endsWith('/methodology.html');
   const isReports = currentPath.endsWith('/reports.html');
   const isTickets = currentPath.endsWith('/tickets.html');
   const isAdminPage = currentPath.endsWith('/admin.html');
@@ -53,6 +54,7 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
   const render = async (user) => {
     const admin = isAdminUser(user);
     const homeHref = `${BASE}`;
+    const methodologyHref = `${BASE}methodology.html`;
     const reportsHref = `${BASE}reports.html`;
     const ticketsHref = `${BASE}tickets.html`;
     const authHref = `${BASE}auth.html`;
@@ -67,6 +69,13 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
           : 'text-slate-300 hover:text-white hover:bg-white/5 border border-transparent'
       }">
         🏠 الرئيسية
+      </a>
+      <a href="${methodologyHref}" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+        isMethodology
+          ? 'bg-gradient-to-r from-sky-500/25 to-violet-500/25 text-sky-200 border border-sky-400/50 shadow-sm'
+          : 'text-slate-300 hover:text-violet-300 hover:bg-white/5 border border-transparent'
+      }">
+        📖 منهجية التعريب
       </a>
       <a href="${reportsHref}" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
         isReports
