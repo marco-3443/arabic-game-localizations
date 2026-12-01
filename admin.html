@@ -44,24 +44,32 @@
       </div>
       <div class="flex flex-wrap gap-2.5">
         <div class="relative flex items-center">
-          <span class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none flex items-center text-sm" aria-hidden="true">🎮</span>
-          <select id="adminFilterGame" class="appearance-none cursor-pointer pr-10 pl-11 py-2 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-amber-500/60 text-xs sm:text-sm font-bold text-white focus:outline-none transition">
+          <span class="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none flex items-center text-sm" aria-hidden="true">🎮</span>
+          <select
+            id="adminFilterGame"
+            style="padding-right: 3.25rem; padding-left: 3.25rem;"
+            class="appearance-none cursor-pointer py-2 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-amber-500/60 text-xs sm:text-sm font-bold text-white focus:outline-none transition"
+          >
             <option value="all">كل الألعاب</option>
           </select>
-          <span class="absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none w-6 h-6 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-400 flex items-center justify-center" aria-hidden="true">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none w-6 h-6 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-400 flex items-center justify-center" aria-hidden="true">
             <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 7.5 10 12.5 15 7.5" />
             </svg>
           </span>
         </div>
         <div class="relative flex items-center">
-          <select id="adminFilterStatus" class="appearance-none cursor-pointer pr-3.5 pl-11 py-2 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-amber-500/60 text-xs sm:text-sm font-bold text-white focus:outline-none transition">
+          <select
+            id="adminFilterStatus"
+            style="padding-right: 1rem; padding-left: 3.25rem;"
+            class="appearance-none cursor-pointer py-2 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-amber-500/60 text-xs sm:text-sm font-bold text-white focus:outline-none transition"
+          >
             <option value="all">كل الحالات</option>
             <option value="قيد المراجعة">قيد المراجعة</option>
             <option value="تم الحل">تم الحل</option>
             <option value="مغلق">مغلق</option>
           </select>
-          <span class="absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none w-6 h-6 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-400 flex items-center justify-center" aria-hidden="true">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none w-6 h-6 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-400 flex items-center justify-center" aria-hidden="true">
             <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 7.5 10 12.5 15 7.5" />
             </svg>
