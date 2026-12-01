@@ -1,7 +1,7 @@
 import './style.css';
 import { initNavbarAuth } from './authNav.js';
 import { initFooter } from './footer.js';
-import { initSecurityWasm, isWasmActive, wasmVerifyGameEntry } from './securityWasm.js';
+import { initSecurityWasm, wasmVerifyGameEntry } from './securityWasm.js';
 import { mountGameComments } from './gameComments.js';
 
 const BASE = import.meta.env.BASE_URL;
@@ -104,20 +104,10 @@ function renderGamePage(game) {
 
   const hasDownload = Boolean(game.download_url && game.download_url.trim() !== '' && game.download_url !== '#');
   const integrityOk = wasmVerifyGameEntry(game.download_url, game.sha256);
-  const wasmReady = isWasmActive();
   const shaBoxHtml = game.sha256
-    ? `<div class="rounded-xl bg-[#060911] border border-emerald-400/45 p-3 space-y-1.5">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs sm:text-sm font-black text-emerald-300">🛡️ موثق بـ Rust Wasm + SHA-256</span>
-          <button id="copyShaBtn" type="button" class="px-2 py-0.5 rounded bg-[#0f1626] hover:bg-[#1e293b] text-xs font-bold text-white border border-[#1e293b] cursor-pointer shrink-0">
-            📋 نسخ البصمة
-          </button>
-        </div>
-        <code id="gameShaCode" dir="ltr" class="block text-[11px] sm:text-xs font-bold text-slate-200 break-all select-all">${escapeHtml(game.sha256)}</code>
-        <div class="text-xs font-bold ${integrityOk ? 'text-emerald-300' : 'text-red-300'}">
-          ${integrityOk ? `✓ تم التحقق من سلامة الرابط والبصمة (${wasmReady ? 'Rust Wasm' : 'Fallback'})` : '⚠ تعذر التحقق من تطابق الرابط'}
-        </div>
-      </div>`
+    ? `<p class="text-xs sm:text-sm font-bold ${integrityOk ? 'text-emerald-300' : 'text-red-300'} text-center">
+        ${integrityOk ? '🛡️ ملف موثّق ومفحوص تلقائياً' : '⚠ تعذر التحقق من سلامة الرابط'}
+      </p>`
     : '';
 
   const downloadCtaHtml = hasDownload && integrityOk
@@ -208,6 +198,21 @@ function renderGamePage(game) {
           <section class="surface-card rounded-2xl p-5 space-y-3">
             <h3 class="text-xl font-black text-white">📝 سجل التغييرات (Changelog)</h3>
             <ul class="space-y-2.5">${changelogHtml}</ul>
+            ${
+              game.sha256
+                ? `<details class="pt-2 border-t border-[#1e293b]">
+                    <summary class="text-xs font-bold text-slate-400 hover:text-slate-200 cursor-pointer select-none">
+                      بيانات التحقق (SHA-256)
+                    </summary>
+                    <div class="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#060911] border border-[#1e293b] p-2.5">
+                      <code dir="ltr" class="text-xs font-bold text-slate-300 break-all select-all">${escapeHtml(game.sha256)}</code>
+                      <button id="copyShaBtn" type="button" class="px-2.5 py-1 rounded bg-[#0f1626] hover:bg-[#1e293b] text-xs font-bold text-white border border-[#1e293b] cursor-pointer shrink-0">
+                        📋 نسخ
+                      </button>
+                    </div>
+                  </details>`
+                : ''
+            }
           </section>
 
           <section id="gameCommentsSlot"></section>
@@ -311,7 +316,7 @@ function renderGamePage(game) {
         await navigator.clipboard.writeText(game.sha256);
         copyShaBtn.textContent = '✓ تم النسخ!';
         setTimeout(() => {
-          copyShaBtn.textContent = '📋 نسخ البصمة';
+          copyShaBtn.textContent = '📋 نسخ';
         }, 2000);
       } catch {
         // Ignore clipboard errors
