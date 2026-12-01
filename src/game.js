@@ -2,6 +2,7 @@ import './style.css';
 import { initNavbarAuth } from './authNav.js';
 import { initFooter } from './footer.js';
 import { initSecurityWasm, isWasmActive, wasmVerifyGameEntry } from './securityWasm.js';
+import { mountGameComments } from './gameComments.js';
 
 const BASE = import.meta.env.BASE_URL;
 const root = document.getElementById('gamePageRoot');
@@ -208,6 +209,8 @@ function renderGamePage(game) {
             <h3 class="text-xl font-black text-white">📝 سجل التغييرات (Changelog)</h3>
             <ul class="space-y-2.5">${changelogHtml}</ul>
           </section>
+
+          <section id="gameCommentsSlot"></section>
         </div>
 
         <!-- Left Sticky Sidebar: Download, Tech Info, Updates Alert, Actions -->
@@ -314,6 +317,11 @@ function renderGamePage(game) {
         // Ignore clipboard errors
       }
     });
+  }
+
+  const commentsSlot = document.getElementById('gameCommentsSlot');
+  if (commentsSlot) {
+    void mountGameComments({ container: commentsSlot, gameId: game.id });
   }
 }
 
