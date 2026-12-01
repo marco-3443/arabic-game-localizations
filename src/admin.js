@@ -13,6 +13,9 @@ const adminRoot = document.getElementById('adminRoot');
 const adminFilterGame = document.getElementById('adminFilterGame');
 const adminFilterStatus = document.getElementById('adminFilterStatus');
 const adminReportsList = document.getElementById('adminReportsList');
+const adminStatTotal = document.getElementById('adminStatTotal');
+const adminStatPending = document.getElementById('adminStatPending');
+const adminStatResolved = document.getElementById('adminStatResolved');
 
 const lightboxModal = document.getElementById('lightboxModal');
 const lightboxImg = document.getElementById('lightboxImg');
@@ -182,6 +185,13 @@ async function fetchReports() {
     return;
   }
   allReports = data || [];
+  if (adminStatTotal) adminStatTotal.textContent = String(allReports.length);
+  if (adminStatPending) {
+    adminStatPending.textContent = String(allReports.filter((r) => r.status === 'قيد المراجعة').length);
+  }
+  if (adminStatResolved) {
+    adminStatResolved.textContent = String(allReports.filter((r) => r.status === 'تم الحل').length);
+  }
   messagesByReport = await fetchMessagesGrouped(allReports.map((r) => r.id));
   renderReports();
 }

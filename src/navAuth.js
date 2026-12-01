@@ -41,8 +41,15 @@ export async function initNavbarAuth(containerId = 'navActions') {
   const host = document.getElementById(containerId);
   if (!host) return null;
 
+  const currentPath = window.location.pathname;
+  const isHome = currentPath === BASE || currentPath.endsWith('/index.html');
+  const isReports = currentPath.endsWith('/reports.html');
+  const isTickets = currentPath.endsWith('/tickets.html');
+  const isAdminPage = currentPath.endsWith('/admin.html');
+
   const render = async (user) => {
     const admin = isAdminUser(user);
+    const homeHref = `${BASE}`;
     const reportsHref = `${BASE}reports.html`;
     const ticketsHref = `${BASE}tickets.html`;
     const authHref = `${BASE}auth.html`;
@@ -50,23 +57,26 @@ export async function initNavbarAuth(containerId = 'navActions') {
 
     const ticketCount = user ? await countOpenTickets(user, admin) : 0;
 
-    host.innerHTML = `
-      <a
-        href="${reportsHref}"
-        class="px-3 py-2 rounded-xl bg-card hover:bg-cardHover border border-slate-800 hover:border-amber-400/50 text-xs sm:text-sm font-bold text-slate-200 transition"
-      >
+    const navLinksHtml = `
+      <a href="${homeHref}" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+        isHome ? 'bg-white/10 text-white border border-white/15' : 'text-slate-300 hover:text-white hover:bg-white/5'
+      }">
+        الرئيسية
+      </a>
+      <a href="${reportsHref}" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+        isReports ? 'bg-sky-400/15 text-sky-300 border border-sky-400/35' : 'text-slate-300 hover:text-sky-300 hover:bg-white/5'
+      }">
         الإبلاغ عن مشكلة
       </a>
       ${
         user
-          ? `<a
-              href="${ticketsHref}"
-              class="px-3 py-2 rounded-xl bg-sky-400/10 hover:bg-sky-400/20 border border-sky-400/35 text-xs sm:text-sm font-bold text-sky-300 transition flex items-center gap-1.5"
-            >
+          ? `<a href="${ticketsHref}" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 ${
+              isTickets ? 'bg-sky-400/15 text-sky-300 border border-sky-400/35' : 'text-slate-300 hover:text-sky-300 hover:bg-white/5'
+            }">
               <span>تذاكري</span>
               ${
                 ticketCount > 0
-                  ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-400 text-obsidian leading-none">${ticketCount}</span>`
+                  ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-400 text-[#090b10] leading-none">${ticketCount}</span>`
                   : ''
               }
             </a>`
@@ -74,49 +84,77 @@ export async function initNavbarAuth(containerId = 'navActions') {
       }
       ${
         admin
-          ? `<a
-              href="${adminHref}"
-              class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-xs sm:text-sm font-extrabold text-amber-300 transition flex items-center gap-1.5"
-            >
+          ? `<a href="${adminHref}" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 ${
+              isAdminPage
+                ? 'bg-amber-500/25 text-amber-200 border border-amber-400/60'
+                : 'bg-amber-500/15 text-amber-300 border border-amber-400/40 hover:bg-amber-500/25'
+            }">
               <span class="w-2 h-2 rounded-full bg-amber-400"></span>
               إدارة البلاغات
             </a>`
           : ''
       }
-      ${
-        user
-          ? `<div class="flex items-center gap-2">
-              <a
-                href="${authHref}"
-                class="px-3 py-2 rounded-xl bg-card border border-slate-700 text-xs font-bold text-slate-200 hover:border-sky-400/40 transition max-w-[150px] truncate"
-                title="${escapeHtml(user.email)}"
-              >
-                ${admin ? '👑 ' : ''}${escapeHtml(user.email)}
-              </a>
-              <button
-                type="button"
-                id="navSignOutBtn"
-                class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-red-500/20 border border-slate-700 hover:border-red-400/40 text-xs font-bold text-slate-300 hover:text-red-300 transition cursor-pointer"
-              >
-                خروج
-              </button>
-            </div>`
-          : `<a
-              href="${authHref}"
-              class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 text-obsidian text-xs sm:text-sm font-extrabold hover:brightness-110 transition"
-            >
-              تسجيل الدخول / حسابي
-            </a>`
-      }
     `;
 
-    const signOutBtn = document.getElementById('navSignOutBtn');
-    if (signOutBtn) {
-      signOutBtn.addEventListener('click', async () => {
+    const authActionsHtml = user
+      ? `<div class="flex items-center gap-2">
+          <a href="${authHref}" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-slate-200 hover:border-sky-400/40 transition max-w-[160px] truncate" title="${escapeHtml(user.email)}">
+            ${admin ? '👑 ' : ''}${escapeHtml(user.email)}
+          </a>
+          <button type="button" data-signout class="px-3 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-400/25 text-xs font-bold text-red-300 transition cursor-pointer">
+            خروج
+          </button>
+        </div>`
+      : `<a href="${authHref}" class="btn-gold text-xs sm:text-sm py-2 px-4">
+          تسجيل الدخول / حسابي
+        </a>`;
+
+    host.innerHTML = `
+      <div class="hidden lg:flex items-center gap-2">
+        ${navLinksHtml}
+        <div class="h-5 w-px bg-white/10 mx-1"></div>
+        ${authActionsHtml}
+      </div>
+      <div class="flex lg:hidden items-center gap-2">
+        <button id="navMobileToggle" type="button" aria-label="القائمة" class="btn-ghost px-3 py-2">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    `;
+
+    let drawer = document.getElementById('mobileNavDrawer');
+    if (!drawer) {
+      drawer = document.createElement('div');
+      drawer.id = 'mobileNavDrawer';
+      drawer.className = 'hidden lg:hidden border-t border-white/10 bg-[#090b10]/95 backdrop-blur-xl px-4 py-4 space-y-3';
+      const header = host.closest('header');
+      if (header) header.appendChild(drawer);
+    }
+
+    drawer.innerHTML = `
+      <div class="flex flex-col gap-1.5">
+        ${navLinksHtml}
+      </div>
+      <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+        ${authActionsHtml}
+      </div>
+    `;
+
+    const toggleBtn = document.getElementById('navMobileToggle');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        drawer.classList.toggle('hidden');
+      });
+    }
+
+    document.querySelectorAll('[data-signout]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
         await supabase.auth.signOut();
         window.location.reload();
       });
-    }
+    });
   };
 
   const { data } = await supabase.auth.getUser();
