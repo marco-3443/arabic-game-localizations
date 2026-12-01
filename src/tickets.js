@@ -53,15 +53,15 @@ function renderSidebar() {
 
   if (openTickets.length === 0) {
     ticketsList.innerHTML = `
-      <div class="p-4 rounded-xl bg-obsidian/60 border border-slate-800 text-center text-xs text-slate-400 space-y-2">
-        <p>لا توجد تذاكر مفتوحة حالياً.</p>
-        <p class="text-slate-500">تُفتح التذكرة تلقائياً بمجرد رد المطور على بلاغك.</p>
+      <div class="p-5 rounded-xl bg-obsidian/70 border border-slate-700 text-center text-sm sm:text-base text-[#e2e8f0] space-y-2">
+        <p class="font-bold">لا توجد تذاكر مفتوحة حالياً.</p>
+        <p class="text-sm text-[#cbd5e1]">تُفتح التذكرة تلقائياً بمجرد رد المطور على بلاغك.</p>
       </div>
     `;
     ticketDetailPane.innerHTML = `
-      <div class="text-center py-14 space-y-3">
-        <p class="text-sm text-slate-400">لا توجد تذاكر مفتوحة لعرضها حالياً.</p>
-        <a href="${escapeHtml(`${BASE}reports.html`)}" class="inline-block px-5 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-obsidian">
+      <div class="text-center py-14 space-y-4">
+        <p class="text-base text-[#e2e8f0]">لا توجد تذاكر مفتوحة لعرضها حالياً.</p>
+        <a href="${escapeHtml(`${BASE}reports.html`)}" class="inline-block px-6 py-2.5 rounded-xl text-base font-extrabold bg-amber-500 text-obsidian hover:brightness-110 transition">
           الانتقال إلى صفحة البلاغات
         </a>
       </div>
@@ -81,18 +81,18 @@ function renderSidebar() {
         <button
           type="button"
           data-ticket-id="${escapeHtml(t.id)}"
-          class="w-full text-start p-3 rounded-xl border transition cursor-pointer ${
+          class="w-full text-start p-3.5 rounded-xl border transition cursor-pointer ${
             active
-              ? 'bg-sky-400/15 border-sky-400/50'
-              : 'bg-obsidian/60 border-slate-800 hover:border-slate-700'
+              ? 'bg-sky-400/20 border-sky-400/60'
+              : 'bg-obsidian/70 border-slate-700 hover:border-slate-500'
           }"
         >
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold text-sky-300 truncate" dir="ltr">${escapeHtml(t.game_title || t.game_id)}</span>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${statusBadgeClass(t.status)} shrink-0">${escapeHtml(t.status || 'قيد المراجعة')}</span>
+            <span class="text-sm font-bold text-sky-300 truncate" dir="ltr">${escapeHtml(t.game_title || t.game_id)}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${statusBadgeClass(t.status)} shrink-0">${escapeHtml(t.status || 'قيد المراجعة')}</span>
           </div>
-          <div class="text-sm font-extrabold text-white truncate mt-1">${escapeHtml(t.title)}</div>
-          <div class="flex items-center justify-between text-[11px] text-slate-500 mt-1.5">
+          <div class="text-base font-extrabold text-[#f8fafc] truncate mt-1">${escapeHtml(t.title)}</div>
+          <div class="flex items-center justify-between text-sm text-[#cbd5e1] mt-1.5">
             <span>${msgs.length} رسالة</span>
             <span>${new Date(t.created_at).toLocaleDateString('ar-SA')}</span>
           </div>
@@ -130,20 +130,20 @@ function renderActiveTicket() {
 
   ticketDetailPane.innerHTML = `
     <!-- Pinned Original Report (Preserved Intact) -->
-    <div class="p-4 sm:p-5 rounded-2xl bg-obsidian/70 border border-amber-400/25 space-y-3">
+    <div class="p-5 sm:p-6 rounded-2xl bg-obsidian/75 border border-amber-400/35 space-y-3">
       <div class="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30 mb-1.5">
+          <span class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40 mb-2">
             البلاغ الأصلي المثبت
           </span>
-          <div class="text-xs font-bold text-sky-300" dir="ltr">${escapeHtml(ticket.game_title || ticket.game_id)}</div>
-          <h3 class="text-lg font-extrabold text-white">${escapeHtml(ticket.title)}</h3>
+          <div class="text-sm font-bold text-sky-300" dir="ltr">${escapeHtml(ticket.game_title || ticket.game_id)}</div>
+          <h3 class="text-xl font-extrabold text-[#f8fafc] mt-0.5">${escapeHtml(ticket.title)}</h3>
         </div>
-        <span class="px-3 py-1 rounded-full text-xs font-bold border ${statusBadgeClass(ticket.status)}">${escapeHtml(ticket.status || 'قيد المراجعة')}</span>
+        <span class="px-3.5 py-1 rounded-full text-sm font-bold border ${statusBadgeClass(ticket.status)}">${escapeHtml(ticket.status || 'قيد المراجعة')}</span>
       </div>
-      <p class="text-sm text-slate-300 leading-relaxed">${escapeHtml(ticket.description)}</p>
+      <p class="text-base text-[#e2e8f0] leading-relaxed">${escapeHtml(ticket.description)}</p>
       ${imgsHtml}
-      <div class="text-[11px] text-slate-500">${new Date(ticket.created_at).toLocaleString('ar-SA')}</div>
+      <div class="text-sm text-[#cbd5e1]">${new Date(ticket.created_at).toLocaleString('ar-SA')}</div>
     </div>
 
     <div id="activeTicketChatSlot"></div>

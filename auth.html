@@ -16,52 +16,52 @@
 
   <main class="max-w-lg w-[92%] mx-auto py-14 relative z-10 flex-1">
     <div id="authCard" class="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
-      <div class="text-center space-y-1">
-        <h2 class="text-2xl font-extrabold text-white">بوابة الحسابات</h2>
-        <p class="text-xs sm:text-sm text-slate-400">سجّل دخولك لإرسال البلاغات ومتابعة التذاكر المفتوحة</p>
+      <div class="text-center space-y-1.5">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#f8fafc]">بوابة الحسابات</h2>
+        <p class="text-base text-[#e2e8f0]">سجّل دخولك لإرسال البلاغات ومتابعة التذاكر المفتوحة</p>
       </div>
 
-      <div class="flex rounded-xl bg-[#080a0f]/80 p-1 border border-white/10">
-        <button id="tabSignIn" type="button" class="flex-1 py-2.5 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 cursor-pointer">
+      <div class="flex rounded-xl bg-[#080a0f]/80 p-1.5 border border-white/15">
+        <button id="tabSignIn" type="button" class="flex-1 py-2.5 rounded-lg text-base font-bold bg-amber-500/20 text-amber-200 border border-amber-400/45 cursor-pointer">
           تسجيل الدخول
         </button>
-        <button id="tabSignUp" type="button" class="flex-1 py-2.5 rounded-lg text-sm font-bold text-slate-400 hover:text-white cursor-pointer">
+        <button id="tabSignUp" type="button" class="flex-1 py-2.5 rounded-lg text-base font-bold text-[#cbd5e1] hover:text-white cursor-pointer">
           إنشاء حساب جديد
         </button>
       </div>
 
       <form id="authForm" class="space-y-4">
         <div>
-          <label for="emailInput" class="block text-xs font-bold text-slate-300 mb-1.5">البريد الإلكتروني</label>
+          <label for="emailInput" class="block text-sm sm:text-base font-bold text-[#f8fafc] mb-1.5">البريد الإلكتروني</label>
           <input id="emailInput" type="email" dir="ltr" required placeholder="name@example.com" class="ui-input" />
         </div>
         <div>
-          <label for="passwordInput" class="block text-xs font-bold text-slate-300 mb-1.5">كلمة المرور</label>
+          <label for="passwordInput" class="block text-sm sm:text-base font-bold text-[#f8fafc] mb-1.5">كلمة المرور</label>
           <input id="passwordInput" type="password" dir="ltr" required minlength="6" placeholder="••••••••" class="ui-input" />
         </div>
 
-        <div id="authFeedback" class="hidden text-xs sm:text-sm rounded-xl p-3 border"></div>
+        <div id="authFeedback" class="hidden text-sm sm:text-base rounded-xl p-3.5 border"></div>
 
-        <button id="authSubmitBtn" type="submit" class="btn-gold w-full py-3">
+        <button id="authSubmitBtn" type="submit" class="btn-gold w-full py-3.5 text-base">
           تسجيل الدخول
         </button>
       </form>
     </div>
 
-    <div id="profileCard" class="hidden glass-card rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 border-sky-400/30">
+    <div id="profileCard" class="hidden glass-card rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 border-sky-400/35">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-xl font-extrabold text-white">حسابي</h2>
-          <p id="profileEmail" dir="ltr" class="text-sm text-sky-300 mt-1"></p>
+          <h2 class="text-2xl font-extrabold text-[#f8fafc]">حسابي</h2>
+          <p id="profileEmail" dir="ltr" class="text-base text-sky-200 mt-1 font-semibold"></p>
         </div>
-        <span id="profileRoleBadge" class="px-3 py-1 rounded-full text-xs font-bold"></span>
+        <span id="profileRoleBadge" class="px-3.5 py-1.5 rounded-full text-sm font-bold"></span>
       </div>
 
       <div class="flex flex-wrap gap-3 pt-2">
-        <a href="./reports.html" class="btn-ghost border-sky-400/30 text-sky-300">صفحة البلاغات</a>
-        <a href="./tickets.html" class="btn-ghost border-white/15">تذاكري المفتوحة</a>
-        <a id="profileAdminLink" href="./admin.html" class="hidden btn-gold text-xs sm:text-sm">لوحة إدارة البلاغات</a>
-        <button id="profileSignOutBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-red-500/10 border border-red-400/25 text-red-300 hover:bg-red-500/20 transition cursor-pointer">
+        <a href="./reports.html" class="btn-ghost border-sky-400/40 text-sky-200">صفحة البلاغات</a>
+        <a href="./tickets.html" class="btn-ghost border-white/20">تذاكري المفتوحة</a>
+        <a id="profileAdminLink" href="./admin.html" class="hidden btn-gold text-base">لوحة إدارة البلاغات</a>
+        <button id="profileSignOutBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold bg-red-500/15 border border-red-400/35 text-red-200 hover:bg-red-500/25 transition cursor-pointer">
           تسجيل الخروج
         </button>
       </div>

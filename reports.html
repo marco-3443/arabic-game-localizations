@@ -15,57 +15,57 @@
   <header id="siteHeader"></header>
 
   <main class="max-w-4xl w-[94%] mx-auto py-8 sm:py-10 space-y-8 relative z-10 flex-1">
-    <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-2">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-white">الإبلاغ عن مشكلة في التعريب</h2>
-      <p class="text-sm text-slate-400">أرسل تفاصيل المشكلة (خطأ ترجمة، تداخل نصوص، أو خطأ تقني) مع إرفاق صورة توضيحية أو لصقها مباشرة بـ <kbd class="px-2 py-0.5 rounded bg-white/10 text-sky-300 text-xs font-bold">Ctrl + V</kbd>.</p>
+    <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-3">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#f8fafc]">الإبلاغ عن مشكلة في التعريب</h2>
+      <p class="text-base text-[#e2e8f0] leading-relaxed">أرسل تفاصيل المشكلة (خطأ ترجمة، تداخل نصوص، أو خطأ تقني) مع إرفاق صورة توضيحية أو لصقها مباشرة بـ <kbd class="px-2.5 py-0.5 rounded bg-white/15 text-sky-200 text-sm font-bold">Ctrl + V</kbd>.</p>
     </div>
 
     <div id="loginRequiredBox" class="hidden glass-card rounded-3xl p-8 text-center space-y-4 border-amber-400/30">
-      <p class="text-sm sm:text-base text-slate-200 font-bold">يجب تسجيل الدخول أولاً لإرسال بلاغ ومتابعة حالة الردود.</p>
+      <p class="text-base sm:text-lg text-[#f8fafc] font-bold">يجب تسجيل الدخول أولاً لإرسال بلاغ ومتابعة حالة الردود.</p>
       <a id="loginRedirectBtn" href="./auth.html" class="btn-gold">تسجيل الدخول / إنشاء حساب</a>
     </div>
 
     <form id="reportForm" class="hidden glass-card rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl">
       <div>
-        <label for="reportGame" class="block text-xs font-bold text-slate-300 mb-2">
+        <label for="reportGame" class="block text-sm sm:text-base font-bold text-[#f8fafc] mb-2">
           🎮 اللعبة / المشروع (اضغط للاختيار) <span class="text-red-400">*</span>
         </label>
         <select id="reportGame" required class="ui-select"></select>
       </div>
 
       <div>
-        <label for="reportTitle" class="block text-xs font-bold text-slate-300 mb-2">
+        <label for="reportTitle" class="block text-sm sm:text-base font-bold text-[#f8fafc] mb-2">
           عنوان المشكلة <span class="text-red-400">*</span>
         </label>
         <input id="reportTitle" type="text" required placeholder="مثال: تداخل نص في قائمة الإعدادات" class="ui-input" />
       </div>
 
       <div>
-        <label for="reportDesc" class="block text-xs font-bold text-slate-300 mb-2">
+        <label for="reportDesc" class="block text-sm sm:text-base font-bold text-[#f8fafc] mb-2">
           تفاصيل المشكلة <span class="text-red-400">*</span>
         </label>
         <textarea id="reportDesc" rows="4" required placeholder="اشرح مكان ظهور المشكلة أو خطوات تكرارها..." class="ui-input"></textarea>
       </div>
 
       <div>
-        <label class="block text-xs font-bold text-slate-300 mb-2">
+        <label class="block text-sm sm:text-base font-bold text-[#f8fafc] mb-2">
           إرفاق صور المشكلة (PNG, JPG, WEBP, GIF, BMP) <span class="text-red-400">*</span>
         </label>
-        <div id="dropZone" class="border-2 border-dashed border-slate-700 hover:border-sky-400/60 rounded-2xl p-6 text-center bg-[#080a0f]/70 transition cursor-pointer">
+        <div id="dropZone" class="border-2 border-dashed border-slate-600 hover:border-sky-400/70 rounded-2xl p-6 text-center bg-[#080a0f]/75 transition cursor-pointer">
           <input id="imageInput" type="file" accept="image/*" multiple class="hidden" />
-          <p class="text-sm text-slate-300 font-bold">اضغط لاختيار الصور، أو اسحبها وأفلتها هنا، أو الصقها مباشرة بـ Ctrl + V</p>
-          <p class="text-xs text-slate-500 mt-1">يدعم جميع صيغ الصور (image/*)</p>
+          <p class="text-base text-[#f8fafc] font-bold">اضغط لاختيار الصور، أو اسحبها وأفلتها هنا، أو الصقها مباشرة بـ Ctrl + V</p>
+          <p class="text-sm text-[#cbd5e1] mt-1.5">يدعم جميع صيغ الصور (image/*)</p>
         </div>
         <div id="previewGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3"></div>
       </div>
 
-      <div id="reportFeedback" class="hidden text-xs sm:text-sm rounded-xl p-3.5 border"></div>
+      <div id="reportFeedback" class="hidden text-sm sm:text-base rounded-xl p-4 border"></div>
 
-      <button id="reportSubmitBtn" type="submit" class="btn-gold px-7 py-3">إرسال البلاغ</button>
+      <button id="reportSubmitBtn" type="submit" class="btn-gold px-7 py-3.5 text-base">إرسال البلاغ</button>
     </form>
 
     <section id="myReportsSection" class="hidden space-y-4">
-      <h3 class="text-xl font-extrabold text-white">بلاغاتي السابقة</h3>
+      <h3 class="text-2xl font-extrabold text-[#f8fafc]">بلاغاتي السابقة</h3>
       <div id="myReportsList" class="space-y-4"></div>
     </section>
   </main>

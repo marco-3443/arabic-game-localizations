@@ -120,12 +120,12 @@ async function loadMyReports() {
     .order('created_at', { ascending: false });
 
   if (error) {
-    myReportsList.innerHTML = `<div class="bg-card border border-red-400/30 rounded-xl p-4 text-sm text-red-300">تعذر جلب البلاغات: ${escapeHtml(error.message)}</div>`;
+    myReportsList.innerHTML = `<div class="bg-card border border-red-400/35 rounded-xl p-5 text-base text-red-200">تعذر جلب البلاغات: ${escapeHtml(error.message)}</div>`;
     return;
   }
 
   if (!data || data.length === 0) {
-    myReportsList.innerHTML = `<div class="bg-card border border-slate-800 rounded-xl p-6 text-center text-sm text-slate-400">لم تقم بإرسال أي بلاغات حتى الآن.</div>`;
+    myReportsList.innerHTML = `<div class="bg-card border border-slate-700 rounded-xl p-6 text-center text-base text-[#e2e8f0]">لم تقم بإرسال أي بلاغات حتى الآن.</div>`;
     return;
   }
 
@@ -138,7 +138,7 @@ async function loadMyReports() {
         ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
             ${imgs
               .map(
-                (u) => `<img src="${escapeHtml(u)}" data-lightbox="${escapeHtml(u)}" class="rounded-lg border border-slate-800 aspect-video object-cover cursor-pointer hover:opacity-90" />`
+                (u) => `<img src="${escapeHtml(u)}" data-lightbox="${escapeHtml(u)}" class="rounded-lg border border-slate-700 aspect-video object-cover cursor-pointer hover:opacity-90" />`
               )
               .join('')}
           </div>`
@@ -151,25 +151,25 @@ async function loadMyReports() {
       const ticketBtnHtml = hasDevReply
         ? `<a
             href="${escapeHtml(`${BASE}tickets.html?id=${encodeURIComponent(r.id)}`)}"
-            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-sky-500 to-sky-400 text-obsidian hover:brightness-110 transition"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm sm:text-base font-extrabold bg-gradient-to-r from-sky-500 to-sky-400 text-obsidian hover:brightness-110 transition"
           >
             فتح التذكرة / المحادثة ←
           </a>`
-        : `<span class="text-xs text-slate-500">بانتظار رد المطور لفتح التذكرة...</span>`;
+        : `<span class="text-sm text-[#cbd5e1]">بانتظار رد المطور لفتح التذكرة...</span>`;
 
       return `
-        <article class="bg-card border border-slate-800 rounded-2xl p-5 space-y-3">
+        <article class="bg-card border border-slate-700 rounded-2xl p-5 sm:p-6 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span class="text-xs font-bold text-sky-300" dir="ltr">${escapeHtml(r.game_title || r.game_id)}</span>
-              <h4 class="text-base font-extrabold text-white">${escapeHtml(r.title)}</h4>
+              <span class="text-sm font-bold text-sky-300" dir="ltr">${escapeHtml(r.game_title || r.game_id)}</span>
+              <h4 class="text-lg font-extrabold text-[#f8fafc] mt-0.5">${escapeHtml(r.title)}</h4>
             </div>
-            <span class="px-3 py-1 rounded-full text-xs font-bold border ${statusBadgeClass(r.status)}">${escapeHtml(r.status || 'قيد المراجعة')}</span>
+            <span class="px-3.5 py-1 rounded-full text-sm font-bold border ${statusBadgeClass(r.status)}">${escapeHtml(r.status || 'قيد المراجعة')}</span>
           </div>
-          <p class="text-sm text-slate-300 leading-relaxed">${escapeHtml(r.description)}</p>
+          <p class="text-base text-[#e2e8f0] leading-relaxed">${escapeHtml(r.description)}</p>
           ${imgsHtml}
-          <div class="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
-            <span class="text-[11px] text-slate-500">${new Date(r.created_at).toLocaleString('ar-SA')}</span>
+          <div class="pt-3 border-t border-slate-700/80 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm text-[#cbd5e1]">${new Date(r.created_at).toLocaleString('ar-SA')}</span>
             ${ticketBtnHtml}
           </div>
         </article>

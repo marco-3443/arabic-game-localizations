@@ -63,38 +63,38 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
     const ticketCount = user ? await countOpenTickets(user, admin) : 0;
 
     const navTabsHtml = `
-      <a href="${homeHref}" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+      <a href="${homeHref}" class="px-4 py-2 rounded-xl text-sm sm:text-base font-bold transition ${
         isHome
-          ? 'bg-gradient-to-r from-sky-500/25 to-violet-500/25 text-sky-200 border border-sky-400/50 shadow-sm'
-          : 'text-slate-300 hover:text-white hover:bg-white/5 border border-transparent'
+          ? 'bg-gradient-to-r from-sky-500/25 to-violet-500/25 text-sky-100 border border-sky-400/50 shadow-sm'
+          : 'text-[#e2e8f0] hover:text-white hover:bg-white/5 border border-transparent'
       }">
         🏠 الرئيسية
       </a>
-      <a href="${methodologyHref}" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+      <a href="${methodologyHref}" class="px-4 py-2 rounded-xl text-sm sm:text-base font-bold transition ${
         isMethodology
-          ? 'bg-gradient-to-r from-sky-500/25 to-violet-500/25 text-sky-200 border border-sky-400/50 shadow-sm'
-          : 'text-slate-300 hover:text-violet-300 hover:bg-white/5 border border-transparent'
+          ? 'bg-gradient-to-r from-sky-500/25 to-violet-500/25 text-sky-100 border border-sky-400/50 shadow-sm'
+          : 'text-[#e2e8f0] hover:text-violet-200 hover:bg-white/5 border border-transparent'
       }">
         📖 منهجية التعريب
       </a>
-      <a href="${reportsHref}" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+      <a href="${reportsHref}" class="px-4 py-2 rounded-xl text-sm sm:text-base font-bold transition ${
         isReports
-          ? 'bg-gradient-to-r from-sky-500/25 to-violet-500/25 text-sky-200 border border-sky-400/50 shadow-sm'
-          : 'text-slate-300 hover:text-sky-300 hover:bg-white/5 border border-transparent'
+          ? 'bg-gradient-to-r from-sky-500/25 to-violet-500/25 text-sky-100 border border-sky-400/50 shadow-sm'
+          : 'text-[#e2e8f0] hover:text-sky-200 hover:bg-white/5 border border-transparent'
       }">
         🛠️ الإبلاغ عن مشكلة
       </a>
       ${
         user
-          ? `<a href="${ticketsHref}" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 ${
+          ? `<a href="${ticketsHref}" class="px-4 py-2 rounded-xl text-sm sm:text-base font-bold transition flex items-center gap-2 ${
               isTickets
-                ? 'bg-gradient-to-r from-sky-500/25 to-violet-500/25 text-sky-200 border border-sky-400/50 shadow-sm'
-                : 'text-slate-300 hover:text-sky-300 hover:bg-white/5 border border-transparent'
+                ? 'bg-gradient-to-r from-sky-500/25 to-violet-500/25 text-sky-100 border border-sky-400/50 shadow-sm'
+                : 'text-[#e2e8f0] hover:text-sky-200 hover:bg-white/5 border border-transparent'
             }">
               <span>💬 تذاكري</span>
               ${
                 ticketCount > 0
-                  ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-400 text-[#050811] leading-none">${ticketCount}</span>`
+                  ? `<span class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-sky-400 text-[#050811] leading-none">${ticketCount}</span>`
                   : ''
               }
             </a>`
@@ -102,10 +102,10 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
       }
       ${
         admin
-          ? `<a href="${adminHref}" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 ${
+          ? `<a href="${adminHref}" class="px-4 py-2 rounded-xl text-sm sm:text-base font-extrabold transition flex items-center gap-1.5 ${
               isAdminPage
-                ? 'bg-amber-500/25 text-amber-200 border border-amber-400/60'
-                : 'bg-amber-500/15 text-amber-300 border border-amber-400/40 hover:bg-amber-500/25'
+                ? 'bg-amber-500/25 text-amber-100 border border-amber-400/60'
+                : 'bg-amber-500/15 text-amber-200 border border-amber-400/45 hover:bg-amber-500/25'
             }">
               <span class="w-2 h-2 rounded-full bg-amber-400"></span>
               إدارة البلاغات
@@ -115,7 +115,7 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
     `;
 
     const patreonBtnHtml = `
-      <a href="${PATREON_URL}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/35 transition flex items-center gap-1.5">
+      <a href="${PATREON_URL}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-sm sm:text-base font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/40 transition flex items-center gap-1.5">
         <span aria-hidden="true">❤️</span>
         <span>ادعمنا على Patreon</span>
       </a>
@@ -123,14 +123,14 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
 
     const authActionsHtml = user
       ? `<div class="flex items-center gap-2">
-          <a href="${authHref}" class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-slate-200 hover:border-sky-400/50 transition max-w-[170px] truncate" title="${escapeHtml(user.email)}">
+          <a href="${authHref}" class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-sm font-bold text-[#f8fafc] hover:border-sky-400/50 transition max-w-[190px] truncate" title="${escapeHtml(user.email)}">
             ${admin ? '👑 ' : ''}${escapeHtml(user.email)}
           </a>
-          <button type="button" data-signout class="px-3.5 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-400/25 text-xs font-bold text-red-300 transition cursor-pointer">
+          <button type="button" data-signout class="px-3.5 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-400/35 text-sm font-bold text-red-200 transition cursor-pointer">
             خروج
           </button>
         </div>`
-      : `<a href="${authHref}" class="btn-gold text-xs sm:text-sm py-2 px-4">
+      : `<a href="${authHref}" class="btn-gold text-sm sm:text-base py-2 px-4">
           تسجيل الدخول / حسابي
         </a>`;
 
@@ -145,8 +145,8 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
             </svg>
           </span>
           <div>
-            <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white group-hover:text-sky-300 transition">تعريبات الألعاب العربية</h1>
-            <p class="text-xs text-slate-400">بإشراف <span class="text-sky-300 font-semibold">wessam alghamdy63</span></p>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-[#f8fafc] group-hover:text-sky-300 transition">تعريبات الألعاب العربية</h1>
+            <p class="text-sm text-[#cbd5e1]">بإشراف <span class="text-sky-300 font-semibold">wessam alghamdy63</span></p>
           </div>
         </a>
 

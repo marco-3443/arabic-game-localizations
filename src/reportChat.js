@@ -58,24 +58,24 @@ function renderBubble(msg) {
 
   if (isAdm) {
     return `
-      <div class="self-start max-w-[85%] sm:max-w-[75%] rounded-2xl rounded-tr-sm bg-amber-500/15 border border-amber-400/40 px-3.5 py-2.5 space-y-1">
-        <div class="flex items-center gap-2 text-[11px]">
-          <span class="px-2 py-0.5 rounded-full bg-amber-400 text-obsidian font-extrabold">المطور</span>
-          <span class="text-slate-400">${escapeHtml(timeStr)}</span>
+      <div class="self-start max-w-[85%] sm:max-w-[75%] rounded-2xl rounded-tr-sm bg-amber-500/15 border border-amber-400/45 px-4 py-3 space-y-1.5">
+        <div class="flex items-center gap-2 text-sm">
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-obsidian font-extrabold text-xs">المطور</span>
+          <span class="text-[#cbd5e1]">${escapeHtml(timeStr)}</span>
         </div>
-        ${msg.message ? `<p class="text-xs sm:text-sm text-slate-100 whitespace-pre-wrap leading-relaxed">${escapeHtml(msg.message)}</p>` : ''}
+        ${msg.message ? `<p class="text-base text-[#f8fafc] whitespace-pre-wrap leading-relaxed">${escapeHtml(msg.message)}</p>` : ''}
         ${imgsHtml}
       </div>
     `;
   }
 
   return `
-    <div class="self-end max-w-[85%] sm:max-w-[75%] rounded-2xl rounded-tl-sm bg-obsidian/90 border border-slate-700 px-3.5 py-2.5 space-y-1">
-      <div class="flex items-center justify-end gap-2 text-[11px]">
-        <span class="text-slate-500">${escapeHtml(timeStr)}</span>
+    <div class="self-end max-w-[85%] sm:max-w-[75%] rounded-2xl rounded-tl-sm bg-obsidian/90 border border-slate-600 px-4 py-3 space-y-1.5">
+      <div class="flex items-center justify-end gap-2 text-sm">
+        <span class="text-[#cbd5e1]">${escapeHtml(timeStr)}</span>
         <span class="text-sky-300 font-semibold" dir="ltr">${escapeHtml(msg.sender_email || msg.sender_id || msg.user_id || 'مستخدم')}</span>
       </div>
-      ${msg.message ? `<p class="text-xs sm:text-sm text-slate-200 whitespace-pre-wrap leading-relaxed">${escapeHtml(msg.message)}</p>` : ''}
+      ${msg.message ? `<p class="text-base text-[#e2e8f0] whitespace-pre-wrap leading-relaxed">${escapeHtml(msg.message)}</p>` : ''}
       ${imgsHtml}
     </div>
   `;
@@ -105,23 +105,23 @@ export function mountTicketChat({
   }
 
   container.innerHTML = `
-    <div class="mt-4 pt-4 border-t border-slate-800 space-y-3">
-      <div class="flex items-center justify-between text-xs text-slate-400">
-        <span class="font-bold text-slate-300">محادثة التذكرة</span>
+    <div class="mt-4 pt-4 border-t border-slate-700 space-y-3">
+      <div class="flex items-center justify-between text-sm sm:text-base text-[#cbd5e1]">
+        <span class="font-bold text-[#f8fafc]">محادثة التذكرة</span>
         <span>${list.length} رسالة</span>
       </div>
 
-      <div class="chat-messages-box flex flex-col gap-2.5 max-h-72 overflow-y-auto p-3 rounded-xl bg-obsidian/60 border border-slate-800/90">
+      <div class="chat-messages-box flex flex-col gap-3 max-h-80 overflow-y-auto p-3.5 rounded-xl bg-obsidian/70 border border-slate-700/90">
         ${
           list.length
             ? list.map(renderBubble).join('')
-            : '<p class="text-xs text-slate-500 text-center py-3">لا توجد ردود بعد — ابدأ المحادثة أدناه.</p>'
+            : '<p class="text-sm sm:text-base text-[#cbd5e1] text-center py-4">لا توجد ردود بعد — ابدأ المحادثة أدناه.</p>'
         }
       </div>
 
       ${
         locked
-          ? `<div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700 text-center text-xs sm:text-sm font-bold text-slate-400">
+          ? `<div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-600 text-center text-sm sm:text-base font-bold text-[#e2e8f0]">
               تم إغلاق هذه التذكرة من قِبل المطور
             </div>`
           : `<div class="space-y-2">
@@ -131,18 +131,18 @@ export function mountTicketChat({
                 <button
                   type="button"
                   title="إرفاق صورة"
-                  class="chat-attach-btn px-3 py-2.5 rounded-xl bg-obsidian border border-slate-700 hover:border-sky-400 text-slate-300 hover:text-sky-300 text-sm transition cursor-pointer shrink-0"
+                  class="chat-attach-btn px-3.5 py-3 rounded-xl bg-obsidian border border-slate-600 hover:border-sky-400 text-[#e2e8f0] hover:text-sky-300 text-base transition cursor-pointer shrink-0"
                 >
                   📎
                 </button>
                 <input
                   type="text"
-                  class="chat-text-input flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 focus:border-sky-400 text-xs sm:text-sm text-white focus:outline-none"
+                  class="chat-text-input flex-1 min-w-0 px-4 py-3 rounded-xl bg-obsidian border border-slate-600 focus:border-sky-400 text-base text-[#f8fafc] placeholder:text-slate-300/75 focus:outline-none"
                   placeholder="اكتب رسالتك هنا أو الصق صورة بـ Ctrl + V..."
                 />
                 <button
                   type="submit"
-                  class="chat-submit-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-amber-500 to-amber-400 text-obsidian hover:brightness-110 transition cursor-pointer shrink-0"
+                  class="chat-submit-btn px-5 py-3 rounded-xl text-base font-extrabold bg-gradient-to-r from-amber-500 to-amber-400 text-obsidian hover:brightness-110 transition cursor-pointer shrink-0"
                 >
                   إرسال
                 </button>

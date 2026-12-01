@@ -20,21 +20,21 @@
     <!-- Next-Gen Featured Spotlight Hero + Platform Stats -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
       <div id="spotlightHero" class="lg:col-span-9 relative rounded-3xl overflow-hidden border border-white/15 min-h-[340px] sm:min-h-[380px] flex items-end glass-card">
-        <div class="p-8 text-slate-400 text-sm">جاري تحميل المشروع المميز...</div>
+        <div class="p-8 text-[#e2e8f0] text-base">جاري تحميل المشروع المميز...</div>
       </div>
 
       <div class="lg:col-span-3 grid grid-cols-3 lg:grid-cols-1 gap-4">
         <div class="glass-card rounded-2xl p-5 flex flex-col justify-center">
-          <span class="text-xs text-slate-400">إجمالي المشاريع</span>
-          <span id="statTotal" class="text-2xl sm:text-4xl font-extrabold text-white mt-1">0</span>
+          <span class="text-sm sm:text-base font-bold text-[#cbd5e1]">إجمالي المشاريع</span>
+          <span id="statTotal" class="text-3xl sm:text-4xl font-extrabold text-[#f8fafc] mt-1">0</span>
         </div>
         <div class="glass-card rounded-2xl p-5 flex flex-col justify-center border-sky-400/25">
-          <span class="text-xs text-sky-300">مكتمل 100%</span>
-          <span id="statCompleted" class="text-2xl sm:text-4xl font-extrabold text-sky-400 mt-1">0</span>
+          <span class="text-sm sm:text-base font-bold text-sky-200">مكتمل 100%</span>
+          <span id="statCompleted" class="text-3xl sm:text-4xl font-extrabold text-sky-300 mt-1">0</span>
         </div>
         <div class="glass-card rounded-2xl p-5 flex flex-col justify-center border-violet-400/25">
-          <span class="text-xs text-violet-300">قيد التطوير</span>
-          <span id="statInProgress" class="text-2xl sm:text-4xl font-extrabold text-violet-400 mt-1">0</span>
+          <span class="text-sm sm:text-base font-bold text-violet-200">قيد التطوير</span>
+          <span id="statInProgress" class="text-3xl sm:text-4xl font-extrabold text-violet-300 mt-1">0</span>
         </div>
       </div>
     </section>
@@ -42,7 +42,7 @@
     <!-- Search & Filter Bar -->
     <section id="gamesCatalog" class="flex flex-wrap items-center justify-between gap-3 pt-2" aria-label="البحث والتصفية">
       <div class="flex-1 min-w-[260px] flex items-center gap-3 glass-card rounded-2xl px-4 py-3 focus-within:border-sky-400/70 transition">
-        <svg class="text-sky-400 shrink-0" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+        <svg class="text-sky-400 shrink-0" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
         </svg>
         <input
@@ -50,7 +50,7 @@
           type="search"
           placeholder="ابحث باسم اللعبة أو المحرك أو الوسم..."
           autocomplete="off"
-          class="w-full bg-transparent text-sm sm:text-base text-white placeholder:text-slate-500 focus:outline-none"
+          class="w-full bg-transparent text-base text-[#f8fafc] placeholder:text-slate-300/75 focus:outline-none"
         />
       </div>
 
@@ -67,7 +67,7 @@
       class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 pb-4"
       aria-live="polite"
     >
-      <div class="col-span-full text-center py-14 glass-card rounded-3xl text-slate-400">
+      <div class="col-span-full text-center py-14 glass-card rounded-3xl text-base text-[#e2e8f0]">
         جاري تحميل قائمة التعريبات...
       </div>
     </section>

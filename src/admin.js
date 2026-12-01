@@ -60,7 +60,7 @@ function renderReports() {
 
   if (filtered.length === 0) {
     adminReportsList.innerHTML =
-      '<div class="bg-card border border-slate-800 rounded-2xl p-8 text-center text-slate-400">لا توجد بلاغات مطابقة للفلترة الحالية.</div>';
+      '<div class="bg-card border border-slate-700 rounded-2xl p-8 text-center text-base text-[#e2e8f0]">لا توجد بلاغات مطابقة للفلترة الحالية.</div>';
     return;
   }
 
@@ -71,40 +71,40 @@ function renderReports() {
         ? `<div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-2">
             ${imgs
               .map(
-                (u) => `<img src="${escapeHtml(u)}" data-lightbox="${escapeHtml(u)}" class="rounded-xl border border-slate-800 aspect-video object-cover cursor-pointer hover:opacity-90" />`
+                (u) => `<img src="${escapeHtml(u)}" data-lightbox="${escapeHtml(u)}" class="rounded-xl border border-slate-700 aspect-video object-cover cursor-pointer hover:opacity-90" />`
               )
               .join('')}
           </div>`
         : '';
 
       return `
-        <article class="bg-card border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4" data-report-id="${escapeHtml(r.id)}">
+        <article class="bg-card border border-slate-700 rounded-2xl p-5 sm:p-6 space-y-4" data-report-id="${escapeHtml(r.id)}">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <div class="flex flex-wrap items-center gap-2 text-xs">
+              <div class="flex flex-wrap items-center gap-2 text-sm">
                 <span class="font-bold text-sky-300" dir="ltr">${escapeHtml(r.game_title || r.game_id)}</span>
-                <span class="text-slate-600">•</span>
-                <span class="text-slate-400" dir="ltr">${escapeHtml(r.user_email || r.user_id)}</span>
-                <span class="text-slate-600">•</span>
-                <span class="text-slate-500">${new Date(r.created_at).toLocaleString('ar-SA')}</span>
+                <span class="text-slate-400">•</span>
+                <span class="text-[#e2e8f0]" dir="ltr">${escapeHtml(r.user_email || r.user_id)}</span>
+                <span class="text-slate-400">•</span>
+                <span class="text-[#cbd5e1]">${new Date(r.created_at).toLocaleString('ar-SA')}</span>
               </div>
-              <h3 class="text-lg font-extrabold text-white mt-1">${escapeHtml(r.title)}</h3>
+              <h3 class="text-xl font-extrabold text-[#f8fafc] mt-1">${escapeHtml(r.title)}</h3>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-3 py-1 rounded-full text-xs font-bold border ${statusBadgeClass(r.status)}">${escapeHtml(r.status || 'قيد المراجعة')}</span>
-              <select class="admin-status-select cursor-pointer px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-amber-500/60 text-xs font-bold text-white transition">
+              <span class="px-3.5 py-1 rounded-full text-sm font-bold border ${statusBadgeClass(r.status)}">${escapeHtml(r.status || 'قيد المراجعة')}</span>
+              <select class="admin-status-select cursor-pointer px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-600 hover:border-amber-500/60 text-sm font-bold text-[#f8fafc] transition">
                 <option value="قيد المراجعة" ${r.status === 'قيد المراجعة' ? 'selected' : ''}>قيد المراجعة</option>
                 <option value="تم الحل" ${r.status === 'تم الحل' ? 'selected' : ''}>تم الحل</option>
                 <option value="مغلق" ${r.status === 'مغلق' ? 'selected' : ''}>مغلق</option>
               </select>
-              <button type="button" class="admin-del-btn py-1.5 px-3 rounded-xl text-xs font-bold bg-red-500/15 text-red-300 border border-red-400/30 hover:bg-red-500/25 transition cursor-pointer">
+              <button type="button" class="admin-del-btn py-2 px-3.5 rounded-xl text-sm font-bold bg-red-500/20 text-red-200 border border-red-400/40 hover:bg-red-500/30 transition cursor-pointer">
                 حذف
               </button>
             </div>
           </div>
 
-          <p class="text-sm text-slate-300 leading-relaxed">${escapeHtml(r.description)}</p>
+          <p class="text-base text-[#e2e8f0] leading-relaxed">${escapeHtml(r.description)}</p>
           ${imgsHtml}
           <div class="ticket-chat-slot"></div>
         </article>
