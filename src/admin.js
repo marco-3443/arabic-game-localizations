@@ -1,6 +1,7 @@
 import './style.css';
 import { supabase, isAdminUser } from './supabaseClient.js';
-import { escapeHtml, initNavbarAuth } from './navAuth.js';
+import { escapeHtml, initNavbarAuth } from './authNav.js';
+import { initFooter } from './footer.js';
 import {
   fetchMessagesGrouped,
   mountTicketChat,
@@ -200,6 +201,7 @@ adminFilterGame.addEventListener('change', renderReports);
 adminFilterStatus.addEventListener('change', renderReports);
 
 async function init() {
+  initFooter();
   const { data } = await supabase.auth.getUser();
   const user = data?.user ?? null;
   if (!isAdminUser(user)) {

@@ -1,5 +1,6 @@
 import './style.css';
-import { initNavbarAuth } from './navAuth.js';
+import { initNavbarAuth } from './authNav.js';
+import { initFooter } from './footer.js';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -135,6 +136,7 @@ function renderGames() {
 
 async function init() {
   void initNavbarAuth();
+  initFooter();
   try {
     const res = await fetch(`${import.meta.env.BASE_URL}data/games.json?t=${Date.now()}`, {
       cache: 'no-store',

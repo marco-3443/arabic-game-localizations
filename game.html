@@ -9,47 +9,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
 </head>
-<body class="bg-[#090b10] text-slate-100 font-sans min-h-screen antialiased relative">
+<body class="bg-[#080a0f] text-slate-100 font-sans min-h-screen flex flex-col antialiased relative">
   <div class="pointer-events-none fixed -top-48 -right-40 w-[34rem] h-[34rem] rounded-full bg-amber-500/12 blur-[140px]" aria-hidden="true"></div>
   <div class="pointer-events-none fixed -bottom-48 -left-40 w-[34rem] h-[34rem] rounded-full bg-sky-400/12 blur-[140px]" aria-hidden="true"></div>
 
-  <header class="sticky top-0 z-30 border-b border-white/10 bg-[#090b10]/85 backdrop-blur-md">
-    <div class="max-w-[1700px] w-[94%] mx-auto py-3.5 flex items-center justify-between gap-4">
-      <a href="./" class="flex items-center gap-3.5 group">
-        <span class="w-11 h-11 rounded-xl border border-white/10 bg-white/[0.03] group-hover:border-amber-400/60 transition grid place-items-center shrink-0">
-          <svg viewBox="0 0 40 40" width="28" height="28" fill="none" aria-hidden="true">
-            <polygon points="20,2.5 35,11.2 35,28.8 20,37.5 5,28.8 5,11.2" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.6" />
-            <path d="M12.5 23.5H25.5C27.4 23.5 28.5 22.3 28.5 20.6C28.5 18.8 27.1 17.5 25.1 17.5C22.9 17.5 20.6 19.2 19.2 23.5M14.5 23.5V26.2C14.5 27.7 13.4 28.8 11.8 28.8C10.5 28.8 9.6 28 9.6 26.8" stroke="#f59e0b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="24.5" cy="12.5" r="1.5" fill="#f59e0b" />
-          </svg>
-        </span>
-        <div>
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white group-hover:text-amber-300 transition">تعريبات الألعاب العربية</h1>
-          <p class="text-xs text-slate-400">بإشراف <span class="text-slate-300 font-semibold">wessam alghamdy63</span></p>
-        </div>
-      </a>
-      <nav id="navActions" class="flex items-center gap-2"></nav>
-    </div>
-  </header>
+  <header id="siteHeader"></header>
 
-  <main id="gamePageRoot" class="max-w-[1440px] w-[94%] mx-auto relative z-10 py-8 sm:py-10">
+  <main id="gamePageRoot" class="max-w-[1440px] w-[94%] mx-auto relative z-10 py-8 sm:py-10 flex-1">
     <div class="text-center py-16 glass-card rounded-2xl text-slate-400">
       جاري تحميل صفحة التعريب...
     </div>
   </main>
 
-  <footer class="border-t border-white/10 py-6 text-xs sm:text-sm text-slate-400">
-    <div class="max-w-[1700px] w-[94%] mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="space-y-1">
-        <div>جميع الحقوق محفوظة © <span id="yearNow"></span> — <strong class="text-amber-400">wessam alghamdy63</strong></div>
-        <p class="text-xs text-slate-500">جميع التعريبات مجانية ومطوّرة بأحدث تقنيات الذكاء الاصطناعي والهندسة العكسية — تابع موقعنا الرسمي دائماً للحصول على أحدث التحديثات والإصلاحات.</p>
-      </div>
-      <a href="https://www.patreon.com/cw/wessam_alghamdy63" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/35 text-xs font-bold transition">
-        <span aria-hidden="true">❤️</span>
-        <span>ادعمنا على Patreon</span>
-      </a>
-    </div>
-  </footer>
+  <footer id="siteFooter"></footer>
 
   <script type="module" src="/src/game.js"></script>
 </body>

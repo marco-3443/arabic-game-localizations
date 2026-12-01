@@ -1,5 +1,6 @@
 import './style.css';
-import { initNavbarAuth } from './navAuth.js';
+import { initNavbarAuth } from './authNav.js';
+import { initFooter } from './footer.js';
 
 const BASE = import.meta.env.BASE_URL;
 const root = document.getElementById('gamePageRoot');
@@ -252,6 +253,7 @@ function renderGamePage(game) {
 
 async function init() {
   void initNavbarAuth();
+  initFooter();
   const params = new URLSearchParams(window.location.search);
   const id = params.get('id');
   if (!id) {

@@ -1,6 +1,7 @@
 import './style.css';
 import { supabase } from './supabaseClient.js';
-import { escapeHtml, initNavbarAuth } from './navAuth.js';
+import { escapeHtml, initNavbarAuth } from './authNav.js';
+import { initFooter } from './footer.js';
 import { fetchMessagesGrouped } from './reportChat.js';
 
 const BASE = import.meta.env.BASE_URL;
@@ -269,6 +270,7 @@ reportForm.addEventListener('submit', async (e) => {
 });
 
 async function init() {
+  initFooter();
   currentUser = await initNavbarAuth();
   await loadGames();
 

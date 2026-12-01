@@ -1,7 +1,7 @@
 import { supabase, isAdminUser } from './supabaseClient.js';
 
 const BASE = import.meta.env.BASE_URL;
-const PATREON_URL = 'https://www.patreon.com/cw/wessam_alghamdy63';
+export const PATREON_URL = 'https://www.patreon.com/cw/wessam_alghamdy63';
 
 export function escapeHtml(value) {
   return String(value ?? '')
@@ -38,9 +38,11 @@ async function countOpenTickets(user, admin) {
   }
 }
 
-export async function initNavbarAuth(containerId = 'navActions') {
-  const host = document.getElementById(containerId);
-  if (!host) return null;
+export async function initNavbarAuth(headerId = 'siteHeader') {
+  const header = document.getElementById(headerId);
+  if (!header) return null;
+
+  header.className = 'sticky top-0 z-30 border-b border-white/10 bg-[#080a0f]/85 backdrop-blur-md';
 
   const currentPath = window.location.pathname;
   const isHome = currentPath === BASE || currentPath.endsWith('/index.html');
@@ -62,26 +64,22 @@ export async function initNavbarAuth(containerId = 'navActions') {
       <a href="${homeHref}" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
         isHome ? 'bg-white/10 text-white border border-white/15' : 'text-slate-300 hover:text-white hover:bg-white/5'
       }">
-        الرئيسية
+        🏠 الرئيسية
       </a>
       <a href="${reportsHref}" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
         isReports ? 'bg-sky-400/15 text-sky-300 border border-sky-400/35' : 'text-slate-300 hover:text-sky-300 hover:bg-white/5'
       }">
-        الإبلاغ عن مشكلة
-      </a>
-      <a href="${PATREON_URL}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/35 transition flex items-center gap-1.5">
-        <span aria-hidden="true">❤️</span>
-        <span>ادعمنا على Patreon</span>
+        🛠️ الإبلاغ عن مشكلة
       </a>
       ${
         user
           ? `<a href="${ticketsHref}" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 ${
               isTickets ? 'bg-sky-400/15 text-sky-300 border border-sky-400/35' : 'text-slate-300 hover:text-sky-300 hover:bg-white/5'
             }">
-              <span>تذاكري</span>
+              <span>💬 تذاكري</span>
               ${
                 ticketCount > 0
-                  ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-400 text-[#090b10] leading-none">${ticketCount}</span>`
+                  ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-400 text-[#080a0f] leading-none">${ticketCount}</span>`
                   : ''
               }
             </a>`
@@ -99,6 +97,10 @@ export async function initNavbarAuth(containerId = 'navActions') {
             </a>`
           : ''
       }
+      <a href="${PATREON_URL}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/35 transition flex items-center gap-1.5">
+        <span aria-hidden="true">❤️</span>
+        <span>ادعمنا على Patreon</span>
+      </a>
     `;
 
     const authActionsHtml = user
@@ -114,47 +116,56 @@ export async function initNavbarAuth(containerId = 'navActions') {
           تسجيل الدخول / حسابي
         </a>`;
 
-    host.innerHTML = `
-      <div class="hidden lg:flex items-center gap-2">
-        ${navLinksHtml}
-        <div class="h-5 w-px bg-white/10 mx-1"></div>
-        ${authActionsHtml}
-      </div>
-      <div class="flex lg:hidden items-center gap-2">
-        <button id="navMobileToggle" type="button" aria-label="القائمة" class="btn-ghost px-3 py-2">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-        </button>
-      </div>
-    `;
+    header.innerHTML = `
+      <div class="max-w-[1700px] w-[94%] mx-auto py-3.5 flex items-center justify-between gap-4">
+        <a href="${homeHref}" class="flex items-center gap-3.5 group">
+          <span class="w-11 h-11 rounded-xl border border-white/10 bg-white/[0.03] group-hover:border-amber-400/60 transition grid place-items-center shrink-0">
+            <svg viewBox="0 0 40 40" width="28" height="28" fill="none" aria-hidden="true">
+              <polygon points="20,2.5 35,11.2 35,28.8 20,37.5 5,28.8 5,11.2" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.6" />
+              <path d="M12.5 23.5H25.5C27.4 23.5 28.5 22.3 28.5 20.6C28.5 18.8 27.1 17.5 25.1 17.5C22.9 17.5 20.6 19.2 19.2 23.5M14.5 23.5V26.2C14.5 27.7 13.4 28.8 11.8 28.8C10.5 28.8 9.6 28 9.6 26.8" stroke="#f59e0b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="24.5" cy="12.5" r="1.5" fill="#f59e0b" />
+            </svg>
+          </span>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white group-hover:text-amber-300 transition">تعريبات الألعاب العربية</h1>
+            <p class="text-xs text-slate-400">بإشراف <span class="text-slate-300 font-semibold">wessam alghamdy63</span></p>
+          </div>
+        </a>
 
-    let drawer = document.getElementById('mobileNavDrawer');
-    if (!drawer) {
-      drawer = document.createElement('div');
-      drawer.id = 'mobileNavDrawer';
-      drawer.className = 'hidden lg:hidden border-t border-white/10 bg-[#090b10]/95 backdrop-blur-xl px-4 py-4 space-y-3';
-      const header = host.closest('header');
-      if (header) header.appendChild(drawer);
-    }
+        <nav class="hidden xl:flex items-center gap-2">
+          ${navLinksHtml}
+          <div class="h-5 w-px bg-white/10 mx-1"></div>
+          ${authActionsHtml}
+        </nav>
 
-    drawer.innerHTML = `
-      <div class="flex flex-col gap-1.5">
-        ${navLinksHtml}
+        <div class="flex xl:hidden items-center gap-2">
+          <button id="navMobileToggle" type="button" aria-label="القائمة" class="btn-ghost px-3 py-2">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
       </div>
-      <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
-        ${authActionsHtml}
+
+      <div id="mobileNavDrawer" class="hidden xl:hidden border-t border-white/10 bg-[#080a0f]/95 backdrop-blur-xl px-4 py-4 space-y-3">
+        <div class="flex flex-col gap-1.5">
+          ${navLinksHtml}
+        </div>
+        <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+          ${authActionsHtml}
+        </div>
       </div>
     `;
 
     const toggleBtn = document.getElementById('navMobileToggle');
-    if (toggleBtn) {
+    const drawer = document.getElementById('mobileNavDrawer');
+    if (toggleBtn && drawer) {
       toggleBtn.addEventListener('click', () => {
         drawer.classList.toggle('hidden');
       });
     }
 
-    document.querySelectorAll('[data-signout]').forEach((btn) => {
+    header.querySelectorAll('[data-signout]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         await supabase.auth.signOut();
         window.location.reload();

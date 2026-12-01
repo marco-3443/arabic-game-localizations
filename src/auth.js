@@ -1,6 +1,7 @@
 import './style.css';
 import { supabase, isAdminUser } from './supabaseClient.js';
-import { initNavbarAuth } from './navAuth.js';
+import { initNavbarAuth } from './authNav.js';
+import { initFooter } from './footer.js';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -110,6 +111,7 @@ profileSignOutBtn.addEventListener('click', async () => {
 });
 
 async function init() {
+  initFooter();
   const user = await initNavbarAuth();
   showUser(user);
 }

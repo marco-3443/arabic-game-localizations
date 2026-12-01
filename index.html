@@ -9,33 +9,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
 </head>
-<body class="bg-[#090b10] text-slate-100 font-sans min-h-screen antialiased relative">
-  <!-- Ambient Glows -->
+<body class="bg-[#080a0f] text-slate-100 font-sans min-h-screen flex flex-col antialiased relative">
   <div class="pointer-events-none fixed -top-48 -right-40 w-[34rem] h-[34rem] rounded-full bg-amber-500/12 blur-[140px]" aria-hidden="true"></div>
   <div class="pointer-events-none fixed -bottom-48 -left-40 w-[34rem] h-[34rem] rounded-full bg-sky-400/12 blur-[140px]" aria-hidden="true"></div>
 
-  <!-- Unified Sticky Navbar -->
-  <header class="sticky top-0 z-30 border-b border-white/10 bg-[#090b10]/85 backdrop-blur-md">
-    <div class="max-w-[1700px] w-[94%] mx-auto py-3.5 flex items-center justify-between gap-4">
-      <a href="./" class="flex items-center gap-3.5 group">
-        <span class="w-11 h-11 rounded-xl border border-white/10 bg-white/[0.03] group-hover:border-amber-400/60 transition grid place-items-center shrink-0">
-          <svg viewBox="0 0 40 40" width="28" height="28" fill="none" aria-hidden="true">
-            <polygon points="20,2.5 35,11.2 35,28.8 20,37.5 5,28.8 5,11.2" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.6" />
-            <path d="M12.5 23.5H25.5C27.4 23.5 28.5 22.3 28.5 20.6C28.5 18.8 27.1 17.5 25.1 17.5C22.9 17.5 20.6 19.2 19.2 23.5M14.5 23.5V26.2C14.5 27.7 13.4 28.8 11.8 28.8C10.5 28.8 9.6 28 9.6 26.8" stroke="#f59e0b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="24.5" cy="12.5" r="1.5" fill="#f59e0b" />
-          </svg>
-        </span>
-        <div>
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white group-hover:text-amber-300 transition">تعريبات الألعاب العربية</h1>
-          <p class="text-xs text-slate-400">بإشراف <span class="text-slate-300 font-semibold">wessam alghamdy63</span></p>
-        </div>
-      </a>
-      <nav id="navActions" class="flex items-center gap-2"></nav>
-    </div>
-  </header>
+  <header id="siteHeader"></header>
 
-  <main class="max-w-[1700px] w-[94%] mx-auto relative z-10 py-8 sm:py-12 space-y-8">
-    <!-- Hero + Quick Stats -->
+  <main class="max-w-[1700px] w-[94%] mx-auto relative z-10 py-8 sm:py-10 space-y-8 flex-1">
+    <!-- Hero + Stats -->
     <section class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
       <div class="lg:col-span-7 space-y-3.5">
         <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-sky-400/10 text-sky-300 border border-sky-400/30">
@@ -50,22 +31,22 @@
       </div>
 
       <div class="lg:col-span-5 grid grid-cols-3 gap-3">
-        <div class="rounded-2xl bg-[#090b10]/70 border border-white/10 p-4 text-center">
+        <div class="rounded-2xl bg-[#080a0f]/75 border border-white/10 p-4 text-center">
           <span id="statTotal" class="block text-2xl sm:text-3xl font-extrabold text-white">0</span>
           <span class="text-xs text-slate-400 mt-1 block">إجمالي المشاريع</span>
         </div>
-        <div class="rounded-2xl bg-[#090b10]/70 border border-white/10 p-4 text-center">
+        <div class="rounded-2xl bg-[#080a0f]/75 border border-white/10 p-4 text-center">
           <span id="statCompleted" class="block text-2xl sm:text-3xl font-extrabold text-sky-400">0</span>
           <span class="text-xs text-slate-400 mt-1 block">مكتمل 100%</span>
         </div>
-        <div class="rounded-2xl bg-[#090b10]/70 border border-white/10 p-4 text-center">
+        <div class="rounded-2xl bg-[#080a0f]/75 border border-white/10 p-4 text-center">
           <span id="statInProgress" class="block text-2xl sm:text-3xl font-extrabold text-amber-400">0</span>
           <span class="text-xs text-slate-400 mt-1 block">قيد التطوير</span>
         </div>
       </div>
     </section>
 
-    <!-- Search & Filter Controls -->
+    <!-- Search & Filter -->
     <section class="flex flex-wrap items-center justify-between gap-3" aria-label="البحث والتصفية">
       <div class="flex-1 min-w-[240px] flex items-center gap-2.5 glass-card rounded-xl px-4 py-2.5 focus-within:border-sky-400/60 transition">
         <svg class="text-slate-400 shrink-0" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
@@ -82,15 +63,15 @@
 
       <div id="filterPills" class="flex flex-wrap gap-2" role="tablist">
         <button type="button" data-filter="all" class="filter-btn active">الكل</button>
-        <button type="button" data-filter="مكتمل" class="filter-btn">مكتمل</button>
+        <button type="button" data-filter="مكتمل" class="filter-btn">مكتمل 100%</button>
         <button type="button" data-filter="قيد التطوير" class="filter-btn">قيد التطوير</button>
       </div>
     </section>
 
-    <!-- Responsive Game Cards Grid -->
+    <!-- Games Grid -->
     <section
       id="gamesGrid"
-      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-5 pb-6"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-5 pb-4"
       aria-live="polite"
     >
       <div class="col-span-full text-center py-12 glass-card rounded-2xl text-slate-400">
@@ -98,67 +79,42 @@
       </div>
     </section>
 
-    <!-- Localization Methodology Section -->
+    <!-- Methodology & Quality -->
     <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-5" aria-labelledby="methodologyTitle">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30 mb-2">
-            منهجية العمل والجودة
-          </span>
-          <h2 id="methodologyTitle" class="text-xl sm:text-2xl font-extrabold text-white">
-            كيف نعرّب الألعاب؟ (الجودة والاحترافية)
-          </h2>
-        </div>
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30 mb-2">
+          منهجية العمل والجودة
+        </span>
+        <h2 id="methodologyTitle" class="text-xl sm:text-2xl font-extrabold text-white">
+          منهجية العمل والجودة في مشاريع التعريب
+        </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="rounded-2xl bg-[#090b10]/70 border border-white/10 p-5 space-y-2">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl bg-[#080a0f]/75 border border-white/10 p-5 space-y-2">
           <div class="flex items-center gap-2.5">
             <span class="w-9 h-9 rounded-xl bg-sky-400/15 border border-sky-400/30 grid place-items-center text-base">🤖</span>
             <h3 class="text-base font-extrabold text-sky-300">توظيف الذكاء الاصطناعي باحترافية</h3>
           </div>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            استخدام نماذج الذكاء الاصطناعي المتقدمة كأداة مساعدة للترجمة السياقية العميقة وفهم مصطلحات كل لعبة، مع ربطها بأنظمة برمجية مخصصة لحماية الأكواد والوسوم والمتغيرات بدقة تامة.
+            استخدام نماذج الذكاء الاصطناعي المتقدمة للترجمة السياقية العميقة وفهم مصطلحات كل لعبة، مع ربطها بأنظمة برمجية مخصصة لحماية الأكواد والوسوم وضبط الخطوط العربية.
           </p>
         </div>
 
-        <div class="rounded-2xl bg-[#090b10]/70 border border-white/10 p-5 space-y-2">
-          <div class="flex items-center gap-2.5">
-            <span class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/30 grid place-items-center text-base">🛡️</span>
-            <h3 class="text-base font-extrabold text-amber-300">المراجعة والتدقيق الشامل</h3>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            إخضاع النصوص لفحوصات برمجية وبشرية دقيقة، وحقن خطوط عربية متوافقة مع محرك كل لعبة (RTL / Arabic Shaping) لضمان تجربة لعب متكاملة وخالية من الأخطاء التقنية.
-          </p>
-        </div>
-
-        <div class="rounded-2xl bg-[#090b10]/70 border border-white/10 p-5 space-y-2">
+        <div class="rounded-2xl bg-[#080a0f]/75 border border-white/10 p-5 space-y-2">
           <div class="flex items-center gap-2.5">
             <span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/30 grid place-items-center text-base">🔄</span>
-            <h3 class="text-base font-extrabold text-emerald-300">تحديثات دورية مستمرة</h3>
+            <h3 class="text-base font-extrabold text-emerald-300">تحديثات مستمرة ودعم فني</h3>
           </div>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            تحصل جميع التعريبات على تحديثات دورية لإصلاح أي مشاكل تقنية وتحسين الصياغة باستمرار، لذا يُنصح بزيارة الموقع الرسمي دائماً للحصول على أحدث نسخة.
+            التعريبات قابلة للتحديث المستمر لإصلاح أي أخطاء وتحسين الصياغة؛ لذا نحث الزوار على متابعة الموقع الرسمي دائماً للحصول على أحدث نسخة وأفضل جودة.
           </p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-white/10 py-6 text-xs sm:text-sm text-slate-400">
-    <div class="max-w-[1700px] w-[94%] mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="space-y-1">
-        <div>جميع الحقوق محفوظة © <span id="yearNow"></span> — <strong class="text-amber-400">wessam alghamdy63</strong></div>
-        <p class="text-xs text-slate-500">جميع التعريبات مجانية ومطوّرة بأحدث تقنيات الذكاء الاصطناعي والهندسة العكسية — تابع موقعنا الرسمي دائماً للحصول على أحدث التحديثات والإصلاحات.</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-3">
-        <a href="https://www.patreon.com/cw/wessam_alghamdy63" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/35 text-xs font-bold transition">
-          <span aria-hidden="true">❤️</span>
-          <span>ادعمنا على Patreon</span>
-        </a>
-      </div>
-    </div>
-  </footer>
+  <footer id="siteFooter"></footer>
 
   <script type="module" src="/src/main.js"></script>
 </body>

@@ -1,6 +1,7 @@
 import './style.css';
 import { supabase, isAdminUser } from './supabaseClient.js';
-import { escapeHtml, initNavbarAuth } from './navAuth.js';
+import { escapeHtml, initNavbarAuth } from './authNav.js';
+import { initFooter } from './footer.js';
 import {
   fetchMessagesGrouped,
   mountTicketChat,
@@ -201,6 +202,7 @@ async function loadTickets() {
 }
 
 async function init() {
+  initFooter();
   currentUser = await initNavbarAuth();
   if (!currentUser) {
     ticketsLoginBox.classList.remove('hidden');

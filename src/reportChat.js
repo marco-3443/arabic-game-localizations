@@ -1,5 +1,5 @@
 import { supabase } from './supabaseClient.js';
-import { escapeHtml } from './navAuth.js';
+import { escapeHtml } from './authNav.js';
 
 export async function fetchMessagesGrouped(reportIds) {
   const map = new Map();
@@ -73,7 +73,7 @@ function renderBubble(msg) {
     <div class="self-end max-w-[85%] sm:max-w-[75%] rounded-2xl rounded-tl-sm bg-obsidian/90 border border-slate-700 px-3.5 py-2.5 space-y-1">
       <div class="flex items-center justify-end gap-2 text-[11px]">
         <span class="text-slate-500">${escapeHtml(timeStr)}</span>
-        <span class="text-sky-300 font-semibold" dir="ltr">${escapeHtml(msg.sender_email || 'مستخدم')}</span>
+        <span class="text-sky-300 font-semibold" dir="ltr">${escapeHtml(msg.sender_email || msg.sender_id || msg.user_id || 'مستخدم')}</span>
       </div>
       ${msg.message ? `<p class="text-xs sm:text-sm text-slate-200 whitespace-pre-wrap leading-relaxed">${escapeHtml(msg.message)}</p>` : ''}
       ${imgsHtml}
