@@ -51,6 +51,7 @@
   function openModal(game) {
     modalCover.src = game.cover;
     modalCover.alt = game.title_en;
+    modalCover.className = game.cover && game.cover.endsWith('.png') ? 'cover-contain' : '';
     modalStatus.textContent = game.status;
     modalStatus.className = `modal-badge ${
       game.status === 'مكتمل' ? 'status-complete' : 'status-wip'
@@ -113,7 +114,9 @@
         return `
           <article class="game-card" data-id="${escapeHtml(game.id)}" tabindex="0">
             <div class="card-cover">
-              <img src="${escapeHtml(game.cover)}" alt="${escapeHtml(game.title_en)}" loading="lazy" />
+              <img src="${escapeHtml(game.cover)}" alt="${escapeHtml(game.title_en)}" class="${
+          game.cover && game.cover.endsWith('.png') ? 'cover-contain' : ''
+        }" loading="lazy" />
               <span class="status-badge ${statusClass}">${escapeHtml(game.status)}</span>
             </div>
             <div class="card-body">

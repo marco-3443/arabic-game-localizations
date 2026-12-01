@@ -17,7 +17,7 @@
       "version": "v0.4-alpha",
       "file_size": "قريباً",
       "updated_at": "2026-12-01",
-      "cover": "assets/covers/phantom-blade-zero.svg",
+      "cover": "assets/covers/phantom-blade-zero.jpg",
       "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/tag/pbz-ar",
       "description": "تعريب احترافي للعبة الأكشن المنتظرة Phantom Blade Zero، يشمل تعريب القوائم والواجهات والخطوط العربية المخصصة مع دعم كامل للاتجاه من اليمين إلى اليسار.",
       "install_steps": [
@@ -41,7 +41,7 @@
       "version": "v1.0",
       "file_size": "48.5 MB",
       "updated_at": "2026-12-01",
-      "cover": "assets/covers/phoenix-wright-trilogy.svg",
+      "cover": "assets/covers/phoenix-wright-trilogy.jpg",
       "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/tag/pw-trilogy-ar",
       "description": "تعريب كامل لثلاثية المحامي فينيكس رايت يشمل جميع القضايا والحوارات وسجل الأدلة والقوائم، مع الحفاظ على الطابع القانوني والدرامي للغة العربية الفصحى.",
       "install_steps": [
@@ -65,7 +65,7 @@
       "version": "v1.0",
       "file_size": "24.2 MB",
       "updated_at": "2026-12-01",
-      "cover": "assets/covers/oneshot.svg",
+      "cover": "assets/covers/oneshot.jpg",
       "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/tag/oneshot-ar",
       "description": "تعريب كامل للعبة OneShot يشمل الحوارات والألغاز التفاعلية ورسائل النظام مع خطوط عربية متوافقة مع محرك اللعبة.",
       "install_steps": [
@@ -88,7 +88,7 @@
       "version": "v1.0",
       "file_size": "19.8 MB",
       "updated_at": "2026-12-01",
-      "cover": "assets/covers/changed.svg",
+      "cover": "assets/covers/changed.jpg",
       "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/tag/changed-ar",
       "description": "تعريب كامل لنصوص وقوائم ومذكرات لعبة Changed مع ضبط الهوامش ومنع تداخل النصوص العربية داخل مربعات الحوار.",
       "install_steps": [
@@ -111,7 +111,7 @@
       "version": "v1.0",
       "file_size": "12.4 MB",
       "updated_at": "2026-12-01",
-      "cover": "assets/covers/atlauncher.svg",
+      "cover": "assets/covers/atlauncher.png",
       "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/tag/atlauncher-ar",
       "description": "تعريب كامل لواجهة مشغّل ATLauncher وقوائم إدارة الحزم والإعدادات لتسهيل استخدامه باللغة العربية.",
       "install_steps": [
