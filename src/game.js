@@ -102,6 +102,9 @@ function renderGamePage(game) {
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-400/15 text-sky-300 border border-sky-400/30">${escapeHtml(game.version)}</span>
           </div>
           <p class="text-sm sm:text-base text-slate-300 leading-relaxed">${escapeHtml(game.description || '')}</p>
+          <div class="rounded-xl bg-sky-400/10 border border-sky-400/25 px-4 py-2.5 text-xs sm:text-sm font-bold text-sky-200">
+            ✨ مُعرَّب باحترافية باستخدام تقنيات الذكاء الاصطناعي المتقدمة مع التدقيق الشامل وضبط الخطوط
+          </div>
         </div>
 
         <section class="bg-card border border-slate-800 rounded-2xl p-6 space-y-4">

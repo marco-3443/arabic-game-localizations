@@ -90,24 +90,62 @@
     <!-- Responsive Game Cards Grid -->
     <section
       id="gamesGrid"
-      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-5 pb-12"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-5 pb-6"
       aria-live="polite"
     >
       <div class="col-span-full text-center py-12 glass-card rounded-2xl text-slate-400">
         جاري تحميل قائمة التعريبات...
       </div>
     </section>
+
+    <!-- Localization Methodology Section -->
+    <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-5" aria-labelledby="methodologyTitle">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30 mb-2">
+            منهجية العمل والجودة
+          </span>
+          <h2 id="methodologyTitle" class="text-xl sm:text-2xl font-extrabold text-white">
+            كيف نعرّب الألعاب؟ (الجودة والاحترافية)
+          </h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl bg-[#090b10]/70 border border-white/10 p-5 space-y-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-sky-400/15 border border-sky-400/30 grid place-items-center text-base">🤖</span>
+            <h3 class="text-base font-extrabold text-sky-300">توظيف الذكاء الاصطناعي باحترافية</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            استخدام نماذج الذكاء الاصطناعي المتقدمة كأداة مساعدة للترجمة السياقية العميقة وفهم مصطلحات كل لعبة، مع ربطها بأنظمة برمجية مخصصة لحماية الأكواد والوسوم والمتغيرات بدقة تامة.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-[#090b10]/70 border border-white/10 p-5 space-y-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/30 grid place-items-center text-base">🛡️</span>
+            <h3 class="text-base font-extrabold text-amber-300">المراجعة والتدقيق الشامل</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            إخضاع النصوص لفحوصات برمجية وبشرية دقيقة، وحقن خطوط عربية متوافقة مع محرك كل لعبة (RTL / Arabic Shaping) لضمان تجربة لعب متكاملة وخالية من الأخطاء التقنية.
+          </p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="border-t border-white/10 py-6 text-xs sm:text-sm text-slate-400">
     <div class="max-w-[1700px] w-[94%] mx-auto flex flex-wrap items-center justify-between gap-3">
-      <span>جميع الحقوق محفوظة © <span id="yearNow"></span> — <strong class="text-amber-400">wessam alghamdy63</strong></span>
+      <div class="space-y-1">
+        <div>جميع الحقوق محفوظة © <span id="yearNow"></span> — <strong class="text-amber-400">wessam alghamdy63</strong></div>
+        <p class="text-xs text-slate-500">جميع التعريبات مجانية ومطوّرة بأحدث تقنيات الذكاء الاصطناعي والهندسة العكسية تحت إشراف wessam alghamdy63</p>
+      </div>
       <div class="flex flex-wrap items-center gap-3">
         <a href="https://www.patreon.com/cw/wessam_alghamdy63" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/35 text-xs font-bold transition">
           <span aria-hidden="true">❤️</span>
           <span>ادعمنا على Patreon</span>
         </a>
-        <span class="text-slate-500">يتم البناء والنشر تلقائياً عبر Vite + GitHub Actions</span>
       </div>
     </div>
   </footer>
