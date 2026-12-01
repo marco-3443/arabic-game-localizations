@@ -51,6 +51,8 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
   const isReports = currentPath.endsWith('/reports.html');
   const isTickets = currentPath.endsWith('/tickets.html');
   const isAdminPage = currentPath.endsWith('/admin.html');
+  const isProfilePage =
+    currentPath.endsWith('/profile.html') || currentPath.endsWith('/profile-admin.html');
 
   const render = async (user) => {
     const admin = isAdminUser(user);
@@ -59,6 +61,7 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
     const suggestionsHref = `${BASE}suggestions.html`;
     const reportsHref = `${BASE}reports.html`;
     const ticketsHref = `${BASE}tickets.html`;
+    const profileHref = `${BASE}profile.html`;
     const authHref = `${BASE}auth.html`;
     const adminHref = `${BASE}admin.html`;
 
@@ -74,6 +77,7 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
       <a href="${methodologyHref}" class="${navLinkCls(isMethodology)}">📖 منهجية التعريب</a>
       <a href="${suggestionsHref}" class="${navLinkCls(isSuggestions)}">💡 اقتراح لعبة</a>
       <a href="${reportsHref}" class="${navLinkCls(isReports)}">🛠️ الإبلاغ عن مشكلة</a>
+      <a href="${profileHref}" class="${navLinkCls(isProfilePage)}">👤 ملفي الشخصي</a>
       ${
         user
           ? `<a href="${ticketsHref}" class="${navLinkCls(isTickets)}">
