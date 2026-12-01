@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تعريبات الألعاب العربية | wessam alghamdy63</title>
+  <meta name="description" content="منصة مجانية بالكامل لعرض ونشر تعريبات ألعاب الفيديو العربية باحترافية وجودة عالية — تطوير وإشراف wessam alghamdy63" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <span class="free-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          مجانية 100% ومفتوحة للمجتمع العربي
+        </span>
+        <span class="dev-pill">إشراف وتطوير: <strong>wessam alghamdy63</strong></span>
+      </div>
+
+      <h1 class="hero-title">
+        مكتبة <span class="accent-gradient">التعريبات العربية</span> للألعاب
+      </h1>
+      <p class="hero-subtitle">
+        تعريبات احترافية مصممة بعناية لتوافق الخط العربي والهوامش السليمة، متاحة للتحميل المباشر والمجاني للجميع.
+      </p>
+
+      <div class="hero-controls">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="ابحث باسم اللعبة بالعربية أو الإنجليزية..."
+            autocomplete="off"
+            aria-label="ابحث عن لعبة"
+          />
+        </div>
+
+        <div class="filter-group" role="tablist" aria-label="تصفية حسب الحالة">
+          <button type="button" class="filter-btn active" data-filter="all">
+            الكل <span class="filter-count" id="countAll">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="completed">
+            مكتمل <span class="filter-count" id="countCompleted">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="in_progress">
+            قيد التطوير <span class="filter-count" id="countProgress">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section id="gamesGrid" class="games-grid" aria-live="polite"></section>
+
+    <div id="emptyState" class="empty-state hidden">
+      <div class="empty-icon" aria-hidden="true">🎮</div>
+      <h3>لم يتم العثور على ألعاب مطابقة</h3>
+      <p>جرّب البحث بكلمة أخرى أو إعادة ضبط الفلتر.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        جميع التعريبات مجانية بالكامل ومفتوحة للمجتمع العربي — الإعداد والتطوير الهندسي:
+        <strong class="footer-author">wessam alghamdy63</strong>
+      </p>
+      <span class="footer-note">مستضاف عبر GitHub Pages</span>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="gameModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" id="modalClose" class="modal-close" aria-label="إغلاق النافذة">✕</button>
+
+      <div class="modal-header">
+        <img id="modalCover" class="modal-cover" src="" alt="" />
+        <div class="modal-head-info">
+          <span id="modalBadge" class="status-badge"></span>
+          <h2 id="modalTitle" class="modal-title"></h2>
+          <p id="modalSubtitle" class="modal-subtitle"></p>
+
+          <div class="modal-meta-row">
+            <span class="meta-chip">المحرك: <strong id="modalEngine"></strong></span>
+            <span class="meta-chip">الإصدار: <strong id="modalVersion"></strong></span>
+            <span class="meta-chip">الحجم: <strong id="modalSize"></strong></span>
+            <span class="meta-chip">المنصة: <strong id="modalPlatform"></strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-section">
+          <h3>عن التعريب</h3>
+          <p id="modalDescription" class="modal-desc"></p>
+        </div>
+
+        <div class="modal-section">
+          <h3>المميزات</h3>
+          <ul id="modalFeatures" class="features-list"></ul>
+        </div>
+
+        <div class="modal-section">
+          <h3>خطوات التركيب</h3>
+          <ol id="modalSteps" class="steps-list"></ol>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <a id="modalDownloadBtn" class="download-btn" href="#" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span id="modalDownloadLabel">تحميل التعريب مجاناً</span>
+        </a>
+        <span id="modalDownloadHint" class="download-hint hidden"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
