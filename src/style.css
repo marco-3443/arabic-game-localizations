@@ -4,7 +4,7 @@
 
 @layer base {
   html {
-    font-size: clamp(17px, 1.15vw + 6px, 28px) !important;
+    font-size: clamp(15px, 0.72vw + 6px, 20px) !important;
     scroll-behavior: smooth;
   }
 
@@ -29,8 +29,8 @@
   select,
   textarea,
   button {
-    font-size: max(1rem, 17px);
-    line-height: 1.85;
+    font-size: max(0.95rem, 16px);
+    line-height: 1.55;
   }
 
   h1,
@@ -45,7 +45,7 @@
   dd {
     color: #f1f5f9;
     font-weight: 500;
-    line-height: 1.85;
+    line-height: 1.55;
   }
 }
 

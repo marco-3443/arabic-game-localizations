@@ -48,41 +48,44 @@ function renderSpotlight(games) {
     <div class="absolute inset-0 bg-gradient-to-t from-[#050811] via-[#050811]/75 to-transparent"></div>
     <div class="absolute inset-0 bg-gradient-to-l from-[#050811]/90 via-[#050811]/40 to-transparent"></div>
 
-    <div class="relative z-10 w-full p-6 sm:p-9 lg:p-10 space-y-4">
-      <div class="flex flex-wrap items-center gap-2.5">
-        <span class="px-3.5 py-1 rounded-full text-sm font-extrabold bg-gradient-to-r from-sky-500/30 to-violet-500/30 text-sky-100 border border-sky-400/45">
+    <div class="relative z-10 w-full p-5 sm:p-6 space-y-2.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="px-3 py-0.5 rounded-full text-sm font-extrabold bg-gradient-to-r from-sky-500/30 to-violet-500/30 text-sky-100 border border-sky-400/45">
           ✨ المشروع المميز حالياً
         </span>
-        <span class="px-3.5 py-1 rounded-full text-sm font-bold bg-violet-500/25 text-violet-100 border border-violet-400/40">
+        <span class="px-3 py-0.5 rounded-full text-sm font-bold bg-violet-500/25 text-violet-100 border border-violet-400/40">
           ${escapeHtml(featured.engine || 'UE5')} • ${escapeHtml(featured.version)}
         </span>
       </div>
 
-      <h2 dir="ltr" class="text-3xl sm:text-5xl font-extrabold text-[#f8fafc] tracking-tight text-start">
-        ${escapeHtml(featured.title_en)}
-      </h2>
-
-      <p class="text-base sm:text-lg text-[#e2e8f0] max-w-2xl leading-relaxed">
-        ${escapeHtml(featured.description || '')}
-      </p>
-
-      <div class="max-w-xl space-y-2 pt-1">
-        <div class="flex justify-between text-sm sm:text-base font-bold">
-          <span class="text-sky-200">${escapeHtml(featured.stage_note || featured.status)}</span>
-          <span class="text-[#f8fafc]">${Number(featured.progress)}%</span>
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="space-y-1.5 max-w-2xl">
+          <h2 dir="ltr" class="text-2xl sm:text-4xl font-extrabold text-[#f8fafc] tracking-tight text-start">
+            ${escapeHtml(featured.title_en)}
+          </h2>
+          <p class="text-sm sm:text-base text-[#e2e8f0] line-clamp-2">
+            ${escapeHtml(featured.description || '')}
+          </p>
         </div>
-        <div class="h-3 rounded-full bg-white/10 overflow-hidden border border-white/10">
-          <div class="h-full rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-violet-500" style="width: ${Number(featured.progress)}%"></div>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <a href="${escapeHtml(gameHref)}" class="btn-gold px-5 py-2.5 text-sm sm:text-base">
+            عرض الصفحة والتحميل ←
+          </a>
+          <a href="#gamesCatalog" class="btn-ghost px-4 py-2.5 text-sm sm:text-base">
+            تصفح المشاريع
+          </a>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3 pt-2">
-        <a href="${escapeHtml(gameHref)}" class="btn-gold px-6 py-3 text-base">
-          عرض الصفحة والتحميل ←
-        </a>
-        <a href="#gamesCatalog" class="btn-ghost px-5 py-3 text-base">
-          تصفح جميع المشاريع
-        </a>
+      <div class="max-w-xl space-y-1.5">
+        <div class="flex justify-between text-sm font-bold">
+          <span class="text-sky-200">${escapeHtml(featured.stage_note || featured.status)}</span>
+          <span class="text-[#f8fafc]">${Number(featured.progress)}%</span>
+        </div>
+        <div class="h-2.5 rounded-full bg-white/10 overflow-hidden border border-white/10">
+          <div class="h-full rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-violet-500" style="width: ${Number(featured.progress)}%"></div>
+        </div>
       </div>
     </div>
   `;
