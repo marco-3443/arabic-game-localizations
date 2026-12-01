@@ -64,8 +64,8 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
 
     const navLinkCls = (active) =>
       active
-        ? 'inline-flex items-center gap-1 px-2.5 2xl:px-3 py-1.5 2xl:py-2 rounded-xl text-xs 2xl:text-sm font-extrabold bg-[#fbbf24] text-[#060911] whitespace-nowrap transition'
-        : 'inline-flex items-center gap-1 px-2.5 2xl:px-3 py-1.5 2xl:py-2 rounded-xl text-xs 2xl:text-sm font-bold text-white hover:bg-[#0f1626] hover:text-[#38bdf8] border border-transparent hover:border-[#1e293b] whitespace-nowrap transition';
+        ? 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-extrabold bg-[#fbbf24] text-[#060911] whitespace-nowrap transition'
+        : 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-bold text-white hover:bg-[#0f1626] hover:text-[#38bdf8] border border-transparent hover:border-[#1e293b] whitespace-nowrap transition';
 
     const navTabsHtml = `
       <a href="${homeHref}" class="${navLinkCls(isHome)}">🏠 الرئيسية</a>
@@ -85,7 +85,7 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
       }
       ${
         admin
-          ? `<a href="${adminHref}" class="inline-flex items-center gap-1 px-2.5 2xl:px-3 py-1.5 2xl:py-2 rounded-xl text-xs 2xl:text-sm font-extrabold whitespace-nowrap transition ${
+          ? `<a href="${adminHref}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-extrabold whitespace-nowrap transition ${
               isAdminPage
                 ? 'bg-[#38bdf8] text-[#060911]'
                 : 'bg-[#0f1626] text-[#fbbf24] border border-[#fbbf24]/50 hover:bg-[#fbbf24] hover:text-[#060911]'
@@ -97,7 +97,7 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
     `;
 
     const patreonBtnHtml = `
-      <a href="${PATREON_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 2xl:px-3 py-1.5 2xl:py-2 rounded-xl text-xs 2xl:text-sm font-extrabold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/50 whitespace-nowrap transition">
+      <a href="${PATREON_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-extrabold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/50 whitespace-nowrap transition">
         <span aria-hidden="true">❤️</span>
         <span>ادعمنا على Patreon</span>
       </a>
@@ -105,14 +105,14 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
 
     const authActionsHtml = user
       ? `<div class="flex items-center gap-1.5 shrink-0">
-          <a href="${authHref}" class="px-2.5 2xl:px-3 py-1.5 2xl:py-2 rounded-xl bg-[#0f1626] border border-[#1e293b] text-xs 2xl:text-sm font-bold text-white hover:border-[#38bdf8] whitespace-nowrap transition" title="${escapeHtml(user.email)}">
+          <a href="${authHref}" class="px-3 py-2 rounded-xl bg-[#0f1626] border border-[#1e293b] text-sm font-bold text-white hover:border-[#38bdf8] whitespace-nowrap transition" title="${escapeHtml(user.email)}">
             ${admin ? '👑 ' : ''}${escapeHtml(user.email)}
           </a>
-          <button type="button" data-signout class="px-2.5 2xl:px-3 py-1.5 2xl:py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-400/40 text-xs 2xl:text-sm font-extrabold text-red-200 whitespace-nowrap transition cursor-pointer">
+          <button type="button" data-signout class="px-3 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-400/40 text-sm font-extrabold text-red-200 whitespace-nowrap transition cursor-pointer">
             خروج
           </button>
         </div>`
-      : `<a href="${authHref}" class="btn-sky text-xs 2xl:text-sm py-1.5 2xl:py-2 px-3 whitespace-nowrap">
+      : `<a href="${authHref}" class="btn-sky text-sm py-2 px-3.5 whitespace-nowrap">
           تسجيل الدخول / حسابي
         </a>`;
 
@@ -131,15 +131,14 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
           </div>
         </a>
 
-        <div class="order-2 flex xl:hidden items-center gap-2">
-          <button id="navMobileToggle" type="button" aria-label="القائمة" class="btn-ghost px-3 py-2">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M4 6h16M4 12h16M4 18h16"/>
-            </svg>
+        <div class="order-2 flex min-[1440px]:hidden items-center gap-2">
+          <button id="navMobileToggle" type="button" aria-label="القائمة" class="btn-ghost px-3 py-2 text-sm whitespace-nowrap">
+            <span>☰</span>
+            <span>القائمة</span>
           </button>
         </div>
 
-        <nav class="order-2 hidden xl:flex items-center gap-1 min-w-0">
+        <nav class="order-2 hidden min-[1440px]:flex items-center gap-1 min-w-0">
           ${navTabsHtml}
         </nav>
 
@@ -149,7 +148,7 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
         </div>
       </div>
 
-      <div id="mobileNavDrawer" class="hidden xl:hidden border-t border-[#1e293b] bg-[#060911] px-4 py-3">
+      <div id="mobileNavDrawer" class="hidden min-[1440px]:hidden border-t border-[#1e293b] bg-[#060911] px-4 py-3">
         <div class="site-container flex flex-col gap-1.5">
           ${navTabsHtml}
         </div>
