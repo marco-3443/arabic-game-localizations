@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اقتراح لعبة للتعريب | wessam alghamdy63</title>
+  <meta name="description" content="اقترح ألعاب Steam للتعريب وصوّت للألعاب الأكثر طلباً" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="siteHeader"></header>
+
+  <main class="site-container py-5 space-y-5 flex-1">
+    <!-- Header Banner -->
+    <section class="surface-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+      <div class="space-y-1">
+        <h1 class="text-2xl sm:text-3xl font-black text-white">💡 اقتراح لعبة للتعريب</h1>
+        <p class="text-base text-slate-200">
+          ابحث عن اللعبة في متجر <strong class="text-[#38bdf8]">Steam</strong> الرسمي لتأكيد وجودها، أو صوّت لاقتراحات اللاعبين الآخرين.
+        </p>
+      </div>
+      <div class="px-4 py-2 rounded-xl bg-[#060911] border border-[#1e293b] flex items-center gap-2">
+        <span class="text-sm font-bold text-slate-300">إجمالي الاقتراحات:</span>
+        <strong id="suggestionsCount" class="text-lg font-black text-[#fbbf24]">0</strong>
+      </div>
+    </section>
+
+    <!-- Guest Login Prompt -->
+    <div id="suggestionsLoginBox" class="hidden surface-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4 border-[#fbbf24]/50">
+      <p class="text-base sm:text-lg font-extrabold text-white">
+        سجّل دخولك لتتمكن من اقتراح لعبة جديدة من Steam أو التصويت للألعاب المقترحة.
+      </p>
+      <a id="suggestionsLoginBtn" href="./auth.html?redirect=suggestions.html" class="btn-gold">
+        تسجيل الدخول / إنشاء حساب
+      </a>
+    </div>
+
+    <!-- Suggestion Form (Authenticated Only) -->
+    <form id="suggestionForm" class="hidden surface-card rounded-2xl p-5 space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Search in Steam -->
+        <div class="space-y-2">
+          <label for="steamSearchInput" class="block text-sm sm:text-base font-extrabold text-white">
+            1. ابحث عن اسم اللعبة في Steam (إجباري) <span class="text-red-400">*</span>
+          </label>
+          <div class="flex gap-2">
+            <input
+              id="steamSearchInput"
+              type="search"
+              placeholder="مثال: Hollow Knight أو Sekiro..."
+              autocomplete="off"
+              class="ui-input flex-1 min-w-0"
+            />
+            <button id="steamSearchBtn" type="button" class="btn-sky px-4 py-2.5 shrink-0">
+              🔍 بحث
+            </button>
+          </div>
+        </div>
+
+        <!-- Direct Steam URL Fallback -->
+        <div class="space-y-2">
+          <label for="steamUrlInput" class="block text-sm sm:text-base font-extrabold text-white">
+            أو الصق رابط اللعبة المباشر من Steam
+          </label>
+          <div class="flex gap-2">
+            <input
+              id="steamUrlInput"
+              type="url"
+              dir="ltr"
+              placeholder="https://store.steampowered.com/app/367520/..."
+              class="ui-input flex-1 min-w-0"
+            />
+            <button id="steamUrlVerifyBtn" type="button" class="btn-ghost px-4 py-2.5 shrink-0">
+              تحقق
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Steam Search Results -->
+      <div id="steamSearchStatus" class="hidden text-sm font-bold text-[#38bdf8]"></div>
+      <div id="steamResultsGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-80 overflow-y-auto p-1"></div>
+
+      <!-- Confirmed Steam Game Card -->
+      <div id="confirmedGameCard" class="hidden rounded-xl bg-emerald-500/15 border border-emerald-400/50 p-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <img id="confirmedCover" src="" alt="" class="w-28 h-14 object-cover rounded-lg border border-[#1e293b] shrink-0" />
+          <div class="min-w-0">
+            <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-black bg-emerald-500 text-[#060911] mb-1">
+              ✅ لعبة مؤكدة في Steam
+            </span>
+            <div id="confirmedTitle" dir="ltr" class="text-lg font-black text-white truncate"></div>
+            <div id="confirmedAppId" class="text-xs font-bold text-emerald-200"></div>
+          </div>
+        </div>
+        <button id="clearConfirmedBtn" type="button" class="btn-ghost text-sm py-1.5 px-3">
+          تغيير اللعبة
+        </button>
+      </div>
+
+      <!-- Duplicate Game Alert -->
+      <div id="duplicateAlertBox" class="hidden rounded-xl bg-[#fbbf24]/15 border border-[#fbbf24]/50 p-4 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-sm sm:text-base font-extrabold text-[#fbbf24]">
+          هذه اللعبة مقترحة مسبقاً من لاعب آخر! يمكنك التصويت لها مباشرة لدعم تعريبها.
+        </p>
+        <button id="duplicateVoteBtn" type="button" class="btn-gold text-sm py-2 px-4">
+          🔥 التصويت لهذه اللعبة (+1)
+        </button>
+      </div>
+
+      <!-- Optional Notes -->
+      <div>
+        <label for="suggestionNotes" class="block text-sm sm:text-base font-extrabold text-white mb-1.5">
+          ملاحظات إضافية (اختياري)
+        </label>
+        <input
+          id="suggestionNotes"
+          type="text"
+          maxlength="240"
+          placeholder="مثال: اللعبة قصصية وتستحق التعريب بشدة..."
+          class="ui-input"
+        />
+      </div>
+
+      <div id="suggestionFeedback" class="hidden text-sm sm:text-base font-bold rounded-xl p-3.5 border"></div>
+
+      <button
+        id="submitSuggestionBtn"
+        type="submit"
+        disabled
+        class="btn-gold px-7 py-3 disabled:opacity-45 disabled:cursor-not-allowed"
+      >
+        إرسال الاقتراح
+      </button>
+    </form>
+
+    <!-- Suggestions List Sorted by Votes -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xl sm:text-2xl font-black text-white">🔥 الألعاب المقترحة (الأكثر تصويتاً)</h2>
+      </div>
+      <div id="suggestionsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 pb-4">
+        <div class="col-span-full text-center py-12 surface-card rounded-2xl text-base font-bold text-white">
+          جاري تحميل قائمة الاقتراحات...
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script type="module" src="/src/suggestions.js"></script>
+</body>
+</html>

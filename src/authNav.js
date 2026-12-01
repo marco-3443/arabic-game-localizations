@@ -47,6 +47,7 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
   const currentPath = window.location.pathname;
   const isHome = currentPath === BASE || currentPath.endsWith('/index.html');
   const isMethodology = currentPath.endsWith('/methodology.html');
+  const isSuggestions = currentPath.endsWith('/suggestions.html');
   const isReports = currentPath.endsWith('/reports.html');
   const isTickets = currentPath.endsWith('/tickets.html');
   const isAdminPage = currentPath.endsWith('/admin.html');
@@ -55,6 +56,7 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
     const admin = isAdminUser(user);
     const homeHref = `${BASE}`;
     const methodologyHref = `${BASE}methodology.html`;
+    const suggestionsHref = `${BASE}suggestions.html`;
     const reportsHref = `${BASE}reports.html`;
     const ticketsHref = `${BASE}tickets.html`;
     const authHref = `${BASE}auth.html`;
@@ -70,6 +72,7 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
     const navTabsHtml = `
       <a href="${homeHref}" class="${navLinkCls(isHome)}">🏠 الرئيسية</a>
       <a href="${methodologyHref}" class="${navLinkCls(isMethodology)}">📖 منهجية التعريب</a>
+      <a href="${suggestionsHref}" class="${navLinkCls(isSuggestions)}">💡 اقتراح لعبة</a>
       <a href="${reportsHref}" class="${navLinkCls(isReports)}">🛠️ الإبلاغ عن مشكلة</a>
       ${
         user

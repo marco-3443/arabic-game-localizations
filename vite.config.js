@@ -10,6 +10,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         methodology: resolve(__dirname, 'methodology.html'),
+        suggestions: resolve(__dirname, 'suggestions.html'),
         game: resolve(__dirname, 'game.html'),
         auth: resolve(__dirname, 'auth.html'),
         reports: resolve(__dirname, 'reports.html'),
