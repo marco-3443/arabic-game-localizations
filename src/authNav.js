@@ -135,7 +135,7 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
         </a>`;
 
     header.innerHTML = `
-      <div class="max-w-[1700px] w-[94%] mx-auto py-3.5 flex items-center justify-between gap-4">
+      <div class="max-w-7xl w-[94%] mx-auto py-3.5 flex items-center justify-between gap-4">
         <a href="${homeHref}" class="flex items-center gap-3.5 group">
           <span class="w-12 h-12 rounded-2xl border border-sky-400/30 bg-gradient-to-br from-sky-500/15 to-violet-500/15 group-hover:border-sky-400/70 transition grid place-items-center shrink-0 shadow-lg shadow-sky-500/10">
             <svg viewBox="0 0 40 40" width="28" height="28" fill="none" aria-hidden="true">
@@ -166,7 +166,7 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
 
       <!-- Spacious Sub-Navbar Tabs (Desktop) -->
       <div class="hidden lg:block border-t border-white/[0.06] bg-[#080d1a]/75">
-        <div class="max-w-[1700px] w-[94%] mx-auto py-2 flex items-center gap-2">
+        <div class="max-w-7xl w-[94%] mx-auto py-2 flex items-center gap-2">
           ${navTabsHtml}
         </div>
       </div>
