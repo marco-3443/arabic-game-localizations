@@ -1,4 +1,5 @@
 import './style.css';
+import { initAuthNav } from './authNav';
 
 const BASE = import.meta.env.BASE_URL;
 const root = document.getElementById('gamePageRoot');
@@ -173,6 +174,13 @@ function renderGamePage(game) {
                 </button>`
           }
 
+          <a
+            href="${escapeHtml(BASE)}reports.html?game=${encodeURIComponent(game.id)}"
+            class="block w-full text-center py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-obsidian/80 hover:bg-slate-800 text-sky-300 border border-slate-700 hover:border-sky-400/50 transition"
+          >
+            الإبلاغ عن مشكلة في التعريب
+          </a>
+
           <p class="text-[11px] text-slate-500 text-center">
             بإشراف: <strong class="text-slate-300">wessam alghamdy63</strong> • وسم: <code class="text-sky-300">${escapeHtml(game.release_tag)}</code>
           </p>
@@ -208,4 +216,5 @@ async function init() {
   }
 }
 
+initAuthNav();
 init();

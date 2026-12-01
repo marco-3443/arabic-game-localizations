@@ -1,4 +1,5 @@
 import './style.css';
+import { initAuthNav } from './authNav';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -156,4 +157,5 @@ filterPills.addEventListener('click', (e) => {
   renderGames();
 });
 
+initAuthNav();
 init();
