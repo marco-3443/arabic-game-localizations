@@ -218,14 +218,23 @@ function renderGamePage(game) {
           <section id="gameCommentsSlot"></section>
         </div>
 
-        <!-- Left Sticky Sidebar: Download, Tech Info, Updates Alert, Actions -->
+        <!-- Left Sticky Sidebar: Grouped Actions, Tech Info, Updates Alert -->
         <aside class="lg:col-span-4 space-y-4 lg:sticky lg:top-20">
           <div class="surface-card rounded-2xl p-5 space-y-4 border-[#38bdf8]/40">
-            <!-- Big Gold Download Button -->
-            ${downloadCtaHtml}
-            ${shaBoxHtml}
+            <!-- 1. Grouped Action Buttons -->
+            <div class="flex flex-col gap-2.5">
+              ${downloadCtaHtml}
+              ${shaBoxHtml}
+              <a href="${escapeHtml(reportHref)}" class="btn-sky w-full py-3 px-4 rounded-xl text-base">
+                🛠️ الإبلاغ عن مشكلة في هذه اللعبة
+              </a>
+              <a href="https://www.patreon.com/cw/wessam_alghamdy63" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl text-base font-extrabold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/50 transition">
+                <span>❤️ ادعمنا على Patreon (اختياري)</span>
+              </a>
+            </div>
 
-            <div class="space-y-3">
+            <!-- 2. Progress & Technical Info -->
+            <div class="space-y-3 pt-2 border-t border-[#1e293b]">
               <div>
                 <div class="flex justify-between text-sm font-bold text-white mb-1.5 gap-2">
                   <span class="truncate text-slate-200">${escapeHtml(game.stage_note || game.status)}</span>
@@ -264,6 +273,7 @@ function renderGamePage(game) {
               </dl>
             </div>
 
+            <!-- 3. Continuous Updates & Official Site Notice -->
             <div class="rounded-xl bg-[#060911] border border-[#38bdf8]/50 p-3.5 space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <h4 class="text-sm font-black text-[#38bdf8]">🔄 تحديثات مستمرة ودعم فني</h4>
@@ -274,15 +284,6 @@ function renderGamePage(game) {
               <p class="text-sm text-white">
                 احرص دائماً على التحميل من موقعنا الرسمي (<span dir="ltr" class="text-[#fbbf24] font-extrabold">marco-3443.github.io/arabic-game-localizations</span>) للحصول على أحدث الإصلاحات وأفضل جودة.
               </p>
-            </div>
-
-            <div class="space-y-2">
-              <a href="${escapeHtml(reportHref)}" class="btn-sky w-full py-2.5 text-sm sm:text-base">
-                🛠️ الإبلاغ عن مشكلة في هذه اللعبة
-              </a>
-              <a href="https://www.patreon.com/cw/wessam_alghamdy63" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl text-sm sm:text-base font-extrabold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/50 transition">
-                <span>❤️ ادعمنا على Patreon (اختياري)</span>
-              </a>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-300 text-center">
