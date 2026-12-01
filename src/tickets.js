@@ -43,9 +43,9 @@ lightboxModal.addEventListener('click', (e) => {
 });
 
 function statusBadgeClass(status) {
-  if (status === 'تم الحل') return 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40';
-  if (status === 'مغلق') return 'bg-slate-700/40 text-slate-300 border-slate-600';
-  return 'bg-amber-500/20 text-amber-300 border-amber-400/40';
+  if (status === 'تم الحل') return 'bg-emerald-500 text-[#060911]';
+  if (status === 'مغلق') return 'bg-slate-600 text-white';
+  return 'bg-[#fbbf24] text-[#060911]';
 }
 
 function renderSidebar() {
@@ -53,17 +53,15 @@ function renderSidebar() {
 
   if (openTickets.length === 0) {
     ticketsList.innerHTML = `
-      <div class="p-5 rounded-xl bg-obsidian/70 border border-slate-700 text-center text-sm sm:text-base text-[#e2e8f0] space-y-2">
-        <p class="font-bold">لا توجد تذاكر مفتوحة حالياً.</p>
-        <p class="text-sm text-[#cbd5e1]">تُفتح التذكرة تلقائياً بمجرد رد المطور على بلاغك.</p>
+      <div class="p-4 rounded-xl bg-[#060911] border border-[#1e293b] text-center text-sm sm:text-base text-white space-y-1.5">
+        <p class="font-extrabold">لا توجد تذاكر مفتوحة حالياً.</p>
+        <p class="text-sm text-slate-300">تُفتح التذكرة تلقائياً بمجرد رد المطور على بلاغك.</p>
       </div>
     `;
     ticketDetailPane.innerHTML = `
-      <div class="text-center py-14 space-y-4">
-        <p class="text-base text-[#e2e8f0]">لا توجد تذاكر مفتوحة لعرضها حالياً.</p>
-        <a href="${escapeHtml(`${BASE}reports.html`)}" class="inline-block px-6 py-2.5 rounded-xl text-base font-extrabold bg-amber-500 text-obsidian hover:brightness-110 transition">
-          الانتقال إلى صفحة البلاغات
-        </a>
+      <div class="text-center py-12 space-y-4">
+        <p class="text-base text-white font-bold">لا توجد تذاكر مفتوحة لعرضها حالياً.</p>
+        <a href="${escapeHtml(`${BASE}reports.html`)}" class="btn-gold">الانتقال إلى صفحة البلاغات</a>
       </div>
     `;
     return;
@@ -83,16 +81,16 @@ function renderSidebar() {
           data-ticket-id="${escapeHtml(t.id)}"
           class="w-full text-start p-3.5 rounded-xl border transition cursor-pointer ${
             active
-              ? 'bg-sky-400/20 border-sky-400/60'
-              : 'bg-obsidian/70 border-slate-700 hover:border-slate-500'
+              ? 'bg-[#060911] border-[#fbbf24]'
+              : 'bg-[#060911] border-[#1e293b] hover:border-[#38bdf8]'
           }"
         >
           <div class="flex items-center justify-between gap-2">
-            <span class="text-sm font-bold text-sky-300 truncate" dir="ltr">${escapeHtml(t.game_title || t.game_id)}</span>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${statusBadgeClass(t.status)} shrink-0">${escapeHtml(t.status || 'قيد المراجعة')}</span>
+            <span class="text-xs sm:text-sm font-extrabold text-[#38bdf8] truncate" dir="ltr">${escapeHtml(t.game_title || t.game_id)}</span>
+            <span class="px-2 py-0.5 rounded-lg text-xs font-black ${statusBadgeClass(t.status)} shrink-0">${escapeHtml(t.status || 'قيد المراجعة')}</span>
           </div>
-          <div class="text-base font-extrabold text-[#f8fafc] truncate mt-1">${escapeHtml(t.title)}</div>
-          <div class="flex items-center justify-between text-sm text-[#cbd5e1] mt-1.5">
+          <div class="text-base font-black text-white truncate mt-1">${escapeHtml(t.title)}</div>
+          <div class="flex items-center justify-between text-xs sm:text-sm text-slate-300 mt-1.5 font-semibold">
             <span>${msgs.length} رسالة</span>
             <span>${new Date(t.created_at).toLocaleDateString('ar-SA')}</span>
           </div>
@@ -122,28 +120,27 @@ function renderActiveTicket() {
         ${imgs
           .map(
             (u) =>
-              `<img src="${escapeHtml(u)}" data-lightbox="${escapeHtml(u)}" class="rounded-lg border border-slate-700 aspect-video object-cover cursor-pointer hover:opacity-90" />`
+              `<img src="${escapeHtml(u)}" data-lightbox="${escapeHtml(u)}" class="rounded-lg border border-[#1e293b] aspect-video object-cover cursor-pointer hover:opacity-90" />`
           )
           .join('')}
       </div>`
     : '';
 
   ticketDetailPane.innerHTML = `
-    <!-- Pinned Original Report (Preserved Intact) -->
-    <div class="p-5 sm:p-6 rounded-2xl bg-obsidian/75 border border-amber-400/35 space-y-3">
+    <div class="p-4 sm:p-5 rounded-xl bg-[#060911] border border-[#fbbf24]/50 space-y-3">
       <div class="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <span class="inline-block px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40 mb-2">
+          <span class="inline-block px-2.5 py-0.5 rounded-lg text-xs font-black bg-[#fbbf24] text-[#060911] mb-1.5">
             البلاغ الأصلي المثبت
           </span>
-          <div class="text-sm font-bold text-sky-300" dir="ltr">${escapeHtml(ticket.game_title || ticket.game_id)}</div>
-          <h3 class="text-xl font-extrabold text-[#f8fafc] mt-0.5">${escapeHtml(ticket.title)}</h3>
+          <div class="text-sm font-extrabold text-[#38bdf8]" dir="ltr">${escapeHtml(ticket.game_title || ticket.game_id)}</div>
+          <h2 class="text-xl font-black text-white mt-0.5">${escapeHtml(ticket.title)}</h2>
         </div>
-        <span class="px-3.5 py-1 rounded-full text-sm font-bold border ${statusBadgeClass(ticket.status)}">${escapeHtml(ticket.status || 'قيد المراجعة')}</span>
+        <span class="px-3 py-1 rounded-lg text-xs sm:text-sm font-black ${statusBadgeClass(ticket.status)}">${escapeHtml(ticket.status || 'قيد المراجعة')}</span>
       </div>
-      <p class="text-base text-[#e2e8f0] leading-relaxed">${escapeHtml(ticket.description)}</p>
+      <p class="text-base text-white">${escapeHtml(ticket.description)}</p>
       ${imgsHtml}
-      <div class="text-sm text-[#cbd5e1]">${new Date(ticket.created_at).toLocaleString('ar-SA')}</div>
+      <div class="text-xs sm:text-sm text-slate-300 font-semibold">${new Date(ticket.created_at).toLocaleString('ar-SA')}</div>
     </div>
 
     <div id="activeTicketChatSlot"></div>
@@ -161,11 +158,11 @@ function renderActiveTicket() {
     currentUser,
     isAdminView: isAdmin,
     onOpenLightbox: openLightbox,
-    onMessageSent: loadTickets,
+    onMessageSent: refreshTickets,
   });
 }
 
-async function loadTickets() {
+async function refreshTickets() {
   if (!currentUser) return;
 
   let query = supabase
@@ -179,21 +176,19 @@ async function loadTickets() {
 
   const { data: reports, error } = await query;
   if (error) {
-    ticketDetailPane.innerHTML = `<div class="p-4 text-sm text-red-300">تعذر تحميل التذاكر: ${escapeHtml(error.message)}</div>`;
+    ticketDetailPane.innerHTML = `<div class="p-5 text-red-200 font-bold text-base">تعذر جلب التذاكر: ${escapeHtml(error.message)}</div>`;
     return;
   }
 
-  const all = reports || [];
-  messagesByReport = await fetchMessagesGrouped(all.map((r) => r.id));
+  const allReports = reports || [];
+  messagesByReport = await fetchMessagesGrouped(allReports.map((r) => r.id));
 
-  if (isAdmin) {
-    openTickets = all;
-  } else {
-    openTickets = all.filter((r) => {
-      const msgs = messagesByReport.get(r.id) || [];
-      return Boolean(r.admin_reply) || msgs.some((m) => Boolean(m.is_admin));
-    });
-  }
+  openTickets = allReports.filter((r) => {
+    if (isAdmin) return r.status !== 'مغلق';
+    const msgs = messagesByReport.get(r.id) || [];
+    const hasDevReply = Boolean(r.admin_reply) || msgs.some((m) => Boolean(m.is_admin));
+    return hasDevReply;
+  });
 
   renderSidebar();
   if (openTickets.length > 0) {
@@ -204,6 +199,7 @@ async function loadTickets() {
 async function init() {
   initFooter();
   currentUser = await initNavbarAuth();
+
   if (!currentUser) {
     ticketsLoginBox.classList.remove('hidden');
     return;
@@ -211,10 +207,10 @@ async function init() {
 
   isAdmin = isAdminUser(currentUser);
   ticketsWorkspace.classList.remove('hidden');
-  await loadTickets();
+  await refreshTickets();
 
   subscribeReportMessages(() => {
-    void loadTickets();
+    void refreshTickets();
   });
 }
 

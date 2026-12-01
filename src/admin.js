@@ -43,9 +43,9 @@ lightboxModal.addEventListener('click', (e) => {
 });
 
 function statusBadgeClass(status) {
-  if (status === 'تم الحل') return 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40';
-  if (status === 'مغلق') return 'bg-slate-700/40 text-slate-300 border-slate-600';
-  return 'bg-amber-500/20 text-amber-300 border-amber-400/40';
+  if (status === 'تم الحل') return 'bg-emerald-500 text-[#060911]';
+  if (status === 'مغلق') return 'bg-slate-600 text-white';
+  return 'bg-[#fbbf24] text-[#060911]';
 }
 
 function renderReports() {
@@ -60,7 +60,7 @@ function renderReports() {
 
   if (filtered.length === 0) {
     adminReportsList.innerHTML =
-      '<div class="bg-card border border-slate-700 rounded-2xl p-8 text-center text-base text-[#e2e8f0]">لا توجد بلاغات مطابقة للفلترة الحالية.</div>';
+      '<div class="surface-card rounded-2xl p-8 text-center text-base font-bold text-white">لا توجد بلاغات مطابقة للفلترة الحالية.</div>';
     return;
   }
 
@@ -71,40 +71,40 @@ function renderReports() {
         ? `<div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-2">
             ${imgs
               .map(
-                (u) => `<img src="${escapeHtml(u)}" data-lightbox="${escapeHtml(u)}" class="rounded-xl border border-slate-700 aspect-video object-cover cursor-pointer hover:opacity-90" />`
+                (u) => `<img src="${escapeHtml(u)}" data-lightbox="${escapeHtml(u)}" class="rounded-xl border border-[#1e293b] aspect-video object-cover cursor-pointer hover:opacity-90" />`
               )
               .join('')}
           </div>`
         : '';
 
       return `
-        <article class="bg-card border border-slate-700 rounded-2xl p-5 sm:p-6 space-y-4" data-report-id="${escapeHtml(r.id)}">
+        <article class="surface-card rounded-2xl p-5 space-y-3" data-report-id="${escapeHtml(r.id)}">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
               <div class="flex flex-wrap items-center gap-2 text-sm">
-                <span class="font-bold text-sky-300" dir="ltr">${escapeHtml(r.game_title || r.game_id)}</span>
+                <span class="font-extrabold text-[#38bdf8]" dir="ltr">${escapeHtml(r.game_title || r.game_id)}</span>
                 <span class="text-slate-400">•</span>
-                <span class="text-[#e2e8f0]" dir="ltr">${escapeHtml(r.user_email || r.user_id)}</span>
+                <span class="text-white font-bold" dir="ltr">${escapeHtml(r.user_email || r.user_id)}</span>
                 <span class="text-slate-400">•</span>
-                <span class="text-[#cbd5e1]">${new Date(r.created_at).toLocaleString('ar-SA')}</span>
+                <span class="text-slate-300 font-semibold">${new Date(r.created_at).toLocaleString('ar-SA')}</span>
               </div>
-              <h3 class="text-xl font-extrabold text-[#f8fafc] mt-1">${escapeHtml(r.title)}</h3>
+              <h2 class="text-xl font-black text-white mt-1">${escapeHtml(r.title)}</h2>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-3.5 py-1 rounded-full text-sm font-bold border ${statusBadgeClass(r.status)}">${escapeHtml(r.status || 'قيد المراجعة')}</span>
-              <select class="admin-status-select cursor-pointer px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-600 hover:border-amber-500/60 text-sm font-bold text-[#f8fafc] transition">
+              <span class="px-3 py-1 rounded-lg text-xs sm:text-sm font-black ${statusBadgeClass(r.status)}">${escapeHtml(r.status || 'قيد المراجعة')}</span>
+              <select class="admin-status-select ui-select w-auto py-1.5 text-sm">
                 <option value="قيد المراجعة" ${r.status === 'قيد المراجعة' ? 'selected' : ''}>قيد المراجعة</option>
                 <option value="تم الحل" ${r.status === 'تم الحل' ? 'selected' : ''}>تم الحل</option>
                 <option value="مغلق" ${r.status === 'مغلق' ? 'selected' : ''}>مغلق</option>
               </select>
-              <button type="button" class="admin-del-btn py-2 px-3.5 rounded-xl text-sm font-bold bg-red-500/20 text-red-200 border border-red-400/40 hover:bg-red-500/30 transition cursor-pointer">
+              <button type="button" class="admin-del-btn py-2 px-3.5 rounded-xl text-sm font-extrabold bg-red-500/20 text-red-200 border border-red-400/50 hover:bg-red-500/30 transition cursor-pointer">
                 حذف
               </button>
             </div>
           </div>
 
-          <p class="text-base text-[#e2e8f0] leading-relaxed">${escapeHtml(r.description)}</p>
+          <p class="text-base text-white">${escapeHtml(r.description)}</p>
           ${imgsHtml}
           <div class="ticket-chat-slot"></div>
         </article>
@@ -182,7 +182,7 @@ async function fetchReports() {
     .order('created_at', { ascending: false });
 
   if (error) {
-    adminReportsList.innerHTML = `<div class="bg-card border border-red-400/30 rounded-2xl p-6 text-sm text-red-300">تعذر جلب البلاغات: ${escapeHtml(error.message)}</div>`;
+    adminReportsList.innerHTML = `<div class="surface-card border-red-400/50 rounded-2xl p-6 text-base text-red-200 font-bold">تعذر جلب البلاغات: ${escapeHtml(error.message)}</div>`;
     return;
   }
   allReports = data || [];

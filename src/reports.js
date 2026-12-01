@@ -30,10 +30,10 @@ let queuedFiles = [];
 
 function showFeedback(msg, isError = false) {
   reportFeedback.textContent = msg;
-  reportFeedback.className = `text-xs sm:text-sm rounded-xl p-3 border ${
+  reportFeedback.className = `text-sm sm:text-base font-bold rounded-xl p-3.5 border ${
     isError
-      ? 'bg-red-500/15 border-red-400/40 text-red-300'
-      : 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300'
+      ? 'bg-red-500/15 border-red-400/50 text-red-200'
+      : 'bg-emerald-500/15 border-emerald-400/50 text-emerald-200'
   }`;
   reportFeedback.classList.remove('hidden');
 }
@@ -48,7 +48,7 @@ function addFiles(fileList) {
   }
   if (added) {
     dropZone.classList.remove('border-red-500');
-    dropZone.classList.add('border-slate-700');
+    dropZone.classList.add('border-[#1e293b]');
     reportFeedback.classList.add('hidden');
   }
   renderPreviews();
@@ -59,10 +59,10 @@ function renderPreviews() {
   queuedFiles.forEach((file, idx) => {
     const url = URL.createObjectURL(file);
     const wrap = document.createElement('div');
-    wrap.className = 'relative rounded-xl overflow-hidden border border-slate-800 bg-obsidian aspect-video';
+    wrap.className = 'relative rounded-xl overflow-hidden border border-[#1e293b] bg-[#060911] aspect-video';
     wrap.innerHTML = `
       <img src="${url}" alt="${escapeHtml(file.name)}" class="w-full h-full object-cover" />
-      <button type="button" data-idx="${idx}" class="absolute top-1.5 left-1.5 w-6 h-6 rounded-full bg-black/80 text-white text-xs font-bold cursor-pointer">✕</button>
+      <button type="button" data-idx="${idx}" class="absolute top-1.5 left-1.5 w-7 h-7 rounded-full bg-black/85 text-white text-sm font-black cursor-pointer">✕</button>
     `;
     wrap.querySelector('button').addEventListener('click', () => {
       queuedFiles.splice(idx, 1);
@@ -73,9 +73,9 @@ function renderPreviews() {
 }
 
 function statusBadgeClass(status) {
-  if (status === 'تم الحل') return 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40';
-  if (status === 'مغلق') return 'bg-slate-700/40 text-slate-300 border-slate-600';
-  return 'bg-amber-500/20 text-amber-300 border-amber-400/40';
+  if (status === 'تم الحل') return 'bg-emerald-500 text-[#060911]';
+  if (status === 'مغلق') return 'bg-slate-600 text-white';
+  return 'bg-[#fbbf24] text-[#060911]';
 }
 
 function openLightbox(src) {
@@ -120,12 +120,12 @@ async function loadMyReports() {
     .order('created_at', { ascending: false });
 
   if (error) {
-    myReportsList.innerHTML = `<div class="bg-card border border-red-400/35 rounded-xl p-5 text-base text-red-200">تعذر جلب البلاغات: ${escapeHtml(error.message)}</div>`;
+    myReportsList.innerHTML = `<div class="surface-card border-red-400/50 rounded-2xl p-5 text-base text-red-200 font-bold">تعذر جلب البلاغات: ${escapeHtml(error.message)}</div>`;
     return;
   }
 
   if (!data || data.length === 0) {
-    myReportsList.innerHTML = `<div class="bg-card border border-slate-700 rounded-xl p-6 text-center text-base text-[#e2e8f0]">لم تقم بإرسال أي بلاغات حتى الآن.</div>`;
+    myReportsList.innerHTML = `<div class="surface-card rounded-2xl p-6 text-center text-base font-bold text-slate-200">لم تقم بإرسال أي بلاغات حتى الآن.</div>`;
     return;
   }
 
@@ -138,38 +138,34 @@ async function loadMyReports() {
         ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
             ${imgs
               .map(
-                (u) => `<img src="${escapeHtml(u)}" data-lightbox="${escapeHtml(u)}" class="rounded-lg border border-slate-700 aspect-video object-cover cursor-pointer hover:opacity-90" />`
+                (u) => `<img src="${escapeHtml(u)}" data-lightbox="${escapeHtml(u)}" class="rounded-lg border border-[#1e293b] aspect-video object-cover cursor-pointer hover:opacity-90" />`
               )
               .join('')}
           </div>`
         : '';
 
       const msgs = messagesByReport.get(r.id) || [];
-      const hasDevReply =
-        Boolean(r.admin_reply) || msgs.some((m) => Boolean(m.is_admin));
+      const hasDevReply = Boolean(r.admin_reply) || msgs.some((m) => Boolean(m.is_admin));
 
       const ticketBtnHtml = hasDevReply
-        ? `<a
-            href="${escapeHtml(`${BASE}tickets.html?id=${encodeURIComponent(r.id)}`)}"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm sm:text-base font-extrabold bg-gradient-to-r from-sky-500 to-sky-400 text-obsidian hover:brightness-110 transition"
-          >
+        ? `<a href="${escapeHtml(`${BASE}tickets.html?id=${encodeURIComponent(r.id)}`)}" class="btn-sky py-2 px-4 text-sm">
             فتح التذكرة / المحادثة ←
           </a>`
-        : `<span class="text-sm text-[#cbd5e1]">بانتظار رد المطور لفتح التذكرة...</span>`;
+        : `<span class="text-sm font-bold text-slate-300">بانتظار رد المطور لفتح التذكرة...</span>`;
 
       return `
-        <article class="bg-card border border-slate-700 rounded-2xl p-5 sm:p-6 space-y-3">
+        <article class="surface-card rounded-2xl p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span class="text-sm font-bold text-sky-300" dir="ltr">${escapeHtml(r.game_title || r.game_id)}</span>
-              <h4 class="text-lg font-extrabold text-[#f8fafc] mt-0.5">${escapeHtml(r.title)}</h4>
+              <span class="text-sm font-extrabold text-[#38bdf8]" dir="ltr">${escapeHtml(r.game_title || r.game_id)}</span>
+              <h3 class="text-lg font-black text-white mt-0.5">${escapeHtml(r.title)}</h3>
             </div>
-            <span class="px-3.5 py-1 rounded-full text-sm font-bold border ${statusBadgeClass(r.status)}">${escapeHtml(r.status || 'قيد المراجعة')}</span>
+            <span class="px-3 py-1 rounded-lg text-xs sm:text-sm font-black ${statusBadgeClass(r.status)}">${escapeHtml(r.status || 'قيد المراجعة')}</span>
           </div>
-          <p class="text-base text-[#e2e8f0] leading-relaxed">${escapeHtml(r.description)}</p>
+          <p class="text-base text-white">${escapeHtml(r.description)}</p>
           ${imgsHtml}
-          <div class="pt-3 border-t border-slate-700/80 flex flex-wrap items-center justify-between gap-2">
-            <span class="text-sm text-[#cbd5e1]">${new Date(r.created_at).toLocaleString('ar-SA')}</span>
+          <div class="pt-3 border-t border-[#1e293b] flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm text-slate-300 font-semibold">${new Date(r.created_at).toLocaleString('ar-SA')}</span>
             ${ticketBtnHtml}
           </div>
         </article>
@@ -190,12 +186,12 @@ imageInput.addEventListener('change', () => {
 
 dropZone.addEventListener('dragover', (e) => {
   e.preventDefault();
-  dropZone.classList.add('border-sky-400');
+  dropZone.classList.add('border-[#38bdf8]');
 });
-dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-sky-400'));
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-[#38bdf8]'));
 dropZone.addEventListener('drop', (e) => {
   e.preventDefault();
-  dropZone.classList.remove('border-sky-400');
+  dropZone.classList.remove('border-[#38bdf8]');
   if (e.dataTransfer?.files?.length) addFiles(e.dataTransfer.files);
 });
 
@@ -218,7 +214,7 @@ reportForm.addEventListener('submit', async (e) => {
   if (!currentUser) return;
 
   if (queuedFiles.length === 0) {
-    dropZone.classList.remove('border-slate-700');
+    dropZone.classList.remove('border-[#1e293b]');
     dropZone.classList.add('border-red-500');
     showFeedback('يرجى إرفاق صورة واحدة على الأقل توضح المشكلة قبل إرسال البلاغ.', true);
     dropZone.scrollIntoView({ behavior: 'smooth', block: 'center' });

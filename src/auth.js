@@ -23,10 +23,10 @@ let mode = 'signin';
 
 function setFeedback(msg, isError = false) {
   authFeedback.textContent = msg;
-  authFeedback.className = `text-xs sm:text-sm rounded-xl p-3 border ${
+  authFeedback.className = `text-sm sm:text-base font-bold rounded-xl p-3.5 border ${
     isError
-      ? 'bg-red-500/15 border-red-400/40 text-red-300'
-      : 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300'
+      ? 'bg-red-500/15 border-red-400/50 text-red-200'
+      : 'bg-emerald-500/15 border-emerald-400/50 text-emerald-200'
   }`;
   authFeedback.classList.remove('hidden');
 }
@@ -35,12 +35,12 @@ function updateMode(next) {
   mode = next;
   authFeedback.classList.add('hidden');
   if (mode === 'signin') {
-    tabSignIn.className = 'flex-1 py-2 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 cursor-pointer';
-    tabSignUp.className = 'flex-1 py-2 rounded-lg text-sm font-bold text-slate-400 hover:text-white cursor-pointer';
+    tabSignIn.className = 'flex-1 py-2.5 rounded-lg text-base font-extrabold bg-[#fbbf24] text-[#060911] cursor-pointer';
+    tabSignUp.className = 'flex-1 py-2.5 rounded-lg text-base font-bold text-slate-300 hover:text-white cursor-pointer';
     authSubmitBtn.textContent = 'تسجيل الدخول';
   } else {
-    tabSignUp.className = 'flex-1 py-2 rounded-lg text-sm font-bold bg-sky-400/20 text-sky-300 border border-sky-400/40 cursor-pointer';
-    tabSignIn.className = 'flex-1 py-2 rounded-lg text-sm font-bold text-slate-400 hover:text-white cursor-pointer';
+    tabSignUp.className = 'flex-1 py-2.5 rounded-lg text-base font-extrabold bg-[#38bdf8] text-[#060911] cursor-pointer';
+    tabSignIn.className = 'flex-1 py-2.5 rounded-lg text-base font-bold text-slate-300 hover:text-white cursor-pointer';
     authSubmitBtn.textContent = 'إنشاء حساب جديد';
   }
 }
@@ -56,10 +56,10 @@ function showUser(user) {
   profileEmail.textContent = user.email;
   const admin = isAdminUser(user);
   profileRoleBadge.textContent = admin ? 'مدير المنصة (Admin)' : 'مستخدم مسجّل';
-  profileRoleBadge.className = `px-3 py-1 rounded-full text-xs font-bold border ${
+  profileRoleBadge.className = `px-3.5 py-1 rounded-lg text-sm font-extrabold border ${
     admin
-      ? 'bg-amber-500/20 text-amber-300 border-amber-400/40'
-      : 'bg-sky-400/15 text-sky-300 border-sky-400/30'
+      ? 'bg-[#fbbf24] text-[#060911] border-[#fbbf24]'
+      : 'bg-[#38bdf8]/20 text-[#38bdf8] border-[#38bdf8]/40'
   }`;
   if (admin) {
     profileAdminLink.classList.remove('hidden');

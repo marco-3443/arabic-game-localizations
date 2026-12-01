@@ -4,33 +4,18 @@
 
 @layer base {
   html {
-    font-size: clamp(15px, 0.72vw + 6px, 20px) !important;
+    font-size: clamp(16px, 0.85vw + 6px, 21px);
+    font-family: 'Cairo', sans-serif;
     scroll-behavior: smooth;
   }
 
-  html,
   body {
-    background-color: #070a12;
-    background-image:
-      radial-gradient(circle at 15% 10%, rgba(14, 165, 233, 0.12), transparent 38%),
-      radial-gradient(circle at 85% 90%, rgba(139, 92, 246, 0.12), transparent 40%),
-      linear-gradient(160deg, #070a12 0%, #0a0f1d 55%, #070a12 100%);
-    background-attachment: fixed;
-    color: #f1f5f9;
-    font-family: 'Cairo', 'Tajawal', sans-serif;
-    font-weight: 500;
+    background-color: #060911;
+    color: #ffffff;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    line-height: 1.6;
     overflow-x: hidden;
-  }
-
-  body,
-  p,
-  li,
-  input,
-  select,
-  textarea,
-  button {
-    font-size: max(0.95rem, 16px);
-    line-height: 1.55;
   }
 
   h1,
@@ -38,54 +23,44 @@
   h3,
   h4 {
     color: #ffffff;
+    font-weight: 800;
   }
 
   p,
   li,
-  dd {
-    color: #f1f5f9;
-    font-weight: 500;
-    line-height: 1.55;
+  dd,
+  label {
+    color: #ffffff;
+    font-weight: 600;
+    line-height: 1.6;
   }
-}
-
-.text-xs,
-.text-\[11px\],
-.text-\[12px\] {
-  font-size: 0.88rem !important;
-}
-
-.text-sm {
-  font-size: 0.96rem !important;
 }
 
 @layer components {
-  .fluid-container {
-    @apply w-[92%] max-w-[1800px] mx-auto;
+  .site-container {
+    @apply w-[94%] max-w-[1760px] mx-auto;
   }
 
-  .glass-card {
-    background: rgba(17, 24, 39, 0.9);
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    box-shadow: 0 20px 50px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  .surface-card {
+    background-color: #0f1626;
+    border: 1px solid #1e293b;
+    box-shadow: 0 14px 36px rgba(2, 6, 23, 0.55);
   }
 
-  .glass-card-hover {
-    @apply glass-card transition duration-300;
+  .surface-card-hover {
+    @apply surface-card transition duration-200;
   }
 
-  .glass-card-hover:hover {
-    background: rgba(20, 29, 48, 0.95);
-    border-color: rgba(56, 189, 248, 0.55);
-    box-shadow: 0 24px 60px rgba(14, 165, 233, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  .surface-card-hover:hover {
+    background-color: #131c31;
+    border-color: #38bdf8;
+    box-shadow: 0 18px 42px rgba(56, 189, 248, 0.14);
   }
 
   .ui-input {
-    @apply w-full px-4 py-3 rounded-xl text-base text-[#ffffff] placeholder:text-slate-300/75 transition focus:outline-none;
-    background: rgba(7, 10, 18, 0.92);
-    border: 1px solid rgba(148, 163, 184, 0.28);
+    @apply w-full px-4 py-2.5 rounded-xl text-base font-semibold text-white placeholder:text-slate-400 transition focus:outline-none;
+    background-color: #060911;
+    border: 1px solid #1e293b;
   }
 
   .ui-input:focus {
@@ -94,66 +69,77 @@
   }
 
   .ui-select {
-    @apply w-full py-3 rounded-xl text-base font-bold text-[#ffffff] cursor-pointer transition focus:outline-none;
-    background-color: rgba(7, 10, 18, 0.95);
-    border: 1px solid rgba(148, 163, 184, 0.28);
+    @apply w-full py-2.5 rounded-xl text-base font-bold text-white cursor-pointer transition focus:outline-none;
+    background-color: #060911;
+    border: 1px solid #1e293b;
     padding-right: 1rem;
     padding-left: 2.75rem;
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2338bdf8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fbbf24' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: left 0.85rem center;
     background-size: 1.05rem 1.05rem;
   }
 
   .ui-select:hover {
-    border-color: rgba(56, 189, 248, 0.7);
+    border-color: #38bdf8;
   }
 
   .ui-select:focus {
-    border-color: #8b5cf6;
-    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+    border-color: #fbbf24;
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
   }
 
   .btn-gold {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-base font-extrabold text-white transition cursor-pointer;
-    background: linear-gradient(135deg, #0ea5e9, #6366f1, #8b5cf6);
-    box-shadow: 0 10px 28px rgba(14, 165, 233, 0.28);
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-base font-extrabold transition cursor-pointer;
+    background-color: #fbbf24;
+    color: #060911;
+    box-shadow: 0 8px 22px rgba(251, 191, 36, 0.25);
   }
 
   .btn-gold:hover {
-    filter: brightness(1.1);
-    box-shadow: 0 12px 32px rgba(139, 92, 246, 0.35);
+    background-color: #fcd34d;
+  }
+
+  .btn-sky {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-base font-extrabold transition cursor-pointer;
+    background-color: #38bdf8;
+    color: #060911;
+    box-shadow: 0 8px 22px rgba(56, 189, 248, 0.22);
+  }
+
+  .btn-sky:hover {
+    background-color: #7dd3fc;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold text-[#f1f5f9] transition cursor-pointer;
-    background: rgba(17, 24, 39, 0.9);
-    border: 1px solid rgba(148, 163, 184, 0.25);
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold text-white transition cursor-pointer;
+    background-color: #0f1626;
+    border: 1px solid #1e293b;
   }
 
   .btn-ghost:hover {
-    border-color: rgba(56, 189, 248, 0.6);
+    border-color: #38bdf8;
     color: #38bdf8;
   }
 
   .filter-btn {
-    @apply px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold text-[#f1f5f9] transition cursor-pointer;
-    background: rgba(17, 24, 39, 0.9);
-    border: 1px solid rgba(148, 163, 184, 0.22);
+    @apply px-4 py-2 rounded-xl text-sm sm:text-base font-bold text-slate-200 transition cursor-pointer;
+    background-color: #0f1626;
+    border: 1px solid #1e293b;
   }
 
   .filter-btn:hover {
-    @apply text-white;
-    border-color: rgba(56, 189, 248, 0.55);
+    border-color: #38bdf8;
+    color: #ffffff;
   }
 
   .filter-btn.active {
-    @apply text-white;
-    background: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(139, 92, 246, 0.32));
-    border-color: rgba(56, 189, 248, 0.75);
-    box-shadow: 0 4px 18px rgba(14, 165, 233, 0.22);
+    background-color: #fbbf24;
+    border-color: #fbbf24;
+    color: #060911;
+    font-weight: 800;
   }
 }

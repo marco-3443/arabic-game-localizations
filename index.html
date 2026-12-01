@@ -7,71 +7,68 @@
   <meta name="description" content="منصة نشر وتحديث تعريبات ألعاب الفيديو العربية بإشراف wessam alghamdy63" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" />
 </head>
-<body class="text-slate-100 font-sans min-h-screen flex flex-col antialiased relative">
-  <!-- Neon Storefront Ambient Glows -->
-  <div class="pointer-events-none fixed -top-52 -right-40 w-[38rem] h-[38rem] rounded-full bg-sky-500/15 blur-[150px]" aria-hidden="true"></div>
-  <div class="pointer-events-none fixed -bottom-52 -left-40 w-[38rem] h-[38rem] rounded-full bg-violet-500/15 blur-[150px]" aria-hidden="true"></div>
-
+<body class="min-h-screen flex flex-col">
   <header id="siteHeader"></header>
 
-  <main class="w-[92%] max-w-[1800px] mx-auto relative z-10 py-5 sm:py-6 space-y-5 flex-1">
-    <!-- Compact Featured Spotlight Hero + Platform Stats -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-      <div id="spotlightHero" class="lg:col-span-9 relative rounded-2xl overflow-hidden border border-white/15 min-h-[210px] sm:min-h-[235px] flex items-end glass-card">
-        <div class="p-6 text-[#e2e8f0] text-base">جاري تحميل المشروع المميز...</div>
+  <main class="site-container py-5 space-y-5 flex-1">
+    <!-- Compact Unified Command Bar: Title + Stats + Search + Filters -->
+    <section class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-0.5">
+          <h1 class="text-2xl sm:text-3xl font-black text-white">مكتبة التعريبات العربية</h1>
+          <p class="text-sm sm:text-base text-slate-200 font-semibold">تعريبات مجانية عالية الجودة بالذكاء الاصطناعي والهندسة العكسية</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="px-3.5 py-2 rounded-xl bg-[#060911] border border-[#1e293b] flex items-center gap-2">
+            <span class="text-xs sm:text-sm text-slate-300 font-bold">الإجمالي:</span>
+            <strong id="statTotal" class="text-lg font-black text-white">0</strong>
+          </div>
+          <div class="px-3.5 py-2 rounded-xl bg-[#060911] border border-emerald-500/40 flex items-center gap-2">
+            <span class="text-xs sm:text-sm text-emerald-300 font-bold">مكتمل 100%:</span>
+            <strong id="statCompleted" class="text-lg font-black text-emerald-300">0</strong>
+          </div>
+          <div class="px-3.5 py-2 rounded-xl bg-[#060911] border border-[#fbbf24]/40 flex items-center gap-2">
+            <span class="text-xs sm:text-sm text-[#fbbf24] font-bold">قيد التطوير:</span>
+            <strong id="statInProgress" class="text-lg font-black text-[#fbbf24]">0</strong>
+          </div>
+        </div>
       </div>
 
-      <div class="lg:col-span-3 grid grid-cols-3 lg:grid-cols-1 gap-3">
-        <div class="glass-card rounded-2xl p-3.5 sm:p-4 flex flex-col justify-center">
-          <span class="text-sm font-bold text-[#cbd5e1]">إجمالي المشاريع</span>
-          <span id="statTotal" class="text-2xl sm:text-3xl font-extrabold text-[#f8fafc] mt-0.5">0</span>
+      <div id="gamesCatalog" class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-[#1e293b]" aria-label="البحث والتصفية">
+        <div class="flex-1 min-w-[260px] flex items-center gap-3 rounded-xl bg-[#060911] border border-[#1e293b] px-4 py-2 focus-within:border-[#38bdf8] transition">
+          <svg class="text-[#38bdf8] shrink-0" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="ابحث باسم اللعبة أو المحرك أو الوسم..."
+            autocomplete="off"
+            class="w-full bg-transparent text-base font-semibold text-white placeholder:text-slate-400 focus:outline-none"
+          />
         </div>
-        <div class="glass-card rounded-2xl p-3.5 sm:p-4 flex flex-col justify-center border-sky-400/25">
-          <span class="text-sm font-bold text-sky-200">مكتمل 100%</span>
-          <span id="statCompleted" class="text-2xl sm:text-3xl font-extrabold text-sky-300 mt-0.5">0</span>
-        </div>
-        <div class="glass-card rounded-2xl p-3.5 sm:p-4 flex flex-col justify-center border-violet-400/25">
-          <span class="text-sm font-bold text-violet-200">قيد التطوير</span>
-          <span id="statInProgress" class="text-2xl sm:text-3xl font-extrabold text-violet-300 mt-0.5">0</span>
+
+        <div id="filterPills" class="flex flex-wrap gap-2" role="tablist">
+          <button type="button" data-filter="all" class="filter-btn active">الكل</button>
+          <button type="button" data-filter="مكتمل" class="filter-btn">مكتمل 100%</button>
+          <button type="button" data-filter="قيد التطوير" class="filter-btn">قيد التطوير</button>
         </div>
       </div>
     </section>
 
-    <!-- Search & Filter Bar -->
-    <section id="gamesCatalog" class="flex flex-wrap items-center justify-between gap-3" aria-label="البحث والتصفية">
-      <div class="flex-1 min-w-[260px] flex items-center gap-3 glass-card rounded-2xl px-4 py-2.5 focus-within:border-sky-400/70 transition">
-        <svg class="text-sky-400 shrink-0" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-        </svg>
-        <input
-          id="searchInput"
-          type="search"
-          placeholder="ابحث باسم اللعبة أو المحرك أو الوسم..."
-          autocomplete="off"
-          class="w-full bg-transparent text-base text-[#f8fafc] placeholder:text-slate-300/75 focus:outline-none"
-        />
-      </div>
-
-      <div id="filterPills" class="flex flex-wrap gap-2" role="tablist">
-        <button type="button" data-filter="all" class="filter-btn active">الكل</button>
-        <button type="button" data-filter="مكتمل" class="filter-btn">مكتمل 100%</button>
-        <button type="button" data-filter="قيد التطوير" class="filter-btn">قيد التطوير</button>
-      </div>
-    </section>
-
-    <!-- Compact Cinematic Game Cards (3 per row) -->
+    <!-- Wide Game Cards Grid -->
     <section
       id="gamesGrid"
-      class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 pb-4"
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-4"
       aria-live="polite"
     >
-      <div class="col-span-full text-center py-14 glass-card rounded-3xl text-base text-[#e2e8f0]">
+      <div class="col-span-full text-center py-12 surface-card rounded-2xl text-lg font-bold text-white">
         جاري تحميل قائمة التعريبات...
       </div>
     </section>
-
   </main>
 
   <footer id="siteFooter"></footer>

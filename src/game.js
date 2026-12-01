@@ -18,17 +18,15 @@ const CACHE_BUSTER = Date.now();
 function resolveAsset(path) {
   if (!path) return '';
   if (/^https?:\/\//i.test(path)) return path;
-  return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}?v=${CACHE_BUSTER}`;
+  return `${BASE}${path.replace(/^\/+/, '')}?v=${CACHE_BUSTER}`;
 }
 
 function renderNotFound(message) {
   root.innerHTML = `
-    <div class="text-center py-16 px-6 glass-card rounded-3xl space-y-5 max-w-2xl mx-auto">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#f8fafc]">تعذر العثور على اللعبة المطلوبة</h2>
-      <p class="text-base sm:text-lg text-[#e2e8f0] leading-relaxed">${escapeHtml(message)}</p>
-      <a href="${escapeHtml(BASE)}" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-base font-extrabold bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 hover:brightness-110 transition">
-        ← العودة للرئيسية
-      </a>
+    <div class="text-center py-12 px-6 surface-card rounded-2xl space-y-4 max-w-2xl mx-auto">
+      <h2 class="text-2xl font-black text-white">تعذر العثور على اللعبة المطلوبة</h2>
+      <p class="text-base text-slate-200">${escapeHtml(message)}</p>
+      <a href="${escapeHtml(BASE)}" class="btn-gold">← العودة للرئيسية</a>
     </div>
   `;
 }
@@ -41,14 +39,14 @@ function renderGamePage(game) {
   const coverUrl = resolveAsset(game.cover);
 
   const statusBadgeCls = isDone
-    ? 'bg-emerald-500/25 text-emerald-200 border-emerald-400/50'
-    : 'bg-amber-500/25 text-amber-200 border-amber-400/50';
+    ? 'bg-emerald-500 text-[#060911]'
+    : 'bg-[#fbbf24] text-[#060911]';
 
   const featuresHtml = (game.features || ['تعريب احترافي متكامل.'])
     .map(
       (f) => `
-      <li class="flex items-start gap-2.5 text-base text-[#e2e8f0]">
-        <span class="w-5 h-5 rounded-md bg-sky-500/20 border border-sky-400/40 text-sky-300 grid place-items-center text-xs shrink-0 mt-0.5">✦</span>
+      <li class="flex items-start gap-2.5 text-base text-white">
+        <span class="text-[#fbbf24] font-black shrink-0">✦</span>
         <span>${escapeHtml(f)}</span>
       </li>`
     )
@@ -57,11 +55,11 @@ function renderGamePage(game) {
   const stepsHtml = (game.install_steps || [])
     .map(
       (s, i) => `
-      <li class="flex items-start gap-3 bg-[#060b16]/85 border border-white/10 rounded-xl p-3.5">
-        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-amber-500 text-slate-950 font-black text-base grid place-items-center shrink-0 shadow-md shadow-amber-500/20">
+      <li class="flex items-start gap-3 bg-[#060911] border border-[#1e293b] rounded-xl p-3.5">
+        <span class="w-8 h-8 rounded-lg bg-[#fbbf24] text-[#060911] font-black text-base grid place-items-center shrink-0">
           ${i + 1}
         </span>
-        <span class="text-base text-[#e2e8f0] pt-0.5">${escapeHtml(s)}</span>
+        <span class="text-base text-white pt-0.5">${escapeHtml(s)}</span>
       </li>`
     )
     .join('');
@@ -74,12 +72,12 @@ function renderGamePage(game) {
   const changelogHtml = logs
     .map(
       (entry) => `
-      <li class="bg-[#060b16]/75 border border-white/10 rounded-xl p-3.5 space-y-1.5">
+      <li class="bg-[#060911] border border-[#1e293b] rounded-xl p-3.5 space-y-1">
         <div class="flex flex-wrap items-center gap-2.5">
-          <span class="px-2.5 py-0.5 rounded-full text-sm font-extrabold bg-sky-500/20 text-sky-200 border border-sky-400/40">${escapeHtml(entry.version)}</span>
-          <span class="text-sm font-semibold text-slate-300">${escapeHtml(entry.date)}</span>
+          <span class="px-2.5 py-0.5 rounded-lg text-sm font-extrabold bg-[#38bdf8]/20 text-[#38bdf8] border border-[#38bdf8]/40">${escapeHtml(entry.version)}</span>
+          <span class="text-sm font-bold text-slate-300">${escapeHtml(entry.date)}</span>
         </div>
-        <p class="text-base text-[#e2e8f0]">${escapeHtml(entry.notes)}</p>
+        <p class="text-base text-white">${escapeHtml(entry.notes)}</p>
       </li>`
     )
     .join('');
@@ -87,17 +85,14 @@ function renderGamePage(game) {
   const screenshots = Array.isArray(game.screenshots) ? game.screenshots.filter(Boolean) : [];
   const screenshotsSectionHtml = screenshots.length
     ? `
-      <section class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
-        <h3 class="text-lg sm:text-xl font-extrabold text-[#f8fafc] flex items-center gap-2">
-          <span aria-hidden="true">🖼️</span>
-          <span>لقطات من داخل التعريب</span>
-        </h3>
+      <section class="surface-card rounded-2xl p-5 space-y-3">
+        <h3 class="text-xl font-black text-white">🖼️ لقطات من داخل التعريب</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           ${screenshots
             .map(
               (src, idx) => `
-              <a href="${escapeHtml(resolveAsset(src))}" target="_blank" rel="noopener noreferrer" class="group block rounded-xl overflow-hidden border border-white/15 bg-[#050811] aspect-video">
-                <img src="${escapeHtml(resolveAsset(src))}" alt="${escapeHtml(game.title_en)} - لقطة ${idx + 1}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy" />
+              <a href="${escapeHtml(resolveAsset(src))}" target="_blank" rel="noopener noreferrer" class="block rounded-xl overflow-hidden border border-[#1e293b] bg-[#060911] aspect-video">
+                <img src="${escapeHtml(resolveAsset(src))}" alt="${escapeHtml(game.title_en)} - لقطة ${idx + 1}" class="w-full h-full object-cover hover:scale-105 transition duration-300" loading="lazy" />
               </a>`
             )
             .join('')}
@@ -111,19 +106,15 @@ function renderGamePage(game) {
         href="${escapeHtml(game.download_url)}"
         target="_blank"
         rel="noopener noreferrer"
-        class="flex flex-col items-center justify-center gap-0.5 w-full text-center py-3 px-5 rounded-xl text-base font-black bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 text-slate-950 hover:brightness-110 transition shadow-lg shadow-amber-500/25"
+        class="btn-gold w-full py-3.5 px-5 flex-col gap-0.5 text-lg shadow-lg"
       >
-        <span class="flex items-center gap-2">
-          <span aria-hidden="true">⬇️</span>
-          <span>تحميل التعريب مباشر</span>
-        </span>
-        <span class="text-sm font-bold text-slate-900/90">حجم الحزمة: ${escapeHtml(game.file_size || 'غير محدد')}</span>
+        <span>⬇️ تحميل التعريب مباشر</span>
+        <span class="text-sm font-bold text-[#060911]/85">الحجم: ${escapeHtml(game.file_size || 'غير محدد')}</span>
       </a>`
     : `<button
         type="button"
         disabled
-        aria-disabled="true"
-        class="block w-full text-center py-3 px-5 rounded-xl text-base font-extrabold bg-slate-800/90 text-slate-300 border border-slate-600 cursor-not-allowed opacity-85"
+        class="w-full py-3.5 px-5 rounded-xl text-base font-extrabold bg-[#060911] text-slate-300 border border-[#1e293b] cursor-not-allowed"
       >
         قريباً — بانتظار رفع الملف
       </button>`;
@@ -131,196 +122,143 @@ function renderGamePage(game) {
   const reportHref = `${BASE}reports.html?game=${encodeURIComponent(game.id)}`;
 
   root.innerHTML = `
-    <div class="space-y-4">
-      <!-- Compact Cinematic Hero Header -->
-      <section class="relative rounded-2xl overflow-hidden border border-white/15 bg-[#060b16] shadow-xl min-h-[220px] py-6 flex flex-col justify-between">
+    <div class="space-y-5">
+      <!-- Compact Hero Banner -->
+      <section class="relative rounded-2xl overflow-hidden border border-[#1e293b] bg-[#0f1626] min-h-[210px] py-5 flex flex-col justify-between">
         ${
           contain
-            ? `<div class="absolute inset-0 bg-gradient-to-br from-[#0b1328] via-[#070b16] to-[#111936]"></div>
-               <img src="${escapeHtml(coverUrl)}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-20 blur-xl scale-110" />
-               <img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(game.title_en)}" class="relative z-0 mx-auto max-h-[140px] sm:max-h-[165px] w-auto object-contain px-6 opacity-95" />`
-            : `<img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(game.title_en)}" class="absolute inset-0 w-full h-full object-cover object-center" />`
+            ? `<img src="${escapeHtml(coverUrl)}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-15 blur-xl scale-110" />
+               <img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(game.title_en)}" class="relative z-0 mx-auto max-h-[140px] w-auto object-contain px-6" />`
+            : `<img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(game.title_en)}" class="absolute inset-0 w-full h-full object-cover object-center opacity-50" />`
         }
-        <div class="absolute inset-0 bg-gradient-to-t from-[#050811] via-[#050811]/75 to-[#050811]/40"></div>
-        <div class="absolute inset-0 bg-gradient-to-l from-[#050811]/85 via-transparent to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#060911] via-[#060911]/70 to-[#060911]/35"></div>
 
-        <div class="relative z-10 px-4 sm:px-6 flex items-center justify-between gap-3">
-          <a href="${escapeHtml(BASE)}" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-sm font-bold bg-[#050811]/80 hover:bg-sky-500/20 text-[#f8fafc] border border-white/20 backdrop-blur-md transition">
-            ← العودة للرئيسية
-          </a>
-          <span class="px-3.5 py-1 rounded-full text-sm font-extrabold backdrop-blur-md border ${statusBadgeCls}">
+        <div class="relative z-10 px-5 flex items-center justify-between gap-3">
+          <a href="${escapeHtml(BASE)}" class="btn-ghost py-1.5 px-3.5 text-sm">← العودة للرئيسية</a>
+          <span class="px-3.5 py-1 rounded-lg text-sm font-black ${statusBadgeCls}">
             ${escapeHtml(game.status)} • ${Number(game.progress)}%
           </span>
         </div>
 
-        <div class="relative z-10 px-4 sm:px-6 pt-4 space-y-2">
+        <div class="relative z-10 px-5 pt-4 space-y-2">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-3 py-0.5 rounded-full text-sm font-extrabold bg-sky-500/25 text-sky-200 border border-sky-400/45 backdrop-blur-md">
-              الإصدار ${escapeHtml(game.version)}
+            <span class="px-3 py-0.5 rounded-lg text-sm font-extrabold bg-[#060911]/90 text-[#38bdf8] border border-[#38bdf8]/40">
+              ${escapeHtml(game.version)}
             </span>
             ${
               game.genre
-                ? `<span class="px-3 py-0.5 rounded-full text-sm font-bold bg-violet-500/25 text-violet-200 border border-violet-400/40 backdrop-blur-md">
-                    🎮 ${escapeHtml(game.genre)}
-                  </span>`
+                ? `<span class="px-3 py-0.5 rounded-lg text-sm font-bold bg-[#060911]/90 text-white border border-[#1e293b]">🎮 ${escapeHtml(game.genre)}</span>`
                 : ''
             }
             ${
               hasWorkHours
-                ? `<span class="px-3 py-0.5 rounded-full text-sm font-extrabold bg-amber-500/25 text-amber-200 border border-amber-400/45 backdrop-blur-md">
-                    ⏱️ مدة العمل: ${Number(game.workHours)} ساعة
-                  </span>`
+                ? `<span class="px-3 py-0.5 rounded-lg text-sm font-extrabold bg-[#fbbf24] text-[#060911]">⏱️ مدة العمل: ${Number(game.workHours)} ساعة</span>`
                 : ''
             }
           </div>
-
-          <h1 dir="ltr" class="text-2xl sm:text-4xl font-extrabold text-[#f8fafc] tracking-tight text-start drop-shadow-lg">
+          <h1 dir="ltr" class="text-2xl sm:text-4xl font-black text-white text-start">
             ${escapeHtml(game.title_en)}
           </h1>
         </div>
       </section>
 
-      <!-- Compact Two-Column Layout: Main (8 cols) + Sticky Download Sidebar (4 cols) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <!-- Main Column (Right in RTL) -->
-        <div class="lg:col-span-8 space-y-4">
-          <!-- Description & AI Quality Badge -->
-          <section class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
-            <h2 class="text-lg sm:text-xl font-extrabold text-[#f8fafc] flex items-center gap-2">
-              <span aria-hidden="true">📖</span>
-              <span>وصف اللعبة والتعريب</span>
-            </h2>
-            <p class="text-base text-[#e2e8f0]">
-              ${escapeHtml(game.description || '')}
-            </p>
-            <div class="rounded-xl bg-gradient-to-r from-sky-500/20 via-indigo-500/15 to-violet-500/20 border border-sky-400/45 px-4 py-2.5 text-sm sm:text-base font-extrabold text-sky-100 shadow-inner">
-              ✨ مُعرَّب باحترافية باستخدام تقنيات الذكاء الاصطناعي المتقدمة مع التدقيق الشامل وضبط الخطوط
+      <!-- Two-Column Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Right Column: Description, Features, Steps, Changelog -->
+        <div class="lg:col-span-8 space-y-5">
+          <section class="surface-card rounded-2xl p-5 space-y-3">
+            <h2 class="text-xl font-black text-white">📖 وصف اللعبة والتعريب</h2>
+            <p class="text-base text-white">${escapeHtml(game.description || '')}</p>
+            <div class="rounded-xl bg-[#060911] border border-[#38bdf8]/40 px-4 py-2.5 text-sm sm:text-base font-extrabold text-[#38bdf8]">
+              ✨ مُعرَّب باحترافية باستخدام الذكاء الاصطناعي مع التدقيق الشامل وضبط الخطوط
             </div>
           </section>
 
-          <!-- Features -->
-          <section class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
-            <h3 class="text-lg sm:text-xl font-extrabold text-[#f8fafc] flex items-center gap-2">
-              <span aria-hidden="true">⚡</span>
-              <span>مميزات التعريب</span>
-            </h3>
-            <ul class="space-y-2">
-              ${featuresHtml}
-            </ul>
+          <section class="surface-card rounded-2xl p-5 space-y-3">
+            <h3 class="text-xl font-black text-white">⚡ مميزات التعريب</h3>
+            <ul class="space-y-2">${featuresHtml}</ul>
           </section>
 
-          <!-- Numbered Install Steps -->
-          <section class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
-            <h3 class="text-lg sm:text-xl font-extrabold text-[#f8fafc] flex items-center gap-2">
-              <span aria-hidden="true">🛠️</span>
-              <span>خطوات التثبيت</span>
-            </h3>
-            <ol class="space-y-2.5">
-              ${stepsHtml}
-            </ol>
+          <section class="surface-card rounded-2xl p-5 space-y-3">
+            <h3 class="text-xl font-black text-white">🛠️ خطوات التثبيت</h3>
+            <ol class="space-y-2.5">${stepsHtml}</ol>
           </section>
 
-          <!-- Screenshots (if any) -->
           ${screenshotsSectionHtml}
 
-          <!-- Changelog -->
-          <section class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
-            <h3 class="text-lg sm:text-xl font-extrabold text-[#f8fafc] flex items-center gap-2">
-              <span aria-hidden="true">📝</span>
-              <span>سجل التغييرات (Changelog)</span>
-            </h3>
-            <ul class="space-y-2.5">
-              ${changelogHtml}
-            </ul>
+          <section class="surface-card rounded-2xl p-5 space-y-3">
+            <h3 class="text-xl font-black text-white">📝 سجل التغييرات (Changelog)</h3>
+            <ul class="space-y-2.5">${changelogHtml}</ul>
           </section>
         </div>
 
-        <!-- Sticky Download & Alerts Sidebar (Left in RTL) -->
+        <!-- Left Sticky Sidebar: Download, Tech Info, Updates Alert, Actions -->
         <aside class="lg:col-span-4 space-y-4 lg:sticky lg:top-20">
-          <div class="glass-card border border-sky-400/35 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl">
-            <!-- Big Gold Download Button -->
+          <div class="surface-card rounded-2xl p-5 space-y-4 border-[#38bdf8]/40">
             ${downloadCtaHtml}
 
-            <!-- Progress & Technical Info -->
             <div class="space-y-3">
               <div>
-                <div class="flex justify-between items-center text-sm text-[#e2e8f0] mb-1.5 gap-2">
-                  <span class="font-semibold truncate">${escapeHtml(game.stage_note || game.status)}</span>
-                  <strong class="text-amber-300 font-black shrink-0">${Number(game.progress)}%</strong>
+                <div class="flex justify-between text-sm font-bold text-white mb-1.5 gap-2">
+                  <span class="truncate text-slate-200">${escapeHtml(game.stage_note || game.status)}</span>
+                  <strong class="text-[#fbbf24] font-black shrink-0">${Number(game.progress)}%</strong>
                 </div>
-                <div class="h-2.5 rounded-full bg-slate-800/90 overflow-hidden border border-white/10">
-                  <div class="h-full rounded-full bg-gradient-to-r from-amber-400 via-sky-400 to-violet-400" style="width: ${Number(game.progress)}%"></div>
+                <div class="h-2.5 rounded-full bg-[#060911] overflow-hidden border border-[#1e293b]">
+                  <div class="h-full rounded-full bg-gradient-to-r from-[#38bdf8] to-[#fbbf24]" style="width: ${Number(game.progress)}%"></div>
                 </div>
               </div>
 
               <dl class="grid grid-cols-2 gap-2.5">
-                <div class="bg-[#060b16]/85 border border-white/10 rounded-xl p-2.5">
-                  <dt class="text-xs font-semibold text-slate-300">رقم الإصدار</dt>
-                  <dd class="text-sm font-extrabold text-[#f8fafc] mt-0.5">${escapeHtml(game.version)}</dd>
+                <div class="bg-[#060911] border border-[#1e293b] rounded-xl p-2.5">
+                  <dt class="text-xs font-bold text-slate-300">رقم الإصدار</dt>
+                  <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.version)}</dd>
                 </div>
-                <div class="bg-[#060b16]/85 border border-white/10 rounded-xl p-2.5">
-                  <dt class="text-xs font-semibold text-slate-300">حجم الملف</dt>
-                  <dd class="text-sm font-extrabold text-[#f8fafc] mt-0.5">${escapeHtml(game.file_size || 'غير محدد')}</dd>
+                <div class="bg-[#060911] border border-[#1e293b] rounded-xl p-2.5">
+                  <dt class="text-xs font-bold text-slate-300">حجم الملف</dt>
+                  <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.file_size || 'غير محدد')}</dd>
                 </div>
-                <div class="bg-[#060b16]/85 border border-white/10 rounded-xl p-2.5">
-                  <dt class="text-xs font-semibold text-slate-300">المحرك</dt>
-                  <dd class="text-sm font-extrabold text-[#f8fafc] mt-0.5">${escapeHtml(game.engine || '-')}</dd>
+                <div class="bg-[#060911] border border-[#1e293b] rounded-xl p-2.5">
+                  <dt class="text-xs font-bold text-slate-300">المحرك</dt>
+                  <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.engine || '-')}</dd>
                 </div>
-                <div class="bg-[#060b16]/85 border border-white/10 rounded-xl p-2.5">
-                  <dt class="text-xs font-semibold text-slate-300">آخر تحديث</dt>
-                  <dd class="text-sm font-extrabold text-[#f8fafc] mt-0.5">${escapeHtml(game.updated_at || '-')}</dd>
+                <div class="bg-[#060911] border border-[#1e293b] rounded-xl p-2.5">
+                  <dt class="text-xs font-bold text-slate-300">آخر تحديث</dt>
+                  <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.updated_at || '-')}</dd>
                 </div>
                 ${
                   hasWorkHours
-                    ? `<div class="col-span-2 bg-amber-500/15 border border-amber-400/45 rounded-xl p-2.5 flex items-center justify-between">
-                        <dt class="text-sm font-extrabold text-amber-200">⏱️ مدة العمل</dt>
-                        <dd class="text-base font-black text-amber-300">${Number(game.workHours)} ساعة</dd>
+                    ? `<div class="col-span-2 bg-[#fbbf24]/15 border border-[#fbbf24]/50 rounded-xl p-2.5 flex items-center justify-between">
+                        <dt class="text-sm font-extrabold text-[#fbbf24]">⏱️ مدة العمل</dt>
+                        <dd class="text-base font-black text-[#fbbf24]">${Number(game.workHours)} ساعة</dd>
                       </div>`
                     : ''
                 }
               </dl>
             </div>
 
-            <!-- Compact Continuous Updates Alert Box -->
-            <div class="rounded-xl bg-sky-500/15 border border-sky-400/45 p-3.5 space-y-2">
+            <div class="rounded-xl bg-[#060911] border border-[#38bdf8]/50 p-3.5 space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <h4 class="text-sm font-extrabold text-[#f8fafc]">🔄 تحديثات مستمرة ودعم فني</h4>
-                <button
-                  id="copyGameLinkBtn"
-                  type="button"
-                  class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold text-[#f8fafc] transition cursor-pointer shrink-0"
-                >
+                <h4 class="text-sm font-black text-[#38bdf8]">🔄 تحديثات مستمرة ودعم فني</h4>
+                <button id="copyGameLinkBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[#0f1626] hover:bg-[#1e293b] text-xs font-bold text-white border border-[#1e293b] cursor-pointer shrink-0">
                   📋 نسخ الرابط
                 </button>
               </div>
-              <p class="text-sm text-[#e2e8f0]">
-                حمّل دائماً أحدث إصدار من الموقع الرسمي (<span dir="ltr" class="text-sky-300 font-bold">marco-3443.github.io/arabic-game-localizations</span>) لضمان أفضل جودة وإصلاح أي أخطاء.
+              <p class="text-sm text-white">
+                احرص دائماً على التحميل من موقعنا الرسمي (<span dir="ltr" class="text-[#fbbf24] font-extrabold">marco-3443.github.io/arabic-game-localizations</span>) للحصول على أحدث الإصلاحات وأفضل جودة.
               </p>
             </div>
 
-            <!-- Quick Action Buttons -->
             <div class="space-y-2">
-              <a
-                href="${escapeHtml(reportHref)}"
-                class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl text-sm font-extrabold bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border border-sky-400/40 transition"
-              >
-                <span aria-hidden="true">🛠️</span>
-                <span>الإبلاغ عن مشكلة في هذه اللعبة</span>
+              <a href="${escapeHtml(reportHref)}" class="btn-sky w-full py-2.5 text-sm sm:text-base">
+                🛠️ الإبلاغ عن مشكلة في هذه اللعبة
               </a>
-
-              <a
-                href="https://www.patreon.com/cw/wessam_alghamdy63"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl text-sm font-extrabold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/45 transition"
-              >
-                <span aria-hidden="true">❤️</span>
-                <span>ادعمنا على Patreon (اختياري)</span>
+              <a href="https://www.patreon.com/cw/wessam_alghamdy63" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl text-sm sm:text-base font-extrabold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/50 transition">
+                <span>❤️ ادعمنا على Patreon (اختياري)</span>
               </a>
             </div>
 
-            <p class="text-xs text-slate-300 text-center">
-              بإشراف: <strong class="text-[#f8fafc]">wessam alghamdy63</strong> • وسم: <code class="text-sky-300 font-bold">${escapeHtml(game.release_tag)}</code>
+            <p class="text-xs sm:text-sm text-slate-300 text-center">
+              بإشراف: <strong class="text-white">wessam alghamdy63</strong> • <code class="text-[#38bdf8]">${escapeHtml(game.release_tag)}</code>
             </p>
           </div>
         </aside>
@@ -355,9 +293,7 @@ async function init() {
   }
 
   try {
-    const res = await fetch(`${import.meta.env.BASE_URL}data/games.json?t=${Date.now()}`, {
-      cache: 'no-store',
-    });
+    const res = await fetch(`${BASE}data/games.json?t=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     const games = Array.isArray(data.games) ? data.games : [];
