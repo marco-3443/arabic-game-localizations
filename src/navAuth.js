@@ -1,6 +1,7 @@
 import { supabase, isAdminUser } from './supabaseClient.js';
 
 const BASE = import.meta.env.BASE_URL;
+const PATREON_URL = 'https://www.patreon.com/cw/wessam_alghamdy63';
 
 export function escapeHtml(value) {
   return String(value ?? '')
@@ -67,6 +68,10 @@ export async function initNavbarAuth(containerId = 'navActions') {
         isReports ? 'bg-sky-400/15 text-sky-300 border border-sky-400/35' : 'text-slate-300 hover:text-sky-300 hover:bg-white/5'
       }">
         الإبلاغ عن مشكلة
+      </a>
+      <a href="${PATREON_URL}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/35 transition flex items-center gap-1.5">
+        <span aria-hidden="true">❤️</span>
+        <span>ادعمنا على Patreon</span>
       </a>
       ${
         user

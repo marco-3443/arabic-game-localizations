@@ -103,6 +103,11 @@ function renderGames() {
               <span class="px-2 py-0.5 rounded-md bg-obsidian/80 border border-slate-800">${escapeHtml(game.type || 'لعبة')}</span>
               <span class="px-2 py-0.5 rounded-md bg-obsidian/80 border border-slate-800">${escapeHtml(game.engine || '')}</span>
               <span class="px-2 py-0.5 rounded-md bg-obsidian/80 border border-slate-800">${escapeHtml(game.file_size || '')}</span>
+              ${
+                Number(game.progress) === 100 && Number(game.workHours) > 0
+                  ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-400/30 text-amber-300 font-bold">⏱️ مدة العمل: ${Number(game.workHours)} ساعة</span>`
+                  : ''
+              }
             </div>
 
             <div class="mt-auto pt-1">

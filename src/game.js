@@ -152,6 +152,14 @@ function renderGamePage(game) {
               <dt class="text-[11px] text-slate-500">آخر تحديث</dt>
               <dd class="font-bold text-slate-100 mt-0.5">${escapeHtml(game.updated_at || '-')}</dd>
             </div>
+            ${
+              Number(game.progress) === 100 && Number(game.workHours) > 0
+                ? `<div class="col-span-2 bg-amber-500/10 border border-amber-400/30 rounded-xl p-3 flex items-center justify-between">
+                    <dt class="text-xs text-amber-200 font-bold">⏱️ مدة العمل</dt>
+                    <dd class="font-extrabold text-amber-300">${Number(game.workHours)} ساعة</dd>
+                  </div>`
+                : ''
+            }
           </dl>
 
           ${
@@ -180,6 +188,21 @@ function renderGamePage(game) {
           >
             الإبلاغ عن مشكلة في التعريب
           </a>
+
+          <div class="pt-3 border-t border-white/10 space-y-2.5">
+            <p class="text-[11px] text-slate-400 text-center leading-relaxed">
+              جميع التعريبات مجانية بالكامل — الدعم اختياري ويساعدنا على الاستمرار
+            </p>
+            <a
+              href="https://www.patreon.com/cw/wessam_alghamdy63"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/35 transition"
+            >
+              <span aria-hidden="true">❤️</span>
+              <span>ادعمنا على Patreon</span>
+            </a>
+          </div>
 
           <p class="text-[11px] text-slate-500 text-center">
             بإشراف: <strong class="text-slate-300">wessam alghamdy63</strong> • وسم: <code class="text-sky-300">${escapeHtml(game.release_tag)}</code>
