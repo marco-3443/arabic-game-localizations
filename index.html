@@ -9,47 +9,40 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
 </head>
-<body class="bg-[#080a0f] text-slate-100 font-sans min-h-screen flex flex-col antialiased relative">
-  <div class="pointer-events-none fixed -top-48 -right-40 w-[34rem] h-[34rem] rounded-full bg-amber-500/12 blur-[140px]" aria-hidden="true"></div>
-  <div class="pointer-events-none fixed -bottom-48 -left-40 w-[34rem] h-[34rem] rounded-full bg-sky-400/12 blur-[140px]" aria-hidden="true"></div>
+<body class="text-slate-100 font-sans min-h-screen flex flex-col antialiased relative">
+  <!-- Neon Storefront Ambient Glows -->
+  <div class="pointer-events-none fixed -top-52 -right-40 w-[38rem] h-[38rem] rounded-full bg-sky-500/15 blur-[150px]" aria-hidden="true"></div>
+  <div class="pointer-events-none fixed -bottom-52 -left-40 w-[38rem] h-[38rem] rounded-full bg-violet-500/15 blur-[150px]" aria-hidden="true"></div>
 
   <header id="siteHeader"></header>
 
-  <main class="max-w-[1700px] w-[94%] mx-auto relative z-10 py-8 sm:py-10 space-y-8 flex-1">
-    <!-- Hero + Stats -->
-    <section class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-      <div class="lg:col-span-7 space-y-3.5">
-        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-sky-400/10 text-sky-300 border border-sky-400/30">
-          تحديث تلقائي عبر GitHub Releases &amp; Actions
-        </span>
-        <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-white">
-          مكتبة التعريبات العربية الاحترافية
-        </h2>
-        <p class="text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed">
-          منصة مجانية لعرض وتحميل تعريبات ألعاب الفيديو والتطبيقات باللغة العربية الفصحى، مع ضبط كامل للهوامش ودعم الاتجاه من اليمين إلى اليسار.
-        </p>
+  <main class="max-w-[1700px] w-[94%] mx-auto relative z-10 py-8 sm:py-10 space-y-10 flex-1">
+    <!-- Next-Gen Featured Spotlight Hero + Platform Stats -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div id="spotlightHero" class="lg:col-span-9 relative rounded-3xl overflow-hidden border border-white/15 min-h-[340px] sm:min-h-[380px] flex items-end glass-card">
+        <div class="p-8 text-slate-400 text-sm">جاري تحميل المشروع المميز...</div>
       </div>
 
-      <div class="lg:col-span-5 grid grid-cols-3 gap-3">
-        <div class="rounded-2xl bg-[#080a0f]/75 border border-white/10 p-4 text-center">
-          <span id="statTotal" class="block text-2xl sm:text-3xl font-extrabold text-white">0</span>
-          <span class="text-xs text-slate-400 mt-1 block">إجمالي المشاريع</span>
+      <div class="lg:col-span-3 grid grid-cols-3 lg:grid-cols-1 gap-4">
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-center">
+          <span class="text-xs text-slate-400">إجمالي المشاريع</span>
+          <span id="statTotal" class="text-2xl sm:text-4xl font-extrabold text-white mt-1">0</span>
         </div>
-        <div class="rounded-2xl bg-[#080a0f]/75 border border-white/10 p-4 text-center">
-          <span id="statCompleted" class="block text-2xl sm:text-3xl font-extrabold text-sky-400">0</span>
-          <span class="text-xs text-slate-400 mt-1 block">مكتمل 100%</span>
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-center border-sky-400/25">
+          <span class="text-xs text-sky-300">مكتمل 100%</span>
+          <span id="statCompleted" class="text-2xl sm:text-4xl font-extrabold text-sky-400 mt-1">0</span>
         </div>
-        <div class="rounded-2xl bg-[#080a0f]/75 border border-white/10 p-4 text-center">
-          <span id="statInProgress" class="block text-2xl sm:text-3xl font-extrabold text-amber-400">0</span>
-          <span class="text-xs text-slate-400 mt-1 block">قيد التطوير</span>
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-center border-violet-400/25">
+          <span class="text-xs text-violet-300">قيد التطوير</span>
+          <span id="statInProgress" class="text-2xl sm:text-4xl font-extrabold text-violet-400 mt-1">0</span>
         </div>
       </div>
     </section>
 
-    <!-- Search & Filter -->
-    <section class="flex flex-wrap items-center justify-between gap-3" aria-label="البحث والتصفية">
-      <div class="flex-1 min-w-[240px] flex items-center gap-2.5 glass-card rounded-xl px-4 py-2.5 focus-within:border-sky-400/60 transition">
-        <svg class="text-slate-400 shrink-0" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+    <!-- Search & Filter Bar -->
+    <section id="gamesCatalog" class="flex flex-wrap items-center justify-between gap-3 pt-2" aria-label="البحث والتصفية">
+      <div class="flex-1 min-w-[260px] flex items-center gap-3 glass-card rounded-2xl px-4 py-3 focus-within:border-sky-400/70 transition">
+        <svg class="text-sky-400 shrink-0" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
         </svg>
         <input
@@ -57,7 +50,7 @@
           type="search"
           placeholder="ابحث باسم اللعبة أو المحرك أو الوسم..."
           autocomplete="off"
-          class="w-full bg-transparent text-sm text-white placeholder:text-slate-500 focus:outline-none"
+          class="w-full bg-transparent text-sm sm:text-base text-white placeholder:text-slate-500 focus:outline-none"
         />
       </div>
 
@@ -68,13 +61,13 @@
       </div>
     </section>
 
-    <!-- Games Grid -->
+    <!-- Redesigned Cinematic Game Cards (2-3 per row) -->
     <section
       id="gamesGrid"
-      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-5 pb-4"
+      class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 pb-4"
       aria-live="polite"
     >
-      <div class="col-span-full text-center py-12 glass-card rounded-2xl text-slate-400">
+      <div class="col-span-full text-center py-14 glass-card rounded-3xl text-slate-400">
         جاري تحميل قائمة التعريبات...
       </div>
     </section>
@@ -82,7 +75,7 @@
     <!-- Methodology & Quality -->
     <section class="glass-card rounded-3xl p-6 sm:p-8 space-y-5" aria-labelledby="methodologyTitle">
       <div>
-        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30 mb-2">
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-violet-500/20 text-violet-300 border border-violet-400/35 mb-2">
           منهجية العمل والجودة
         </span>
         <h2 id="methodologyTitle" class="text-xl sm:text-2xl font-extrabold text-white">
@@ -90,21 +83,21 @@
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="rounded-2xl bg-[#080a0f]/75 border border-white/10 p-5 space-y-2">
-          <div class="flex items-center gap-2.5">
-            <span class="w-9 h-9 rounded-xl bg-sky-400/15 border border-sky-400/30 grid place-items-center text-base">🤖</span>
-            <h3 class="text-base font-extrabold text-sky-300">توظيف الذكاء الاصطناعي باحترافية</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="rounded-2xl bg-[#050811]/75 border border-white/10 p-6 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/35 grid place-items-center text-lg">🤖</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-sky-300">توظيف الذكاء الاصطناعي باحترافية</h3>
           </div>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
             استخدام نماذج الذكاء الاصطناعي المتقدمة للترجمة السياقية العميقة وفهم مصطلحات كل لعبة، مع ربطها بأنظمة برمجية مخصصة لحماية الأكواد والوسوم وضبط الخطوط العربية.
           </p>
         </div>
 
-        <div class="rounded-2xl bg-[#080a0f]/75 border border-white/10 p-5 space-y-2">
-          <div class="flex items-center gap-2.5">
-            <span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/30 grid place-items-center text-base">🔄</span>
-            <h3 class="text-base font-extrabold text-emerald-300">تحديثات مستمرة ودعم فني</h3>
+        <div class="rounded-2xl bg-[#050811]/75 border border-white/10 p-6 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-400/35 grid place-items-center text-lg">🔄</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-violet-300">تحديثات مستمرة ودعم فني</h3>
           </div>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
             التعريبات قابلة للتحديث المستمر لإصلاح أي أخطاء وتحسين الصياغة؛ لذا نحث الزوار على متابعة الموقع الرسمي دائماً للحصول على أحدث نسخة وأفضل جودة.

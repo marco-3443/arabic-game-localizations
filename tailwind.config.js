@@ -15,9 +15,10 @@ export default {
         sans: ['Cairo', 'Tajawal', 'sans-serif'],
       },
       colors: {
-        obsidian: '#080a0f',
-        card: '#111622',
-        cardHover: '#171e2f',
+        obsidian: '#050811',
+        navyDeep: '#0c1322',
+        card: '#0f172a',
+        cardHover: '#162038',
       },
     },
   },
