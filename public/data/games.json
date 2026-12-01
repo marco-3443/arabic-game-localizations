@@ -18,7 +18,7 @@
       "updated_at": "2026-12-01",
       "cover": "covers/phantom-blade-zero.jpg",
       "cover_mode": "cover",
-      "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/download/pbz-ar/PhantomBladeZero-Arabic-v0.4-alpha.zip",
+      "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/download/pbz-ar/PhantomBladeZero-Arabic-v0.6-alpha.zip",
       "description": "تعريب احترافي للعبة الأكشن المنتظرة Phantom Blade Zero باللغة العربية الفصحى، مع دعم كامل للواجهات والخطوط العربية المخصصة لمحرك Unreal Engine 5. اكتملت ترجمة القوائم والواجهات ونصوص المهام والشخصيات والمذكرات (Phase 2 - Part 1)، ويستمر العمل حالياً على حوارات القصة.",
       "features": [
         "تعريب القوائم الرئيسية وإعدادات اللعبة بالكامل.",
@@ -39,7 +39,7 @@
         }
       ],
       "install_steps": [
-        "حمّل ملف التعريب PhantomBladeZero-Arabic-v0.4-alpha.zip وفك الضغط عنه.",
+        "حمّل ملف التعريب PhantomBladeZero-Arabic-v0.6-alpha.zip وفك الضغط عنه.",
         "انسخ مجلد PBZ (أو انقل الملف ProjectPBZ-Windows_99_Arabic_P.pak) إلى مسار اللعبة: ProjectPBZ/Content/Paks/~mods.",
         "أنشئ مجلد ~mods داخل Paks إذا لم يكن موجوداً.",
         "شغّل اللعبة وستعمل القوائم والواجهات باللغة العربية."
