@@ -16,8 +16,6 @@ export default defineConfig({
         reports: resolve(__dirname, 'reports.html'),
         tickets: resolve(__dirname, 'tickets.html'),
         admin: resolve(__dirname, 'admin.html'),
-        profile: resolve(__dirname, 'profile.html'),
-        profileAdmin: resolve(__dirname, 'profile-admin.html'),
       },
       output: {
         entryFileNames: 'assets/[name]-[hash].js',
