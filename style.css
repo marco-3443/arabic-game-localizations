@@ -23,6 +23,12 @@
   padding: 0;
 }
 
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 body {
   font-family: 'Cairo', 'Tajawal', sans-serif;
   background-color: var(--bg-main);
@@ -30,7 +36,6 @@ body {
   min-height: 100vh;
   line-height: 1.65;
   position: relative;
-  overflow-x: hidden;
 }
 
 .bg-glow {
@@ -57,8 +62,8 @@ body {
 }
 
 .container {
-  width: min(1200px, 92%);
-  margin: 0 auto;
+  width: min(1280px, 92%);
+  margin-inline: auto;
   position: relative;
   z-index: 1;
 }
@@ -101,38 +106,18 @@ body {
 }
 
 .brand-title {
-  font-size: 18px;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
   font-weight: 800;
   line-height: 1.25;
 }
 
 .brand-sub {
-  font-size: 13px;
+  font-size: clamp(0.78rem, 1vw, 0.85rem);
   color: var(--text-secondary);
 }
 
 .brand-sub strong {
   color: var(--gold-light);
-}
-
-.repo-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--bg-card);
-  color: var(--text-primary);
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
-  transition: 0.2s ease;
-}
-
-.repo-link:hover {
-  border-color: var(--cyan);
-  color: var(--cyan);
 }
 
 /* Hero */
@@ -171,8 +156,8 @@ body {
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 105px), 1fr));
+  gap: 0.75rem;
 }
 
 .stat-card {
@@ -214,12 +199,13 @@ body {
 }
 
 .search-box {
-  flex: 1;
-  min-width: 260px;
+  flex: 1 1 16rem;
+  min-width: 0;
+  width: 100%;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
+  gap: 0.65rem;
+  padding: 0.65rem 0.9rem;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -232,17 +218,19 @@ body {
 
 .search-box input {
   width: 100%;
+  min-width: 0;
   border: none;
   outline: none;
   background: transparent;
   color: var(--text-primary);
   font-family: inherit;
-  font-size: 14px;
+  font-size: 0.9rem;
 }
 
 .filter-pills {
   display: flex;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .filter-btn {
@@ -272,9 +260,9 @@ body {
 /* Games Grid */
 .games-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-  gap: 20px;
-  padding-bottom: 48px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.25rem;
+  padding-bottom: 3rem;
 }
 
 .game-card {
@@ -296,9 +284,10 @@ body {
 
 .card-cover {
   position: relative;
-  aspect-ratio: 460 / 215;
+  aspect-ratio: 16 / 9;
+  width: 100%;
   overflow: hidden;
-  background: #090d16;
+  background: #0d1322;
 }
 
 .card-cover img {
@@ -312,8 +301,8 @@ body {
 .card-cover img.cover-contain,
 .modal-cover-wrap img.cover-contain {
   object-fit: contain;
-  padding: 20px;
-  background: radial-gradient(circle at center, #132530 0%, #090d16 78%);
+  padding: 1rem;
+  background: #0d1322;
 }
 
 .status-badge {
