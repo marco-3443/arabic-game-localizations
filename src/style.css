@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .filter-btn {
+    @apply px-4 py-2 rounded-xl border border-slate-800 bg-card text-slate-400 text-xs sm:text-sm font-bold transition cursor-pointer hover:text-white hover:border-sky-400/40;
+  }
+
+  .filter-btn.active {
+    @apply bg-gradient-to-br from-amber-500/20 to-sky-400/20 text-amber-300 border-amber-400/50;
+  }
+}
