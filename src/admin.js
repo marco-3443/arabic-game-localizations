@@ -89,7 +89,7 @@ function renderReports() {
 
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-3 py-1 rounded-full text-xs font-bold border ${statusBadgeClass(r.status)}">${escapeHtml(r.status || 'قيد المراجعة')}</span>
-              <select class="admin-status-select px-3 py-1.5 rounded-xl bg-obsidian border border-slate-700 text-xs text-white">
+              <select class="admin-status-select cursor-pointer px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-amber-500/60 text-xs font-bold text-white transition">
                 <option value="قيد المراجعة" ${r.status === 'قيد المراجعة' ? 'selected' : ''}>قيد المراجعة</option>
                 <option value="تم الحل" ${r.status === 'تم الحل' ? 'selected' : ''}>تم الحل</option>
                 <option value="مغلق" ${r.status === 'مغلق' ? 'selected' : ''}>مغلق</option>
