@@ -192,6 +192,25 @@ function renderGamePage(game) {
             الإبلاغ عن مشكلة في التعريب
           </a>
 
+          <div class="rounded-2xl bg-sky-400/10 border border-sky-400/30 p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-xs sm:text-sm font-extrabold text-sky-300">🔄 تحديثات مستمرة ودعم فني</h4>
+              <button
+                id="copyGameLinkBtn"
+                type="button"
+                class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white transition cursor-pointer shrink-0"
+              >
+                📋 نسخ الرابط
+              </button>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              ملفات التعريب قابلة للتحديث المستمر لتحسين جودة الترجمة وإصلاح أي أخطاء تقنية. احرص دائماً على تحميل التعريب ومتابعة آخر الإصدارات من موقعنا الرسمي هنا (<span dir="ltr" class="text-sky-300 font-semibold">marco-3443.github.io/arabic-game-localizations</span>) لضمان الحصول على أفضل جودة وتجربة لعب خالية من المشاكل.
+            </p>
+            <p class="text-[11px] text-slate-400">
+              إذا واجهت مشكلة غير محلولة في الإصدار الحالي، يمكنك <a href="${escapeHtml(`${import.meta.env.BASE_URL}reports.html?game=${encodeURIComponent(game.id)}`)}" class="text-amber-300 underline hover:text-amber-200">الإبلاغ عن مشكلة</a> مباشرة.
+            </p>
+          </div>
+
           <div class="pt-3 border-t border-white/10 space-y-2.5">
             <p class="text-[11px] text-slate-400 text-center leading-relaxed">
               جميع التعريبات مجانية بالكامل — الدعم اختياري ويساعدنا على الاستمرار
@@ -214,6 +233,21 @@ function renderGamePage(game) {
       </aside>
     </div>
   `;
+
+  const copyBtn = document.getElementById('copyGameLinkBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        copyBtn.textContent = '✓ تم النسخ!';
+        setTimeout(() => {
+          copyBtn.textContent = '📋 نسخ الرابط';
+        }, 2000);
+      } catch {
+        // Ignore clipboard errors
+      }
+    });
+  }
 }
 
 async function init() {
