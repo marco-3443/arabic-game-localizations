@@ -64,8 +64,8 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
 
     const navLinkCls = (active) =>
       active
-        ? 'px-3.5 py-2 rounded-xl text-sm sm:text-base font-extrabold bg-[#fbbf24] text-[#060911] transition'
-        : 'px-3.5 py-2 rounded-xl text-sm sm:text-base font-bold text-white hover:bg-[#0f1626] hover:text-[#38bdf8] border border-transparent hover:border-[#1e293b] transition';
+        ? 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-extrabold bg-[#fbbf24] text-[#060911] whitespace-nowrap transition'
+        : 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-bold text-white hover:bg-[#0f1626] hover:text-[#38bdf8] border border-transparent hover:border-[#1e293b] whitespace-nowrap transition';
 
     const navTabsHtml = `
       <a href="${homeHref}" class="${navLinkCls(isHome)}">🏠 الرئيسية</a>
@@ -73,7 +73,7 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
       <a href="${reportsHref}" class="${navLinkCls(isReports)}">🛠️ الإبلاغ عن مشكلة</a>
       ${
         user
-          ? `<a href="${ticketsHref}" class="${navLinkCls(isTickets)} flex items-center gap-2">
+          ? `<a href="${ticketsHref}" class="${navLinkCls(isTickets)}">
               <span>💬 تذاكري</span>
               ${
                 ticketCount > 0
@@ -85,7 +85,7 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
       }
       ${
         admin
-          ? `<a href="${adminHref}" class="px-3.5 py-2 rounded-xl text-sm sm:text-base font-extrabold transition flex items-center gap-1.5 ${
+          ? `<a href="${adminHref}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-extrabold whitespace-nowrap transition ${
               isAdminPage
                 ? 'bg-[#38bdf8] text-[#060911]'
                 : 'bg-[#0f1626] text-[#fbbf24] border border-[#fbbf24]/50 hover:bg-[#fbbf24] hover:text-[#060911]'
@@ -97,37 +97,37 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
     `;
 
     const patreonBtnHtml = `
-      <a href="${PATREON_URL}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-sm sm:text-base font-extrabold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/50 transition inline-flex items-center gap-1.5">
+      <a href="${PATREON_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-extrabold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/50 whitespace-nowrap transition">
         <span aria-hidden="true">❤️</span>
         <span>ادعمنا على Patreon</span>
       </a>
     `;
 
     const authActionsHtml = user
-      ? `<div class="flex items-center gap-2">
-          <a href="${authHref}" class="px-3.5 py-2 rounded-xl bg-[#0f1626] border border-[#1e293b] text-sm font-bold text-white hover:border-[#38bdf8] transition max-w-[190px] truncate" title="${escapeHtml(user.email)}">
+      ? `<div class="flex items-center gap-2 shrink-0">
+          <a href="${authHref}" class="px-3 py-2 rounded-xl bg-[#0f1626] border border-[#1e293b] text-sm font-bold text-white hover:border-[#38bdf8] whitespace-nowrap max-w-[240px] truncate transition" title="${escapeHtml(user.email)}">
             ${admin ? '👑 ' : ''}${escapeHtml(user.email)}
           </a>
-          <button type="button" data-signout class="px-3.5 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-400/40 text-sm font-extrabold text-red-200 transition cursor-pointer">
+          <button type="button" data-signout class="px-3 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-400/40 text-sm font-extrabold text-red-200 whitespace-nowrap transition cursor-pointer">
             خروج
           </button>
         </div>`
-      : `<a href="${authHref}" class="btn-sky text-sm sm:text-base py-2 px-4">
+      : `<a href="${authHref}" class="btn-sky text-sm py-2 px-3.5 whitespace-nowrap">
           تسجيل الدخول / حسابي
         </a>`;
 
     header.innerHTML = `
-      <div class="site-container py-3 flex items-center justify-between gap-4">
+      <div class="site-container py-3 flex items-center justify-between gap-3">
         <a href="${homeHref}" class="flex items-center gap-3 group shrink-0">
-          <span class="w-11 h-11 rounded-xl border border-[#fbbf24]/50 bg-[#0f1626] group-hover:border-[#fbbf24] transition grid place-items-center shrink-0">
-            <svg viewBox="0 0 40 40" width="26" height="26" fill="none" aria-hidden="true">
+          <span class="w-10 h-10 rounded-xl border border-[#fbbf24]/50 bg-[#0f1626] group-hover:border-[#fbbf24] transition grid place-items-center shrink-0">
+            <svg viewBox="0 0 40 40" width="24" height="24" fill="none" aria-hidden="true">
               <polygon points="20,2.5 35,11.2 35,28.8 20,37.5 5,28.8 5,11.2" stroke="#fbbf24" stroke-width="2" />
               <path d="M12.5 23.5H25.5C27.4 23.5 28.5 22.3 28.5 20.6C28.5 18.8 27.1 17.5 25.1 17.5C22.9 17.5 20.6 19.2 19.2 23.5M14.5 23.5V26.2C14.5 27.7 13.4 28.8 11.8 28.8C10.5 28.8 9.6 28 9.6 26.8" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </span>
-          <div>
-            <div class="text-lg sm:text-xl font-black tracking-tight text-white group-hover:text-[#fbbf24] transition">تعريبات الألعاب العربية</div>
-            <div class="text-xs sm:text-sm font-bold text-[#38bdf8]">wessam alghamdy63</div>
+          <div class="whitespace-nowrap">
+            <div class="text-base sm:text-lg font-black tracking-tight text-white group-hover:text-[#fbbf24] transition">تعريبات الألعاب العربية</div>
+            <div class="text-xs font-bold text-[#38bdf8]">wessam alghamdy63</div>
           </div>
         </a>
 
@@ -135,7 +135,7 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
           ${navTabsHtml}
         </nav>
 
-        <div class="hidden lg:flex items-center gap-2.5 shrink-0">
+        <div class="hidden lg:flex items-center gap-2 shrink-0">
           ${patreonBtnHtml}
           ${authActionsHtml}
         </div>
