@@ -4,7 +4,7 @@
 
 @layer base {
   html {
-    font-size: clamp(16px, 0.85vw + 6px, 23px);
+    font-size: clamp(17px, 1.15vw + 6px, 28px) !important;
     scroll-behavior: smooth;
   }
 
@@ -18,10 +18,19 @@
     background-attachment: fixed;
     color: #f1f5f9;
     font-family: 'Cairo', 'Tajawal', sans-serif;
-    font-size: 1rem;
     font-weight: 500;
-    line-height: 1.8;
     overflow-x: hidden;
+  }
+
+  body,
+  p,
+  li,
+  input,
+  select,
+  textarea,
+  button {
+    font-size: max(1rem, 17px);
+    line-height: 1.85;
   }
 
   h1,
@@ -36,8 +45,18 @@
   dd {
     color: #f1f5f9;
     font-weight: 500;
-    line-height: 1.8;
+    line-height: 1.85;
   }
+}
+
+.text-xs,
+.text-\[11px\],
+.text-\[12px\] {
+  font-size: 0.88rem !important;
+}
+
+.text-sm {
+  font-size: 0.96rem !important;
 }
 
 @layer components {
