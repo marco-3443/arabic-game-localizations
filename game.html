@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تفاصيل التعريب | wessam alghamdy63</title>
+  <meta name="description" content="تفاصيل وخطوات تركيب وتحميل التعريب العربي" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-obsidian text-slate-100 font-sans min-h-screen antialiased overflow-x-hidden relative">
+  <div class="pointer-events-none fixed -top-44 -right-36 w-[32rem] h-[32rem] rounded-full bg-amber-500/15 blur-[130px]" aria-hidden="true"></div>
+  <div class="pointer-events-none fixed -bottom-44 -left-36 w-[32rem] h-[32rem] rounded-full bg-sky-400/15 blur-[130px]" aria-hidden="true"></div>
+
+  <!-- Clean Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-obsidian/85 backdrop-blur-md">
+    <div class="max-w-[1700px] w-[94%] mx-auto py-3.5 flex items-center justify-between gap-4">
+      <a href="./" class="flex items-center gap-3.5 group">
+        <div class="w-11 h-11 rounded-xl grid place-items-center font-extrabold text-obsidian bg-gradient-to-br from-amber-400 to-sky-400 shadow-lg shadow-amber-500/20">
+          AR
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-100 group-hover:text-amber-300 transition">تعريبات الألعاب العربية</h1>
+          <p class="text-xs sm:text-sm text-slate-400">
+            تطوير وإشراف: <strong class="text-amber-400 font-bold">wessam alghamdy63</strong>
+          </p>
+        </div>
+      </a>
+
+      <a
+        href="./"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-card hover:bg-cardHover border border-slate-800 hover:border-sky-400/50 text-xs sm:text-sm font-bold text-slate-100 transition"
+      >
+        <span>← العودة للرئيسية</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="gamePageRoot" class="max-w-[1400px] w-[94%] mx-auto relative z-10 py-8 sm:py-10">
+    <div class="text-center py-16 bg-card border border-slate-800 rounded-2xl text-slate-400">
+      جاري تحميل صفحة التعريب...
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-5 text-xs sm:text-sm text-slate-400">
+    <div class="max-w-[1700px] w-[94%] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span>جميع الحقوق محفوظة © <span id="yearNow"></span> — <strong class="text-amber-400">wessam alghamdy63</strong></span>
+      <span class="text-slate-500">يتم البناء والنشر تلقائياً عبر Vite + GitHub Actions</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/game.js"></script>
+</body>
+</html>

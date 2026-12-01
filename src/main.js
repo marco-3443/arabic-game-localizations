@@ -10,24 +10,6 @@ const statCompleted = document.getElementById('statCompleted');
 const statInProgress = document.getElementById('statInProgress');
 const yearNow = document.getElementById('yearNow');
 
-const modal = document.getElementById('gameModal');
-const modalCloseBtn = document.getElementById('modalCloseBtn');
-const modalCloseFooter = document.getElementById('modalCloseFooter');
-const modalCover = document.getElementById('modalCover');
-const modalStatus = document.getElementById('modalStatus');
-const modalTitle = document.getElementById('modalTitle');
-const modalSubtitle = document.getElementById('modalSubtitle');
-const modalVersion = document.getElementById('modalVersion');
-const modalDesc = document.getElementById('modalDesc');
-const modalEngine = document.getElementById('modalEngine');
-const modalProgress = document.getElementById('modalProgress');
-const modalSize = document.getElementById('modalSize');
-const modalUpdated = document.getElementById('modalUpdated');
-const modalFeatures = document.getElementById('modalFeatures');
-const modalSteps = document.getElementById('modalSteps');
-const modalChangelog = document.getElementById('modalChangelog');
-const modalDownloadBtn = document.getElementById('modalDownloadBtn');
-
 if (yearNow) {
   yearNow.textContent = String(new Date().getFullYear());
 }
@@ -60,73 +42,12 @@ function updateStats(games) {
   statInProgress.textContent = String(games.filter((g) => g.status === 'قيد التطوير').length);
 }
 
-function openModal(game) {
-  const contain = isContainCover(game);
-  modalCover.src = resolveAsset(game.cover);
-  modalCover.alt = game.title_en;
-  modalCover.className = contain
-    ? 'w-full h-full object-contain p-5'
-    : 'w-full h-full object-cover object-center';
-
-  const isDone = game.status === 'مكتمل';
-  modalStatus.textContent = game.status;
-  modalStatus.className = `absolute bottom-3 right-4 px-3 py-1 rounded-full text-xs font-bold backdrop-blur-md border ${
-    isDone
-      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40'
-      : 'bg-amber-500/20 text-amber-300 border-amber-400/40'
-  }`;
-
-  modalTitle.textContent = game.title_en;
-  modalSubtitle.textContent = `${game.genre || game.type || 'لعبة'} • ${game.release_tag}`;
-  modalVersion.textContent = game.version || 'v1.0';
-  modalDesc.textContent = game.description || '';
-  modalEngine.textContent = `${game.engine || '-'} (${game.type || 'لعبة'})`;
-  modalProgress.textContent = `${game.progress}%`;
-  modalSize.textContent = game.file_size || 'غير محدد';
-  modalUpdated.textContent = game.updated_at || '-';
-
-  modalFeatures.innerHTML = '';
-  (game.features || ['تعريب احترافي متكامل.']).forEach((feat) => {
-    const li = document.createElement('li');
-    li.textContent = feat;
-    modalFeatures.appendChild(li);
-  });
-
-  modalSteps.innerHTML = '';
-  (game.install_steps || []).forEach((step) => {
-    const li = document.createElement('li');
-    li.textContent = step;
-    modalSteps.appendChild(li);
-  });
-
-  modalChangelog.innerHTML = '';
-  const logs = game.changelog && game.changelog.length
-    ? game.changelog
-    : [{ version: game.version, date: game.updated_at, notes: game.stage_note || 'تحديث.' }];
-  logs.forEach((entry) => {
-    const li = document.createElement('li');
-    li.innerHTML = `<span class="text-sky-300 font-bold">${escapeHtml(entry.version)}</span> <span class="text-slate-500">(${escapeHtml(entry.date)})</span>: ${escapeHtml(entry.notes)}`;
-    modalChangelog.appendChild(li);
-  });
-
-  modalDownloadBtn.href = game.download_url || '#';
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeModal() {
-  modal.classList.add('hidden');
-  modal.classList.remove('flex');
-  document.body.style.overflow = '';
-}
-
 function renderGames() {
   const q = searchQuery.trim().toLowerCase();
   const filtered = allGames.filter((g) => {
     if (activeFilter !== 'all' && g.status !== activeFilter) return false;
     if (!q) return true;
-    return [g.title_en, g.engine, g.genre, g.type, g.release_tag]
+    return [g.title_en, g.engine, g.genre, g.type, g.release_tag, g.id]
       .join(' ')
       .toLowerCase()
       .includes(q);
@@ -148,12 +69,12 @@ function renderGames() {
       const imgCls = contain
         ? 'w-full h-full object-contain p-4'
         : 'w-full h-full object-cover object-center';
+      const gameHref = `${BASE}game.html?id=${encodeURIComponent(game.id)}`;
 
       return `
-        <article
-          class="game-card group bg-card hover:bg-cardHover border border-slate-800 hover:border-sky-400/40 rounded-2xl overflow-hidden flex flex-col transition duration-200 hover:-translate-y-1 cursor-pointer"
-          data-id="${escapeHtml(game.id)}"
-          tabindex="0"
+        <a
+          href="${escapeHtml(gameHref)}"
+          class="group bg-card hover:bg-cardHover border border-slate-800 hover:border-sky-400/40 rounded-2xl overflow-hidden flex flex-col transition duration-200 hover:-translate-y-1"
         >
           <div class="relative aspect-video w-full bg-gradient-to-br from-slate-900 to-[#090d16] overflow-hidden">
             <img src="${escapeHtml(resolveAsset(game.cover))}" alt="${escapeHtml(game.title_en)}" class="${imgCls}" loading="lazy" />
@@ -191,28 +112,17 @@ function renderGames() {
               </div>
             </div>
 
-            <div class="flex items-center justify-between pt-2.5 border-t border-slate-800/90 text-xs text-slate-500">
-              <span>تحديث: ${escapeHtml(game.updated_at)}</span>
-              <span class="text-amber-400 font-bold group-hover:text-sky-300 transition">التفاصيل والتحميل ←</span>
+            <div class="pt-2.5 border-t border-slate-800/90 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-500">تحديث: ${escapeHtml(game.updated_at)}</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30 group-hover:bg-amber-400 group-hover:text-obsidian transition">
+                عرض الصفحة والتحميل
+              </span>
             </div>
           </div>
-        </article>
+        </a>
       `;
     })
     .join('');
-
-  gamesGrid.querySelectorAll('.game-card').forEach((card) => {
-    const id = card.getAttribute('data-id');
-    const game = allGames.find((g) => g.id === id);
-    if (!game) return;
-    card.addEventListener('click', () => openModal(game));
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openModal(game);
-      }
-    });
-  });
 }
 
 async function init() {
@@ -240,15 +150,6 @@ filterPills.addEventListener('click', (e) => {
   btn.classList.add('active');
   activeFilter = btn.getAttribute('data-filter') || 'all';
   renderGames();
-});
-
-modalCloseBtn.addEventListener('click', closeModal);
-modalCloseFooter.addEventListener('click', closeModal);
-modal.addEventListener('click', (e) => {
-  if (e.target === modal) closeModal();
-});
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
 });
 
 init();

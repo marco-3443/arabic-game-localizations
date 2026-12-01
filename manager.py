@@ -156,7 +156,8 @@ def main() -> None:
         if not title_en:
             print("الاسم مطلوب.")
             sys.exit(1)
-        slug = slugify(title_en)
+        default_slug = slugify(title_en)
+        slug = input(f"معرّف اللعبة في الرابط id (افتراضي: {default_slug}): ").strip() or default_slug
         tag = input(f"وسم الإصدار (افتراضي: {slug}-ar): ").strip() or f"{slug}-ar"
         engine = input("المحرك (مثال: Unreal Engine 5): ").strip() or "PC"
         status_in = input("الحالة ([1] مكتمل، [2] قيد التطوير): ").strip()

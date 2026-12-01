@@ -10,24 +10,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
 </head>
 <body class="bg-obsidian text-slate-100 font-sans min-h-screen antialiased overflow-x-hidden relative">
-  <!-- Ambient Glows -->
   <div class="pointer-events-none fixed -top-44 -right-36 w-[32rem] h-[32rem] rounded-full bg-amber-500/15 blur-[130px]" aria-hidden="true"></div>
   <div class="pointer-events-none fixed -bottom-44 -left-36 w-[32rem] h-[32rem] rounded-full bg-sky-400/15 blur-[130px]" aria-hidden="true"></div>
 
   <!-- Clean Header (No GitHub Button) -->
   <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-obsidian/85 backdrop-blur-md">
     <div class="max-w-[1700px] w-[94%] mx-auto py-3.5 flex items-center justify-between">
-      <div class="flex items-center gap-3.5">
+      <a href="./" class="flex items-center gap-3.5 group">
         <div class="w-11 h-11 rounded-xl grid place-items-center font-extrabold text-obsidian bg-gradient-to-br from-amber-400 to-sky-400 shadow-lg shadow-amber-500/20">
           AR
         </div>
         <div>
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-100">تعريبات الألعاب العربية</h1>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-100 group-hover:text-amber-300 transition">تعريبات الألعاب العربية</h1>
           <p class="text-xs sm:text-sm text-slate-400">
             تطوير وإشراف: <strong class="text-amber-400 font-bold">wessam alghamdy63</strong>
           </p>
         </div>
-      </div>
+      </a>
     </div>
   </header>
 
@@ -102,90 +101,6 @@
       <span class="text-slate-500">يتم البناء والنشر تلقائياً عبر Vite + GitHub Actions</span>
     </div>
   </footer>
-
-  <!-- Game Details Modal -->
-  <div id="gameModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-card border border-sky-400/30 rounded-2xl shadow-2xl relative">
-      <button
-        id="modalCloseBtn"
-        type="button"
-        aria-label="إغلاق"
-        class="absolute top-3 left-3 z-10 w-9 h-9 rounded-full bg-obsidian/80 border border-slate-700 text-slate-200 hover:text-white flex items-center justify-center cursor-pointer"
-      >
-        ✕
-      </button>
-
-      <div class="relative aspect-video w-full bg-gradient-to-br from-slate-900 to-[#090d16] overflow-hidden">
-        <img id="modalCover" src="" alt="" class="w-full h-full object-cover" />
-        <span id="modalStatus" class="absolute bottom-3 right-4 px-3 py-1 rounded-full text-xs font-bold backdrop-blur-md"></span>
-      </div>
-
-      <div class="p-5 sm:p-6 space-y-5">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <h3 id="modalTitle" dir="ltr" class="text-xl sm:text-2xl font-extrabold text-white text-start"></h3>
-            <p id="modalSubtitle" class="text-xs sm:text-sm text-slate-400 mt-0.5"></p>
-          </div>
-          <span id="modalVersion" class="px-3 py-1 rounded-full text-xs font-bold bg-sky-400/15 text-sky-300 border border-sky-400/30 shrink-0"></span>
-        </div>
-
-        <p id="modalDesc" class="text-sm text-slate-300 leading-relaxed"></p>
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div class="bg-obsidian/70 border border-slate-800 rounded-xl p-3">
-            <span class="block text-[11px] text-slate-500">المحرك / النوع</span>
-            <span id="modalEngine" class="text-xs sm:text-sm font-bold text-slate-100"></span>
-          </div>
-          <div class="bg-obsidian/70 border border-slate-800 rounded-xl p-3">
-            <span class="block text-[11px] text-slate-500">نسبة الإنجاز</span>
-            <span id="modalProgress" class="text-xs sm:text-sm font-bold text-slate-100"></span>
-          </div>
-          <div class="bg-obsidian/70 border border-slate-800 rounded-xl p-3">
-            <span class="block text-[11px] text-slate-500">حجم الملف</span>
-            <span id="modalSize" class="text-xs sm:text-sm font-bold text-slate-100"></span>
-          </div>
-          <div class="bg-obsidian/70 border border-slate-800 rounded-xl p-3">
-            <span class="block text-[11px] text-slate-500">آخر تحديث</span>
-            <span id="modalUpdated" class="text-xs sm:text-sm font-bold text-slate-100"></span>
-          </div>
-        </div>
-
-        <div class="bg-obsidian/60 border border-slate-800 rounded-xl p-4">
-          <h4 class="text-sm font-bold text-sky-300 mb-2">مميزات التعريب</h4>
-          <ul id="modalFeatures" class="list-disc list-inside space-y-1 text-xs sm:text-sm text-slate-300"></ul>
-        </div>
-
-        <div class="bg-obsidian/60 border border-slate-800 rounded-xl p-4">
-          <h4 class="text-sm font-bold text-amber-400 mb-2">طريقة التركيب</h4>
-          <ol id="modalSteps" class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-slate-300"></ol>
-        </div>
-
-        <div class="bg-obsidian/60 border border-slate-800 rounded-xl p-4">
-          <h4 class="text-sm font-bold text-slate-200 mb-2">سجل التغييرات (Changelog)</h4>
-          <ul id="modalChangelog" class="space-y-1.5 text-xs sm:text-sm text-slate-400"></ul>
-        </div>
-
-        <div class="flex flex-wrap gap-3 pt-1">
-          <a
-            id="modalDownloadBtn"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-5 py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-amber-500 to-amber-400 text-obsidian hover:brightness-110 transition"
-          >
-            تحميل التعريب المباشر
-          </a>
-          <button
-            id="modalCloseFooter"
-            type="button"
-            class="px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-800 text-slate-200 hover:bg-slate-700 transition cursor-pointer"
-          >
-            إغلاق
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <script type="module" src="/src/main.js"></script>
 </body>
