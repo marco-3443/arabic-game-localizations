@@ -1,6 +1,11 @@
 import './style.css';
 import { supabase, isAdminUser } from './supabaseClient.js';
 import { escapeHtml, initNavbarAuth } from './navAuth.js';
+import {
+  fetchMessagesGrouped,
+  mountTicketChat,
+  subscribeReportMessages,
+} from './reportChat.js';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -13,7 +18,9 @@ const lightboxModal = document.getElementById('lightboxModal');
 const lightboxImg = document.getElementById('lightboxImg');
 const lightboxClose = document.getElementById('lightboxClose');
 
+let currentAdmin = null;
 let allReports = [];
+let messagesByReport = new Map();
 
 function openLightbox(src) {
   lightboxImg.src = src;
@@ -79,39 +86,23 @@ function renderReports() {
               </div>
               <h3 class="text-lg font-extrabold text-white mt-1">${escapeHtml(r.title)}</h3>
             </div>
-            <span class="px-3 py-1 rounded-full text-xs font-bold border ${statusBadgeClass(r.status)}">${escapeHtml(r.status || 'قيد المراجعة')}</span>
-          </div>
 
-          <p class="text-sm text-slate-300 leading-relaxed">${escapeHtml(r.description)}</p>
-          ${imgsHtml}
-
-          <div class="pt-3 border-t border-slate-800 grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-            <div class="md:col-span-3">
-              <label class="block text-[11px] text-slate-400 mb-1">حالة البلاغ</label>
-              <select class="admin-status-select w-full px-3 py-2 rounded-xl bg-obsidian border border-slate-800 text-xs sm:text-sm text-white">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold border ${statusBadgeClass(r.status)}">${escapeHtml(r.status || 'قيد المراجعة')}</span>
+              <select class="admin-status-select px-3 py-1.5 rounded-xl bg-obsidian border border-slate-700 text-xs text-white">
                 <option value="قيد المراجعة" ${r.status === 'قيد المراجعة' ? 'selected' : ''}>قيد المراجعة</option>
                 <option value="تم الحل" ${r.status === 'تم الحل' ? 'selected' : ''}>تم الحل</option>
                 <option value="مغلق" ${r.status === 'مغلق' ? 'selected' : ''}>مغلق</option>
               </select>
-            </div>
-            <div class="md:col-span-6">
-              <label class="block text-[11px] text-slate-400 mb-1">رد المطور (يظهر للمستخدم)</label>
-              <input
-                type="text"
-                class="admin-reply-input w-full px-3 py-2 rounded-xl bg-obsidian border border-slate-800 text-xs sm:text-sm text-white"
-                placeholder="اكتب ردك هنا..."
-                value="${escapeHtml(r.admin_reply || '')}"
-              />
-            </div>
-            <div class="md:col-span-3 flex gap-2">
-              <button type="button" class="admin-save-btn flex-1 py-2 px-3 rounded-xl text-xs font-extrabold bg-amber-500 text-obsidian hover:brightness-110 transition cursor-pointer">
-                حفظ
-              </button>
-              <button type="button" class="admin-del-btn py-2 px-3 rounded-xl text-xs font-bold bg-red-500/15 text-red-300 border border-red-400/30 hover:bg-red-500/25 transition cursor-pointer">
+              <button type="button" class="admin-del-btn py-1.5 px-3 rounded-xl text-xs font-bold bg-red-500/15 text-red-300 border border-red-400/30 hover:bg-red-500/25 transition cursor-pointer">
                 حذف
               </button>
             </div>
           </div>
+
+          <p class="text-sm text-slate-300 leading-relaxed">${escapeHtml(r.description)}</p>
+          ${imgsHtml}
+          <div class="ticket-chat-slot"></div>
         </article>
       `;
     })
@@ -121,42 +112,46 @@ function renderReports() {
     img.addEventListener('click', () => openLightbox(img.getAttribute('data-lightbox')));
   });
 
-  adminReportsList.querySelectorAll('article[data-report-id]').forEach((card) => {
-    const id = card.getAttribute('data-report-id');
+  filtered.forEach((r) => {
+    const card = adminReportsList.querySelector(`article[data-report-id="${r.id}"]`);
+    if (!card) return;
     const statusSelect = card.querySelector('.admin-status-select');
-    const replyInput = card.querySelector('.admin-reply-input');
-    const saveBtn = card.querySelector('.admin-save-btn');
     const delBtn = card.querySelector('.admin-del-btn');
+    const slot = card.querySelector('.ticket-chat-slot');
 
-    saveBtn.addEventListener('click', async () => {
-      saveBtn.disabled = true;
-      saveBtn.textContent = '...';
+    statusSelect.addEventListener('change', async () => {
       const { error } = await supabase
         .from('reports')
-        .update({
-          status: statusSelect.value,
-          admin_reply: replyInput.value.trim(),
-        })
-        .eq('id', id);
-
+        .update({ status: statusSelect.value })
+        .eq('id', r.id);
       if (error) {
         alert(`خطأ: ${error.message}`);
       } else {
         await fetchReports();
       }
-      saveBtn.disabled = false;
-      saveBtn.textContent = 'حفظ';
     });
 
     delBtn.addEventListener('click', async () => {
       if (!confirm('هل تريد حذف هذا البلاغ نهائياً؟')) return;
-      const { error } = await supabase.from('reports').delete().eq('id', id);
+      const { error } = await supabase.from('reports').delete().eq('id', r.id);
       if (error) {
         alert(`خطأ: ${error.message}`);
       } else {
         await fetchReports();
       }
     });
+
+    if (slot) {
+      mountTicketChat({
+        container: slot,
+        report: r,
+        messages: messagesByReport.get(r.id) || [],
+        currentUser: currentAdmin,
+        isAdminView: true,
+        onOpenLightbox: openLightbox,
+        onMessageSent: fetchReports,
+      });
+    }
   });
 }
 
@@ -187,6 +182,7 @@ async function fetchReports() {
     return;
   }
   allReports = data || [];
+  messagesByReport = await fetchMessagesGrouped(allReports.map((r) => r.id));
   renderReports();
 }
 
@@ -201,10 +197,15 @@ async function init() {
     return;
   }
 
+  currentAdmin = user;
   adminRoot.classList.remove('hidden');
   void initNavbarAuth();
   await loadGamesFilter();
   await fetchReports();
+
+  subscribeReportMessages(() => {
+    void fetchReports();
+  });
 }
 
 init();

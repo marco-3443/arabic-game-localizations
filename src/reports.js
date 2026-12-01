@@ -1,6 +1,11 @@
 import './style.css';
 import { supabase } from './supabaseClient.js';
 import { escapeHtml, initNavbarAuth } from './navAuth.js';
+import {
+  fetchMessagesGrouped,
+  mountTicketChat,
+  subscribeReportMessages,
+} from './reportChat.js';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -25,6 +30,7 @@ const lightboxClose = document.getElementById('lightboxClose');
 let currentUser = null;
 let gamesMap = new Map();
 let queuedFiles = [];
+let myReportIds = new Set();
 
 function showFeedback(msg, isError = false) {
   reportFeedback.textContent = msg;
@@ -123,9 +129,13 @@ async function loadMyReports() {
   }
 
   if (!data || data.length === 0) {
+    myReportIds = new Set();
     myReportsList.innerHTML = `<div class="bg-card border border-slate-800 rounded-xl p-6 text-center text-sm text-slate-400">لم تقم بإرسال أي بلاغات حتى الآن.</div>`;
     return;
   }
+
+  myReportIds = new Set(data.map((r) => r.id));
+  const messagesByReport = await fetchMessagesGrouped([...myReportIds]);
 
   myReportsList.innerHTML = data
     .map((r) => {
@@ -140,15 +150,8 @@ async function loadMyReports() {
           </div>`
         : '';
 
-      const replyHtml = r.admin_reply
-        ? `<div class="mt-3 p-3 rounded-xl bg-sky-400/10 border border-sky-400/30 text-xs sm:text-sm text-sky-200">
-            <strong class="block text-amber-300 mb-1">رد المطور (wessam alghamdy63):</strong>
-            ${escapeHtml(r.admin_reply)}
-          </div>`
-        : '';
-
       return `
-        <article class="bg-card border border-slate-800 rounded-2xl p-5 space-y-2">
+        <article class="bg-card border border-slate-800 rounded-2xl p-5 space-y-2" data-report-id="${escapeHtml(r.id)}">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="text-xs font-bold text-sky-300" dir="ltr">${escapeHtml(r.game_title || r.game_id)}</span>
@@ -158,8 +161,8 @@ async function loadMyReports() {
           </div>
           <p class="text-sm text-slate-300 leading-relaxed">${escapeHtml(r.description)}</p>
           ${imgsHtml}
-          ${replyHtml}
           <div class="text-[11px] text-slate-500 pt-1">${new Date(r.created_at).toLocaleString('ar-SA')}</div>
+          <div class="ticket-chat-slot"></div>
         </article>
       `;
     })
@@ -167,6 +170,20 @@ async function loadMyReports() {
 
   myReportsList.querySelectorAll('[data-lightbox]').forEach((img) => {
     img.addEventListener('click', () => openLightbox(img.getAttribute('data-lightbox')));
+  });
+
+  data.forEach((r) => {
+    const slot = myReportsList.querySelector(`article[data-report-id="${r.id}"] .ticket-chat-slot`);
+    if (!slot) return;
+    mountTicketChat({
+      container: slot,
+      report: r,
+      messages: messagesByReport.get(r.id) || [],
+      currentUser,
+      isAdminView: false,
+      onOpenLightbox: openLightbox,
+      onMessageSent: loadMyReports,
+    });
   });
 }
 
@@ -189,6 +206,7 @@ dropZone.addEventListener('drop', (e) => {
 
 window.addEventListener('paste', (e) => {
   if (!currentUser) return;
+  if (e.target && e.target.closest && e.target.closest('.chat-send-form')) return;
   const items = e.clipboardData?.items;
   if (!items) return;
   const pasted = [];
@@ -198,9 +216,7 @@ window.addEventListener('paste', (e) => {
       if (f) pasted.push(f);
     }
   }
-  if (pasted.length > 0) {
-    addFiles(pasted);
-  }
+  if (pasted.length > 0) addFiles(pasted);
 });
 
 reportForm.addEventListener('submit', async (e) => {
@@ -249,7 +265,7 @@ reportForm.addEventListener('submit', async (e) => {
     reportDesc.value = '';
     queuedFiles = [];
     renderPreviews();
-    showFeedback('تم إرسال البلاغ بنجاح! يمكنك متابعة حالته بالأسفل.');
+    showFeedback('تم إرسال البلاغ بنجاح! يمكنك متابعة المحادثة بالأسفل.');
     await loadMyReports();
   } catch (err) {
     showFeedback(err.message || 'تعذر إرسال البلاغ.', true);
@@ -273,6 +289,12 @@ async function init() {
   reportForm.classList.remove('hidden');
   myReportsSection.classList.remove('hidden');
   await loadMyReports();
+
+  subscribeReportMessages((newMsg) => {
+    if (myReportIds.has(newMsg.report_id)) {
+      void loadMyReports();
+    }
+  });
 }
 
 init();
