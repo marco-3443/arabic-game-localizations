@@ -22,24 +22,24 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
-          <div class="px-3.5 py-2 rounded-xl bg-[#060911] border border-[#1e293b] flex items-center gap-2">
+          <div class="px-3.5 py-2 rounded-xl theme-elevated flex items-center gap-2">
             <span class="text-xs sm:text-sm text-slate-300 font-bold">الإجمالي:</span>
             <strong id="statTotal" class="text-lg font-black text-white">0</strong>
           </div>
-          <div class="px-3.5 py-2 rounded-xl bg-[#060911] border border-emerald-500/40 flex items-center gap-2">
+          <div class="px-3.5 py-2 rounded-xl theme-elevated border-emerald-500/40 flex items-center gap-2">
             <span class="text-xs sm:text-sm text-emerald-300 font-bold">مكتمل 100%:</span>
             <strong id="statCompleted" class="text-lg font-black text-emerald-300">0</strong>
           </div>
-          <div class="px-3.5 py-2 rounded-xl bg-[#060911] border border-[#fbbf24]/40 flex items-center gap-2">
-            <span class="text-xs sm:text-sm text-[#fbbf24] font-bold">قيد التطوير:</span>
-            <strong id="statInProgress" class="text-lg font-black text-[#fbbf24]">0</strong>
+          <div class="px-3.5 py-2 rounded-xl theme-elevated border-[var(--border-accent)] flex items-center gap-2">
+            <span class="text-xs sm:text-sm theme-accent-text font-bold">قيد التطوير:</span>
+            <strong id="statInProgress" class="text-lg font-black theme-accent-text">0</strong>
           </div>
         </div>
       </div>
 
-      <div id="gamesCatalog" class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-[#1e293b]" aria-label="البحث والتصفية">
-        <div class="flex-1 min-w-[260px] flex items-center gap-3 rounded-xl bg-[#060911] border border-[#1e293b] px-4 py-2 focus-within:border-[#38bdf8] transition">
-          <svg class="text-[#38bdf8] shrink-0" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4">
+      <div id="gamesCatalog" class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-[var(--border-subtle)]" aria-label="البحث والتصفية">
+        <div class="flex-1 min-w-[260px] flex items-center gap-3 rounded-xl theme-elevated px-4 py-2 focus-within:border-[var(--accent-primary)] transition">
+          <svg class="theme-secondary-text shrink-0" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
           </svg>
           <input

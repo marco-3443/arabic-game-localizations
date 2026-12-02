@@ -238,10 +238,10 @@ function renderGamePage(game) {
               <div>
                 <div class="flex justify-between text-sm font-bold text-white mb-1.5 gap-2">
                   <span class="truncate text-slate-200">${escapeHtml(game.stage_note || game.status)}</span>
-                  <strong class="text-[#fbbf24] font-black shrink-0">${Number(game.progress)}%</strong>
+                  <strong class="text-[var(--accent-primary)] font-black shrink-0">${Number(game.progress)}%</strong>
                 </div>
-                <div class="h-2.5 rounded-full bg-[#060911] overflow-hidden border border-[#1e293b]">
-                  <div class="h-full rounded-full bg-gradient-to-r from-[#38bdf8] to-[#fbbf24]" style="width: ${Number(game.progress)}%"></div>
+                <div class="h-2.5 rounded-full bg-[var(--bg-elevated)] overflow-hidden border border-[var(--border-subtle)]">
+                  <div class="h-full rounded-full theme-progress-fill" style="width: ${Number(game.progress)}%"></div>
                 </div>
               </div>
 

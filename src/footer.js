@@ -5,11 +5,11 @@ export function initFooter(footerId = 'siteFooter') {
   if (!footer) return;
 
   const year = new Date().getFullYear();
-  footer.className = 'border-t border-[#1e293b] bg-[#060911] py-5 text-sm sm:text-base text-white mt-auto';
+  footer.className = 'border-t border-[var(--border-subtle)] bg-[var(--bg-main)] py-5 text-sm sm:text-base text-white mt-auto';
   footer.innerHTML = `
     <div class="site-container flex flex-wrap items-center justify-between gap-4">
       <div class="space-y-1">
-        <div class="font-extrabold text-white">جميع الحقوق محفوظة © ${year} — <span class="text-[#fbbf24]">wessam alghamdy63</span></div>
+        <div class="font-extrabold text-white">جميع الحقوق محفوظة © ${year} — <span class="text-[var(--accent-primary)]">wessam alghamdy63</span></div>
         <p class="text-sm text-slate-200 font-semibold">
           جميع التعريبات مجانية ومطوّرة بالذكاء الاصطناعي والهندسة العكسية — تابع موقعنا الرسمي دائماً للحصول على أحدث التحديثات.
         </p>

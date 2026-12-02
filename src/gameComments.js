@@ -19,7 +19,7 @@ function renderStaticCircles(score, sizeCls = 'w-4 h-4') {
     const filled = i <= filledCount;
     html += `<span class="${sizeCls} rounded-full inline-block transition ${
       filled
-        ? 'bg-[#fbbf24] border-2 border-[#fbbf24] shadow-[0_0_8px_rgba(251,191,36,0.45)]'
+        ? 'bg-[var(--accent-primary)] border-2 border-[var(--accent-primary)] shadow-[0_0_8px_var(--glow-shadow)]'
         : 'border-2 border-slate-600 bg-slate-900/60'
     }"></span>`;
   }

@@ -1,4 +1,5 @@
 import { supabase, isAdminUser } from './supabaseClient.js';
+import { initSiteTheme } from './themeManager.js';
 
 const BASE = import.meta.env.BASE_URL;
 export const PATREON_URL = 'https://www.patreon.com/cw/wessam_alghamdy63';
@@ -39,10 +40,11 @@ async function countOpenTickets(user, admin) {
 }
 
 export async function initNavbarAuth(headerId = 'siteHeader') {
+  void initSiteTheme();
   const header = document.getElementById(headerId);
   if (!header) return null;
 
-  header.className = 'sticky top-0 z-30 border-b border-[#1e293b] bg-[#060911]/95 backdrop-blur-md';
+  header.className = 'sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-main)]/95 backdrop-blur-md';
 
   const currentPath = window.location.pathname;
   const isHome = currentPath === BASE || currentPath.endsWith('/index.html');
@@ -66,8 +68,8 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
 
     const navLinkCls = (active) =>
       active
-        ? 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-extrabold bg-[#fbbf24] text-[#060911] whitespace-nowrap transition'
-        : 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-bold text-white hover:bg-[#0f1626] hover:text-[#38bdf8] border border-transparent hover:border-[#1e293b] whitespace-nowrap transition';
+        ? 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-extrabold bg-[var(--accent-primary)] text-[var(--accent-contrast)] whitespace-nowrap transition'
+        : 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-bold text-white hover:bg-[var(--bg-card)] hover:text-[var(--accent-secondary)] border border-transparent hover:border-[var(--border-subtle)] whitespace-nowrap transition';
 
     const navTabsHtml = `
       <a href="${homeHref}" class="${navLinkCls(isHome)}">🏠 الرئيسية</a>
@@ -80,7 +82,7 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
               <span>💬 تذاكري</span>
               ${
                 ticketCount > 0
-                  ? `<span class="px-1.5 py-0.5 rounded-full text-xs font-black bg-[#38bdf8] text-[#060911] leading-none">${ticketCount}</span>`
+                  ? `<span class="px-1.5 py-0.5 rounded-full text-xs font-black bg-[var(--accent-secondary)] text-[#060911] leading-none">${ticketCount}</span>`
                   : ''
               }
             </a>`
@@ -90,8 +92,8 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
         admin
           ? `<a href="${adminHref}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-extrabold whitespace-nowrap transition ${
               isAdminPage
-                ? 'bg-[#38bdf8] text-[#060911]'
-                : 'bg-[#0f1626] text-[#fbbf24] border border-[#fbbf24]/50 hover:bg-[#fbbf24] hover:text-[#060911]'
+                ? 'bg-[var(--accent-secondary)] text-[#060911]'
+                : 'bg-[var(--bg-card)] text-[var(--accent-primary)] border border-[var(--border-accent)] hover:bg-[var(--accent-primary)] hover:text-[var(--accent-contrast)]'
             }">
               <span>⚙️ إدارة البلاغات</span>
             </a>`
@@ -108,7 +110,7 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
 
     const authActionsHtml = user
       ? `<div class="flex items-center gap-1.5 shrink-0">
-          <a href="${authHref}" class="px-3 py-2 rounded-xl bg-[#0f1626] border border-[#1e293b] text-sm font-bold text-white hover:border-[#38bdf8] whitespace-nowrap transition" title="${escapeHtml(user.email)}">
+          <a href="${authHref}" class="px-3 py-2 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] text-sm font-bold text-white hover:border-[var(--accent-secondary)] whitespace-nowrap transition" title="${escapeHtml(user.email)}">
             ${admin ? '👑 ' : ''}${escapeHtml(user.email)}
           </a>
           <button type="button" data-signout class="px-3 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-400/40 text-sm font-extrabold text-red-200 whitespace-nowrap transition cursor-pointer">
@@ -122,15 +124,15 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
     header.innerHTML = `
       <div class="site-container py-3 flex flex-wrap items-center justify-between gap-2">
         <a href="${homeHref}" class="order-1 flex items-center gap-2.5 group shrink-0">
-          <span class="w-10 h-10 rounded-xl border border-[#fbbf24]/50 bg-[#0f1626] group-hover:border-[#fbbf24] transition grid place-items-center shrink-0">
+          <span class="w-10 h-10 rounded-xl border border-[var(--border-accent)] bg-[var(--bg-card)] group-hover:border-[var(--accent-primary)] transition grid place-items-center shrink-0">
             <svg viewBox="0 0 40 40" width="24" height="24" fill="none" aria-hidden="true">
-              <polygon points="20,2.5 35,11.2 35,28.8 20,37.5 5,28.8 5,11.2" stroke="#fbbf24" stroke-width="2" />
-              <path d="M12.5 23.5H25.5C27.4 23.5 28.5 22.3 28.5 20.6C28.5 18.8 27.1 17.5 25.1 17.5C22.9 17.5 20.6 19.2 19.2 23.5M14.5 23.5V26.2C14.5 27.7 13.4 28.8 11.8 28.8C10.5 28.8 9.6 28 9.6 26.8" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <polygon points="20,2.5 35,11.2 35,28.8 20,37.5 5,28.8 5,11.2" stroke="var(--accent-primary)" stroke-width="2" />
+              <path d="M12.5 23.5H25.5C27.4 23.5 28.5 22.3 28.5 20.6C28.5 18.8 27.1 17.5 25.1 17.5C22.9 17.5 20.6 19.2 19.2 23.5M14.5 23.5V26.2C14.5 27.7 13.4 28.8 11.8 28.8C10.5 28.8 9.6 28 9.6 26.8" stroke="var(--accent-secondary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </span>
           <div class="whitespace-nowrap">
-            <div class="text-base sm:text-lg font-black tracking-tight text-white group-hover:text-[#fbbf24] transition">تعريبات الألعاب العربية</div>
-            <div class="text-xs font-bold text-[#38bdf8]">wessam alghamdy63</div>
+            <div class="text-base sm:text-lg font-black tracking-tight text-white group-hover:text-[var(--accent-primary)] transition">تعريبات الألعاب العربية</div>
+            <div class="text-xs font-bold text-[var(--accent-secondary)]">wessam alghamdy63</div>
           </div>
         </a>
 
@@ -151,7 +153,7 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
         </div>
       </div>
 
-      <div id="mobileNavDrawer" class="hidden min-[1440px]:hidden border-t border-[#1e293b] bg-[#060911] px-4 py-3">
+      <div id="mobileNavDrawer" class="hidden min-[1440px]:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-main)] px-4 py-3">
         <div class="site-container flex flex-col gap-1.5">
           ${navTabsHtml}
         </div>

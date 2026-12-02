@@ -7,6 +7,12 @@ import {
   mountTicketChat,
   subscribeReportMessages,
 } from './reportChat.js';
+import {
+  DARK_THEMES,
+  getActiveThemeId,
+  initSiteTheme,
+  saveSiteTheme,
+} from './themeManager.js';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -17,6 +23,8 @@ const adminReportsList = document.getElementById('adminReportsList');
 const adminStatTotal = document.getElementById('adminStatTotal');
 const adminStatPending = document.getElementById('adminStatPending');
 const adminStatResolved = document.getElementById('adminStatResolved');
+const adminThemesGrid = document.getElementById('adminThemesGrid');
+const themeSaveStatus = document.getElementById('themeSaveStatus');
 
 const lightboxModal = document.getElementById('lightboxModal');
 const lightboxImg = document.getElementById('lightboxImg');
@@ -200,6 +208,66 @@ async function fetchReports() {
 adminFilterGame.addEventListener('change', renderReports);
 adminFilterStatus.addEventListener('change', renderReports);
 
+function renderThemeStudio() {
+  if (!adminThemesGrid || !isAdminUser(currentAdmin)) return;
+  const activeId = getActiveThemeId();
+
+  adminThemesGrid.innerHTML = DARK_THEMES.map((t) => {
+    const active = t.id === activeId;
+    return `
+      <button
+        type="button"
+        data-theme-pick="${escapeHtml(t.id)}"
+        class="text-start p-3 rounded-xl border transition cursor-pointer flex flex-col gap-2 ${
+          active
+            ? 'border-[var(--accent-primary)] ring-2 ring-[var(--accent-primary)]/40'
+            : 'border-[var(--border-subtle)] hover:border-[var(--accent-secondary)]'
+        }"
+        style="background-color: ${t.bgCard};"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-sm font-black text-white truncate">${escapeHtml(t.name_ar)}</span>
+          ${
+            active
+              ? '<span class="px-2 py-0.5 rounded text-[11px] font-black bg-emerald-500 text-[#060911] shrink-0">✅ الثيم النشط حالياً</span>'
+              : ''
+          }
+        </div>
+        <div class="flex items-center gap-1.5" dir="ltr">
+          <span class="w-5 h-5 rounded-full border border-white/25" style="background-color: ${t.bgMain};" title="الخلفية"></span>
+          <span class="w-5 h-5 rounded-full border border-white/25" style="background-color: ${t.bgCard};" title="البطاقة"></span>
+          <span class="w-5 h-5 rounded-full border border-white/25" style="background-color: ${t.accentPrimary};" title="التمييز الأساسي"></span>
+          <span class="w-5 h-5 rounded-full border border-white/25" style="background-color: ${t.accentSecondary};" title="التمييز الثانوي"></span>
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  adminThemesGrid.querySelectorAll('button[data-theme-pick]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const nextId = btn.getAttribute('data-theme-pick');
+      if (!nextId) return;
+      if (themeSaveStatus) {
+        themeSaveStatus.textContent = 'جاري حفظ الثيم لجميع الزوار...';
+        themeSaveStatus.className = 'text-sm font-extrabold text-[var(--accent-secondary)]';
+      }
+      try {
+        const saved = await saveSiteTheme(nextId);
+        renderThemeStudio();
+        if (themeSaveStatus) {
+          themeSaveStatus.textContent = `✓ تم تفعيل ثيم "${saved.name_ar}" للجميع!`;
+          themeSaveStatus.className = 'text-sm font-extrabold text-emerald-300';
+        }
+      } catch (err) {
+        if (themeSaveStatus) {
+          themeSaveStatus.textContent = `خطأ في الحفظ: ${err.message}`;
+          themeSaveStatus.className = 'text-sm font-extrabold text-red-300';
+        }
+      }
+    });
+  });
+}
+
 async function init() {
   initFooter();
   const { data } = await supabase.auth.getUser();
@@ -212,6 +280,8 @@ async function init() {
   currentAdmin = user;
   adminRoot.classList.remove('hidden');
   void initNavbarAuth();
+  await initSiteTheme(() => renderThemeStudio());
+  renderThemeStudio();
   await loadGamesFilter();
   await fetchReports();
 
