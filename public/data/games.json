@@ -11,23 +11,28 @@
       "genre": "أكشن RPG",
       "engine": "Unreal Engine 5",
       "status": "قيد التطوير",
-      "stage_note": "8,206 / 10,873 سطر (القوائم، المهارات، الأسلحة، المهام، و47% من القصة)",
-      "progress": 75,
-      "version": "v0.75-alpha",
-      "file_size": "1.41 MB",
-      "updated_at": "2026-12-01",
+      "stage_note": "10,873 / 10,873 سطر نصي (100% من القوائم والحوارات والسيناريو والمهام والمذكرات — جاري ضبط الهوامش والتداخل الهندسي)",
+      "progress": 85,
+      "version": "v0.85-beta",
+      "file_size": "3.71 MB (1.41 MB مضغوط)",
+      "updated_at": "2026-12-02",
       "cover": "covers/phantom-blade-zero.jpg",
       "cover_mode": "cover",
-      "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/download/pbz-ar/PhantomBladeZero-Arabic-v0.75-alpha.zip",
-      "sha256": "eb57700559b6dff81c965a86c8bb17d6b33e4bd848b8272d696d00b105ac568e",
-      "description": "تعريب احترافي للعبة الأكشن المنتظرة Phantom Blade Zero باللغة العربية الفصحى، مع دعم كامل للواجهات والخطوط العربية المخصصة لمحرك Unreal Engine 5. اكتملت ترجمة القوائم والواجهات ونصوص المهام والشخصيات والمذكرات (Phase 2 - Part 1)، ويستمر العمل حالياً على حوارات القصة.",
+      "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/download/pbz-ar/PhantomBladeZero-Arabic-v0.85-beta.zip",
+      "sha256": "c53793b8daa19428f1e808f923067869a0cebe0b37f3446218da72bd4c5f0ca1",
+      "description": "تعريب احترافي للعبة الأكشن المنتظرة Phantom Blade Zero باللغة العربية الفصحى، مع دعم كامل للواجهات والخطوط العربية المخصصة لمحرك Unreal Engine 5. اكتملت المرحلة الثانية (100% من القوائم والحوارات والسيناريو والمهام والمذكرات بإجمالي 10,873 سطراً)، ويجري حالياً ضبط الهوامش والتداخل الهندسي.",
       "features": [
         "تعريب القوائم الرئيسية وإعدادات اللعبة بالكامل.",
-        "اكتملت ترجمة نصوص المهام والشخصيات والمذكرات (Phase 2 - Part 1).",
+        "اكتمال المرحلة الثانية: 100% من حوارات القصة والسيناريو والمهام والمذكرات (10,873 سطر).",
         "دمج خط عربي عالي الدقة متوافق مع واجهة Unreal Engine 5.",
         "ضبط الهوامش والاتجاه من اليمين إلى اليسار (RTL) دون تداخل."
       ],
       "changelog": [
+        {
+          "version": "v0.85-beta",
+          "date": "2026-12-02",
+          "notes": "اكتمال المرحلة الثانية (100% من حوارات القصة والسيناريو والمهام والمذكرات بإجمالي 10,873 سطراً مع اجتياز جولات التحقق الخمس بنسبة 100%)."
+        },
         {
           "version": "v0.75-alpha",
           "date": "2026-12-01",
@@ -45,10 +50,10 @@
         }
       ],
       "install_steps": [
-        "حمّل ملف التعريب PhantomBladeZero-Arabic-v0.75-alpha.zip وفك الضغط عنه.",
-        "انسخ مجلد PBZ (أو انقل الملف ProjectPBZ-Windows_99_Arabic_P.pak) إلى مسار اللعبة: ProjectPBZ/Content/Paks/~mods.",
+        "حمّل ملف التعريب PhantomBladeZero-Arabic-v0.85-beta.zip وفك الضغط عنه.",
+        "انسخ مجلد ProjectPBZ إلى مجلد اللعبة الرئيسي (أو انقل الملف ProjectPBZ-Windows_99_Arabic_P.pak إلى: ProjectPBZ/Content/Paks/~mods).",
         "أنشئ مجلد ~mods داخل Paks إذا لم يكن موجوداً.",
-        "شغّل اللعبة وستعمل القوائم والواجهات باللغة العربية."
+        "شغّل اللعبة وستعمل القوائم والحوارات باللغة العربية."
       ]
     },
     {
