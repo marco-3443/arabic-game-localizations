@@ -6,12 +6,16 @@
 
 CREATE TABLE IF NOT EXISTS public.site_theme_settings (
   id int PRIMARY KEY DEFAULT 1 CHECK (id = 1),
-  active_theme_id text NOT NULL DEFAULT 'obsidian-gold',
+  active_theme_id text NOT NULL DEFAULT 'imperial-gold',
+  custom_colors jsonb DEFAULT NULL,
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 
+ALTER TABLE public.site_theme_settings
+  ADD COLUMN IF NOT EXISTS custom_colors jsonb DEFAULT NULL;
+
 INSERT INTO public.site_theme_settings (id, active_theme_id)
-VALUES (1, 'obsidian-gold')
+VALUES (1, 'imperial-gold')
 ON CONFLICT (id) DO NOTHING;
 
 ALTER TABLE public.site_theme_settings ENABLE ROW LEVEL SECURITY;

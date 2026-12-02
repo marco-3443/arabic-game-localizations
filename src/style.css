@@ -3,16 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --bg-main: #07080b;
-  --bg-card: #0f1218;
-  --bg-elevated: #07080b;
-  --border-subtle: #1e2430;
-  --border-accent: rgba(251, 191, 36, 0.5);
-  --accent-primary: #fbbf24;
-  --accent-primary-hover: #fcd34d;
-  --accent-contrast: #07080b;
-  --accent-secondary: #38bdf8;
-  --glow-shadow: rgba(251, 191, 36, 0.22);
+  --bg-main: #0a0a0c;
+  --bg-card: #121215;
+  --bg-elevated: #1c1c20;
+  --border-subtle: #2b2b30;
+  --border-accent: rgba(234, 179, 8, 0.42);
+  --accent-primary: #eab308;
+  --accent-primary-hover: #edbe2a;
+  --accent-contrast: #09090b;
+  --accent-secondary: #fde047;
+  --glow-shadow: rgba(234, 179, 8, 0.10);
 }
 
 @layer base {
@@ -26,7 +26,6 @@
 
   body {
     background-color: var(--bg-main);
-    background-image: radial-gradient(circle at 18% 8%, var(--glow-shadow), transparent 42%);
     color: #f1f5f9;
     font-family: 'Cairo', sans-serif;
     font-weight: 600;
@@ -70,8 +69,8 @@
   }
 
   .surface-card-hover:hover {
-    border-color: var(--accent-primary);
-    box-shadow: 0 18px 42px var(--glow-shadow);
+    border-color: var(--border-accent);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65);
   }
 
   .theme-elevated {
@@ -130,7 +129,7 @@
     @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-base font-extrabold transition cursor-pointer;
     background-color: var(--accent-primary);
     color: var(--accent-contrast);
-    box-shadow: 0 8px 22px var(--glow-shadow);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
   }
 
   .btn-gold:hover {

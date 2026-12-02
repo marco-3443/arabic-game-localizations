@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة مظهر الموقع | wessam alghamdy63</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="siteHeader"></header>
+
+  <main id="siteSettingsRoot" class="hidden site-container py-6 space-y-6 flex-1">
+    <section class="surface-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-black text-white">⚙️ إدارة الموقع والمظهر العام</h1>
+        <p class="text-sm sm:text-base text-slate-200 mt-1">
+          اختر أحد القوالب الـ 25 الداكنة الاحترافية أو خصّص الألوان يدوياً ليظهر فوراً لجميع زوار المنصة.
+        </p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="themeSaveStatus" class="text-sm font-extrabold text-emerald-300"></span>
+        <button id="resetDefaultThemeBtn" type="button" class="btn-ghost text-sm">↺ استعادة الافتراضي</button>
+      </div>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+        <h2 class="text-xl font-black text-white">🎨 القوالب الداكنة الفاخرة (25 ثيماً)</h2>
+        <span class="text-xs font-bold text-slate-300">انقر على أي قالب لتفعيله وحفظه للجميع فوراً</span>
+      </div>
+      <div id="themesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5"></div>
+    </section>
+
+    <section class="surface-card rounded-2xl p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
+        <div>
+          <h2 class="text-xl font-black text-white">🎛️ تخصيص الألوان يدوياً</h2>
+          <p class="text-sm text-slate-300 mt-0.5">جرّب الألوان مباشرة ثم احفظها في قاعدة البيانات لتطبيقها على كامل الموقع.</p>
+        </div>
+        <span id="customActiveBadge" class="hidden px-3 py-1 rounded-full text-xs font-black bg-emerald-500 text-[#09090b]">
+          ✅ التخصيص اليدوي نشط حالياً
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <label class="theme-elevated rounded-xl p-4 flex flex-col gap-2.5">
+          <span class="text-sm font-extrabold text-white">1. لون الخلفية الرئيسية</span>
+          <div class="flex items-center gap-3">
+            <input id="pickBgMain" type="color" value="#0a0a0c" class="w-12 h-10 rounded-lg bg-transparent border border-white/20 cursor-pointer shrink-0" />
+            <input id="hexBgMain" type="text" dir="ltr" value="#0a0a0c" class="ui-input text-sm font-mono" maxlength="7" />
+          </div>
+        </label>
+
+        <label class="theme-elevated rounded-xl p-4 flex flex-col gap-2.5">
+          <span class="text-sm font-extrabold text-white">2. لون البطاقات والأسطح</span>
+          <div class="flex items-center gap-3">
+            <input id="pickBgCard" type="color" value="#121215" class="w-12 h-10 rounded-lg bg-transparent border border-white/20 cursor-pointer shrink-0" />
+            <input id="hexBgCard" type="text" dir="ltr" value="#121215" class="ui-input text-sm font-mono" maxlength="7" />
+          </div>
+        </label>
+
+        <label class="theme-elevated rounded-xl p-4 flex flex-col gap-2.5">
+          <span class="text-sm font-extrabold text-white">3. لون التمييز الأساسي</span>
+          <div class="flex items-center gap-3">
+            <input id="pickAccentPrimary" type="color" value="#eab308" class="w-12 h-10 rounded-lg bg-transparent border border-white/20 cursor-pointer shrink-0" />
+            <input id="hexAccentPrimary" type="text" dir="ltr" value="#eab308" class="ui-input text-sm font-mono" maxlength="7" />
+          </div>
+        </label>
+
+        <label class="theme-elevated rounded-xl p-4 flex flex-col gap-2.5">
+          <span class="text-sm font-extrabold text-white">4. لون التمييز الثانوي</span>
+          <div class="flex items-center gap-3">
+            <input id="pickAccentSecondary" type="color" value="#fde047" class="w-12 h-10 rounded-lg bg-transparent border border-white/20 cursor-pointer shrink-0" />
+            <input id="hexAccentSecondary" type="text" dir="ltr" value="#fde047" class="ui-input text-sm font-mono" maxlength="7" />
+          </div>
+        </label>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="saveCustomThemeBtn" type="button" class="btn-gold">💾 حفظ الألوان المخصصة للجميع</button>
+          <button id="previewResetBtn" type="button" class="btn-sky">👁️ معاينة الألوان الحالية</button>
+        </div>
+        <span id="customSaveStatus" class="text-sm font-extrabold text-emerald-300"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter"></footer>
+
+  <script type="module" src="/src/siteSettings.js"></script>
+</body>
+</html>

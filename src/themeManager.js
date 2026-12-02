@@ -1,10 +1,15 @@
 import { supabase } from './supabaseClient.js';
-import { DARK_THEMES, DEFAULT_THEME_ID, getThemeById } from './themes.js';
+import {
+  DARK_THEMES,
+  DEFAULT_THEME_ID,
+  buildCustomTheme,
+  getThemeById,
+} from './themes.js';
 
-const STORAGE_KEY = 'site_active_theme';
+const STORAGE_ID_KEY = 'site_active_theme';
+const STORAGE_CUSTOM_KEY = 'site_custom_theme_colors';
 
-export function applyThemeById(themeId) {
-  const theme = getThemeById(themeId);
+function applyThemeObject(theme, customColors = null) {
   const root = document.documentElement;
   root.style.setProperty('--bg-main', theme.bgMain);
   root.style.setProperty('--bg-card', theme.bgCard);
@@ -19,23 +24,47 @@ export function applyThemeById(themeId) {
   root.dataset.themeId = theme.id;
 
   try {
-    localStorage.setItem(STORAGE_KEY, theme.id);
+    localStorage.setItem(STORAGE_ID_KEY, theme.id);
+    if (customColors && typeof customColors === 'object') {
+      localStorage.setItem(STORAGE_CUSTOM_KEY, JSON.stringify(customColors));
+    }
   } catch {
     // Ignore storage errors
   }
   return theme;
 }
 
+export function getStoredCustomColors() {
+  try {
+    const raw = localStorage.getItem(STORAGE_CUSTOM_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+export function applyThemeById(themeId, customColors = getStoredCustomColors()) {
+  const theme = getThemeById(themeId, customColors);
+  return applyThemeObject(theme, themeId === 'custom' ? customColors : null);
+}
+
+export function previewCustomColors(customColors) {
+  const theme = buildCustomTheme(customColors);
+  return applyThemeObject(theme, customColors);
+}
+
 export function getActiveThemeId() {
   try {
-    return document.documentElement.dataset.themeId || localStorage.getItem(STORAGE_KEY) || DEFAULT_THEME_ID;
+    return document.documentElement.dataset.themeId || localStorage.getItem(STORAGE_ID_KEY) || DEFAULT_THEME_ID;
   } catch {
     return DEFAULT_THEME_ID;
   }
 }
 
 // Zero-Flash Theme Loader: apply cached theme synchronously on module load
-applyThemeById(getActiveThemeId());
+applyThemeById(getActiveThemeId(), getStoredCustomColors());
 
 let themeSubscribed = false;
 
@@ -43,13 +72,13 @@ export async function initSiteTheme(onThemeChange) {
   try {
     const { data, error } = await supabase
       .from('site_theme_settings')
-      .select('active_theme_id')
+      .select('active_theme_id, custom_colors')
       .eq('id', 1)
       .maybeSingle();
 
     if (!error && data?.active_theme_id) {
-      const applied = applyThemeById(data.active_theme_id);
-      if (typeof onThemeChange === 'function') onThemeChange(applied.id);
+      const applied = applyThemeById(data.active_theme_id, data.custom_colors || getStoredCustomColors());
+      if (typeof onThemeChange === 'function') onThemeChange(applied.id, data.custom_colors || null);
     }
   } catch {
     // Keep cached/default theme if offline
@@ -64,9 +93,10 @@ export async function initSiteTheme(onThemeChange) {
         { event: '*', schema: 'public', table: 'site_theme_settings', filter: 'id=eq.1' },
         (payload) => {
           const nextId = payload?.new?.active_theme_id;
+          const nextCustom = payload?.new?.custom_colors || null;
           if (nextId) {
-            const applied = applyThemeById(nextId);
-            if (typeof onThemeChange === 'function') onThemeChange(applied.id);
+            const applied = applyThemeById(nextId, nextCustom);
+            if (typeof onThemeChange === 'function') onThemeChange(applied.id, nextCustom);
           }
         }
       )
@@ -76,7 +106,7 @@ export async function initSiteTheme(onThemeChange) {
 
 export async function saveSiteTheme(themeId) {
   const theme = getThemeById(themeId);
-  applyThemeById(theme.id);
+  applyThemeObject(theme);
 
   const { error } = await supabase
     .from('site_theme_settings')
@@ -95,4 +125,32 @@ export async function saveSiteTheme(themeId) {
   return theme;
 }
 
-export { DARK_THEMES };
+export async function saveCustomSiteTheme(customColors) {
+  const theme = buildCustomTheme(customColors);
+  const payloadColors = {
+    bgMain: theme.bgMain,
+    bgCard: theme.bgCard,
+    accentPrimary: theme.accentPrimary,
+    accentSecondary: theme.accentSecondary,
+  };
+  applyThemeObject(theme, payloadColors);
+
+  const { error } = await supabase
+    .from('site_theme_settings')
+    .upsert(
+      {
+        id: 1,
+        active_theme_id: 'custom',
+        custom_colors: payloadColors,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: 'id' }
+    );
+
+  if (error) {
+    throw error;
+  }
+  return { theme, customColors: payloadColors };
+}
+
+export { DARK_THEMES, DEFAULT_THEME_ID };

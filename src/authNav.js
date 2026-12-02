@@ -53,6 +53,7 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
   const isReports = currentPath.endsWith('/reports.html');
   const isTickets = currentPath.endsWith('/tickets.html');
   const isAdminPage = currentPath.endsWith('/admin.html');
+  const isSiteSettingsPage = currentPath.endsWith('/site-settings.html');
 
   const render = async (user) => {
     const admin = isAdminUser(user);
@@ -63,6 +64,7 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
     const ticketsHref = `${BASE}tickets.html`;
     const authHref = `${BASE}auth.html`;
     const adminHref = `${BASE}admin.html`;
+    const siteSettingsHref = `${BASE}site-settings.html`;
 
     const ticketCount = user ? await countOpenTickets(user, admin) : 0;
 
@@ -92,10 +94,17 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
         admin
           ? `<a href="${adminHref}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-extrabold whitespace-nowrap transition ${
               isAdminPage
-                ? 'bg-[var(--accent-secondary)] text-[#060911]'
+                ? 'bg-[var(--accent-secondary)] text-[#09090b]'
                 : 'bg-[var(--bg-card)] text-[var(--accent-primary)] border border-[var(--border-accent)] hover:bg-[var(--accent-primary)] hover:text-[var(--accent-contrast)]'
             }">
-              <span>⚙️ إدارة البلاغات</span>
+              <span>🛠️ إدارة البلاغات</span>
+            </a>
+            <a href="${siteSettingsHref}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-extrabold whitespace-nowrap transition ${
+              isSiteSettingsPage
+                ? 'bg-[var(--accent-primary)] text-[var(--accent-contrast)]'
+                : 'bg-[var(--bg-card)] text-[var(--accent-secondary)] border border-[var(--border-subtle)] hover:border-[var(--accent-primary)] hover:text-white'
+            }">
+              <span>⚙️ إدارة الموقع</span>
             </a>`
           : ''
       }
