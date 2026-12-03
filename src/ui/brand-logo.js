@@ -20,14 +20,19 @@ export const BRAND_LOGO_SVG = `
     <path d="M172 84L181 93L172 102L163 93Z" fill="url(#aglBrandGold)" />
     <path d="M156 100L165 109L156 118L147 109Z" fill="url(#aglBrandGold)" />
     <path d="M140 84L149 93L140 102L131 93Z" fill="url(#aglBrandGold)" />
-    <path d="M176 152V172H118V192H106" stroke="#ffffff" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter" />
-    <path d="M152 172V158H136V172" stroke="#ffffff" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter" />
-    <path d="M96 154V172H56V154" stroke="#ffffff" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter" />
-    <rect x="169" y="136" width="6" height="6" fill="#f59e0b" />
-    <rect x="177" y="136" width="6" height="6" fill="#f59e0b" />
-    <rect x="89" y="182" width="6" height="6" fill="#f59e0b" />
-    <rect x="97" y="182" width="6" height="6" fill="#f59e0b" />
-    <rect x="73" y="182" width="6" height="6" fill="#f59e0b" />
+    <rect x="184" y="156" width="8" height="28" fill="#ffffff" />
+    <path d="M144 154L155 175L166 154" stroke="#ffffff" stroke-width="8" stroke-linecap="butt" stroke-linejoin="miter" />
+    <rect x="118" y="176" width="74" height="8" fill="#ffffff" />
+    <rect x="118" y="176" width="8" height="28" fill="#ffffff" />
+    <rect x="108" y="196" width="18" height="8" fill="#ffffff" />
+    <rect x="86" y="158" width="8" height="26" fill="#ffffff" />
+    <rect x="52" y="176" width="42" height="8" fill="#ffffff" />
+    <rect x="52" y="158" width="8" height="26" fill="#ffffff" />
+    <rect x="179" y="144" width="6" height="6" fill="#f59e0b" />
+    <rect x="189" y="144" width="6" height="6" fill="#f59e0b" />
+    <rect x="81" y="192" width="6" height="6" fill="#f59e0b" />
+    <rect x="91" y="192" width="6" height="6" fill="#f59e0b" />
+    <rect x="66" y="192" width="6" height="6" fill="#f59e0b" />
   </svg>
 `;
 
