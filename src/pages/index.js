@@ -42,7 +42,7 @@ function updateStats(games) {
 function renderGames() {
   const q = searchQuery.trim().toLowerCase();
   const filtered = allGames.filter((g) => {
-    const projectType = g.type === 'برنامج' ? 'برنامج' : 'لعبة';
+    const projectType = g.type === 'برنامج' || g.type === 'أداة تعديل' ? 'برنامج' : 'لعبة';
     if (activeTypeFilter !== 'all' && projectType !== activeTypeFilter) return false;
     if (activeFilter !== 'all' && g.status !== activeFilter) return false;
     if (!q) return true;
@@ -125,7 +125,7 @@ function renderGames() {
       const imgCls = contain
         ? 'w-full h-full object-contain p-5 transition duration-300 group-hover:scale-105'
         : 'w-full h-full object-cover object-center transition duration-300 group-hover:scale-105';
-      const isApp = game.type === 'برنامج';
+      const isApp = game.type === 'برنامج' || game.type === 'أداة تعديل';
       const typeBadgeLabel = isApp ? '💻 برنامج' : '🎮 لعبة';
       const gameHref = `${BASE}game.html?id=${encodeURIComponent(game.id)}`;
 
