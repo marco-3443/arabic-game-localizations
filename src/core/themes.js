@@ -1,6 +1,6 @@
 function hexToRgb(hex) {
   const clean = String(hex || '').replace('#', '').trim();
-  if (!/^[0-9a-fA-F]{6}$/.test(clean)) return { r: 234, g: 179, b: 8 };
+  if (!/^[0-9a-fA-F]{6}$/.test(clean)) return { r: 59, g: 130, b: 246 };
   return {
     r: parseInt(clean.slice(0, 2), 16),
     g: parseInt(clean.slice(2, 4), 16),
@@ -19,7 +19,7 @@ function mixHex(hex, targetHex, weight) {
 export function getContrastText(hex) {
   const { r, g, b } = hexToRgb(hex);
   const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-  return luminance > 0.56 ? '#09090b' : '#ffffff';
+  return luminance > 0.56 ? '#08090d' : '#ffffff';
 }
 
 function makeTheme({
@@ -39,18 +39,19 @@ function makeTheme({
     name_en,
     bgMain,
     bgCard,
-    bgElevated: mixHex(bgCard, '#ffffff', 0.04),
-    borderSubtle: 'rgba(255, 255, 255, 0.10)',
+    bgElevated: mixHex(bgCard, '#ffffff', 0.045),
+    borderSubtle: 'rgba(255, 255, 255, 0.07)',
     borderAccent: `rgba(${r}, ${g}, ${b}, 0.42)`,
     accentPrimary,
     accentPrimaryHover: mixHex(accentPrimary, '#ffffff', 0.14),
     accentContrast: accentContrast || getContrastText(accentPrimary),
     accentSecondary,
-    glowShadow: `rgba(${r}, ${g}, ${b}, 0.09)`,
+    glowShadow: `rgba(${r}, ${g}, ${b}, 0.12)`,
   };
 }
 
 export const DARK_THEMES = [
+  makeTheme({ id: 'obsidian-slate-blue', name_ar: 'الفحم العميق والفضي الياقوتي', name_en: 'Obsidian & Slate Blue', bgMain: '#08090d', bgCard: '#10121a', accentPrimary: '#3b82f6', accentContrast: '#ffffff', accentSecondary: '#60a5fa' }),
   makeTheme({ id: 'vercel-obsidian', name_ar: 'السبج النقي', name_en: 'Pure Obsidian', bgMain: '#09090b', bgCard: '#111114', accentPrimary: '#fafafa', accentContrast: '#09090b', accentSecondary: '#a1a1aa' }),
   makeTheme({ id: 'linear-indigo', name_ar: 'نيلي لينيار', name_en: 'Linear Slate', bgMain: '#0b0d12', bgCard: '#12151e', accentPrimary: '#5e6ad2', accentContrast: '#ffffff', accentSecondary: '#818cf8' }),
   makeTheme({ id: 'steam-steel', name_ar: 'فولاذ ستيم', name_en: 'Steam Steel', bgMain: '#0e141b', bgCard: '#151e29', accentPrimary: '#3b82f6', accentContrast: '#ffffff', accentSecondary: '#93c5fd' }),
@@ -78,7 +79,7 @@ export const DARK_THEMES = [
   makeTheme({ id: 'eclipse-silver', name_ar: 'فضة الكسوف', name_en: 'Eclipse Silver', bgMain: '#070708', bgCard: '#101012', accentPrimary: '#e4e4e7', accentContrast: '#09090b', accentSecondary: '#71717a' }),
 ];
 
-export const DEFAULT_THEME_ID = 'imperial-gold';
+export const DEFAULT_THEME_ID = 'obsidian-slate-blue';
 
 export function buildCustomTheme(customColors) {
   const safeHex = (val, fallback) =>
@@ -88,10 +89,10 @@ export function buildCustomTheme(customColors) {
     id: 'custom',
     name_ar: 'تخصيص يدوي حر',
     name_en: 'Custom Theme',
-    bgMain: safeHex(customColors?.bgMain, '#09090b'),
-    bgCard: safeHex(customColors?.bgCard, '#121215'),
-    accentPrimary: safeHex(customColors?.accentPrimary, '#eab308'),
-    accentSecondary: safeHex(customColors?.accentSecondary, '#fde047'),
+    bgMain: safeHex(customColors?.bgMain, '#08090d'),
+    bgCard: safeHex(customColors?.bgCard, '#10121a'),
+    accentPrimary: safeHex(customColors?.accentPrimary, '#3b82f6'),
+    accentSecondary: safeHex(customColors?.accentSecondary, '#60a5fa'),
   });
 }
 

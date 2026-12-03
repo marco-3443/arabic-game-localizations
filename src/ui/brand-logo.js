@@ -61,17 +61,15 @@ export const BRAND_LOGO_SVG = `
 `;
 
 export function renderBrandLogo({ href = BASE, compact = false } = {}) {
-  const iconSize = compact ? 'w-11 h-11' : 'w-14 h-14';
-  const titleSize = compact ? 'text-base sm:text-lg' : 'text-lg sm:text-xl';
+  const sizeClass = compact ? 'w-10 h-10' : 'w-12 h-12';
+  const titleSize = compact ? 'text-base' : 'text-lg';
 
   return `
     <a href="${href}" class="inline-flex items-center gap-3 group shrink-0">
-      <span class="${iconSize} rounded-xl border border-white/10 bg-[var(--bg-card)] group-hover:border-[var(--border-accent)] transition grid place-items-center p-1 shrink-0">
-        ${BRAND_LOGO_SVG}
-      </span>
+      <img src="${BASE}logo.svg" alt="شعار تعريب" width="48" height="48" class="${sizeClass} rounded-xl border border-white/[0.07] bg-[#08090d] p-0.5 object-contain shrink-0 group-hover:border-[var(--border-accent)] transition" />
       <span class="whitespace-nowrap text-start">
-        <span class="block ${titleSize} font-black tracking-tight text-white group-hover:text-[var(--accent-primary)] transition leading-tight">تعريب</span>
-        <span class="block text-xs font-bold text-[var(--accent-secondary)] leading-tight">wessam alghamdy63</span>
+        <span class="block ${titleSize} font-black tracking-tight text-white group-hover:text-[var(--accent-secondary)] transition leading-tight">تعريب</span>
+        <span class="block text-xs font-bold text-slate-400 leading-tight">wessam alghamdy63</span>
       </span>
     </a>
   `;

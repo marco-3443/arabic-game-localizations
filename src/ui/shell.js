@@ -45,24 +45,19 @@ export function initFooter(footerId = 'siteFooter') {
   if (!footer) return;
 
   const year = Math.max(2026, new Date().getFullYear());
-  footer.className = 'border-t border-white/10 bg-[var(--bg-main)] py-6 text-sm sm:text-base text-white mt-auto';
+  footer.className = 'border-t border-white/[0.07] bg-[var(--bg-main)] py-6 text-sm text-white mt-auto';
   footer.innerHTML = `
-    <div class="site-container flex flex-wrap items-center justify-between gap-5">
-      <div class="flex flex-wrap items-center gap-4">
-        ${renderBrandLogo({ href: BASE, compact: true })}
-        <div class="hidden sm:block w-px h-9 bg-white/10" aria-hidden="true"></div>
-        <div class="space-y-0.5">
-          <div class="font-extrabold text-white">جميع الحقوق محفوظة © ${year} — منصة <span class="text-[var(--accent-primary)]">تعريب</span></div>
-          <p class="text-xs sm:text-sm text-slate-300 font-semibold">
-            تعريبات مجانية عالية الجودة للألعاب والبرامج بالذكاء الاصطناعي والهندسة العكسية.
-          </p>
-        </div>
+    <div class="site-container flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="font-extrabold text-white">جميع الحقوق محفوظة © ${year} — منصة <span class="text-[var(--accent-secondary)]">تعريب</span></span>
+        <span class="hidden sm:inline text-white/20">•</span>
+        <span class="text-xs sm:text-sm text-slate-400 font-bold">تعريبات مجانية عالية الجودة للألعاب والبرامج بإشراف wessam alghamdy63</span>
       </div>
       <a
         href="${PATREON_URL}"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/45 text-sm font-extrabold transition"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-200 border border-rose-400/30 text-xs sm:text-sm font-extrabold transition"
       >
         <span aria-hidden="true">❤️</span>
         <span>ادعمنا على Patreon</span>
@@ -73,10 +68,12 @@ export function initFooter(footerId = 'siteFooter') {
 
 export async function initShell(headerId = 'siteHeader') {
   void initSiteTheme();
+  document.body.classList.add('has-sidebar');
+
   const header = document.getElementById(headerId);
   if (!header) return null;
 
-  header.className = 'sticky top-0 z-30 border-b border-white/10 bg-[var(--bg-main)]/95 backdrop-blur-md';
+  header.className = 'contents';
 
   const currentPath = window.location.pathname;
   const isHome = currentPath === BASE || currentPath.endsWith('/index.html');
@@ -87,122 +84,146 @@ export async function initShell(headerId = 'siteHeader') {
   const isAdminPage = currentPath.endsWith('/admin.html');
   const isSiteSettingsPage = currentPath.endsWith('/site-settings.html');
 
+  const navLink = (href, icon, label, active, badgeCount = 0) => `
+    <a href="${href}" class="sidebar-nav-link ${active ? 'active' : ''}">
+      <span class="text-base shrink-0" aria-hidden="true">${icon}</span>
+      <span class="flex-1 truncate">${label}</span>
+      ${
+        badgeCount > 0
+          ? `<span class="px-2 py-0.5 rounded-full text-xs font-black bg-[var(--accent-secondary)] text-[#08090d] leading-none">${badgeCount}</span>`
+          : ''
+      }
+    </a>
+  `;
+
   const render = async (user) => {
     const admin = isAdminUser(user);
     const ticketCount = user ? await countOpenTickets(user, admin) : 0;
 
-    const navLinkCls = (active) =>
-      active
-        ? 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-black bg-[var(--accent-primary)] text-[var(--accent-contrast)] whitespace-nowrap transition'
-        : 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold text-slate-200 hover:bg-white/5 hover:text-white border border-transparent hover:border-white/10 whitespace-nowrap transition';
-
-    const publicNavHtml = `
-      <a href="${BASE}" class="${navLinkCls(isHome)}">🏠 المكتبة</a>
-      <a href="${BASE}methodology.html" class="${navLinkCls(isMethodology)}">📖 منهجية التعريب</a>
-      <a href="${BASE}suggestions.html" class="${navLinkCls(isSuggestions)}">💡 اقتراح لعبة</a>
-      <a href="${BASE}reports.html" class="${navLinkCls(isReports)}">🛠️ الإبلاغ عن مشكلة</a>
+    const publicLinksHtml = `
+      ${navLink(BASE, '🏠', 'المكتبة الرئيسية', isHome)}
+      ${navLink(`${BASE}methodology.html`, '📖', 'منهجية التعريب', isMethodology)}
+      ${navLink(`${BASE}suggestions.html`, '💡', 'اقتراح مشروع', isSuggestions)}
+      ${navLink(`${BASE}reports.html`, '🛠️', 'الإبلاغ عن مشكلة', isReports)}
+      ${!admin && user ? navLink(`${BASE}tickets.html`, '💬', 'تذاكري', isTickets, ticketCount) : ''}
     `;
 
-    const userTicketsLink = user
-      ? `<a href="${BASE}tickets.html" class="${navLinkCls(isTickets)}">
-          <span>💬 تذاكري</span>
-          ${
-            ticketCount > 0
-              ? `<span class="px-1.5 py-0.5 rounded-full text-xs font-black bg-[var(--accent-secondary)] text-[#09090b] leading-none">${ticketCount}</span>`
-              : ''
-          }
-        </a>`
-      : '';
-
-    const adminSubBarHtml = admin
-      ? `<div class="border-t border-white/10 bg-[var(--bg-card)]/90">
-          <div class="site-container py-2 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2 text-xs sm:text-sm font-black text-[var(--accent-primary)]">
-              <span class="px-2.5 py-1 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-accent)]">👑 وضع الإدارة</span>
-              <span class="text-slate-300 font-bold hidden sm:inline">أدوات التحكم الحصرية</span>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              ${userTicketsLink}
-              <a href="${BASE}admin.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition ${
-                isAdminPage
-                  ? 'bg-[var(--accent-secondary)] text-[#09090b]'
-                  : 'bg-[var(--bg-elevated)] text-[var(--accent-primary)] border border-[var(--border-accent)] hover:bg-[var(--accent-primary)] hover:text-[var(--accent-contrast)]'
-              }">
-                <span>🛠️ إدارة البلاغات</span>
-              </a>
-              <a href="${BASE}site-settings.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold transition ${
-                isSiteSettingsPage
-                  ? 'bg-[var(--accent-primary)] text-[var(--accent-contrast)]'
-                  : 'bg-[var(--bg-elevated)] text-[var(--accent-secondary)] border border-white/10 hover:border-[var(--accent-primary)] hover:text-white'
-              }">
-                <span>⚙️ إدارة الموقع</span>
-              </a>
-            </div>
+    const adminSectionHtml = admin
+      ? `
+        <div class="pt-4 mt-4 border-t border-white/[0.07] space-y-1.5">
+          <div class="px-3 pb-1 flex items-center justify-between text-xs font-black text-[var(--accent-secondary)] tracking-wide">
+            <span>لوحة الإدارة</span>
+            <span aria-hidden="true">👑</span>
           </div>
-        </div>`
+          ${navLink(`${BASE}tickets.html`, '💬', 'تذاكري', isTickets, ticketCount)}
+          ${navLink(`${BASE}admin.html`, '🛠️', 'إدارة البلاغات', isAdminPage)}
+          ${navLink(`${BASE}site-settings.html`, '⚙️', 'إدارة الموقع', isSiteSettingsPage)}
+        </div>
+      `
       : '';
 
-    const patreonBtnHtml = `
-      <a href="${PATREON_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-extrabold bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/45 whitespace-nowrap transition">
-        <span aria-hidden="true">❤️</span>
-        <span>ادعمنا على Patreon</span>
+    const patreonCardHtml = `
+      <a
+        href="${PATREON_URL}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="block rounded-xl p-3 bg-rose-500/10 hover:bg-rose-500/15 border border-rose-400/25 transition group"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-xs font-black text-rose-200">
+            <span aria-hidden="true">❤️</span>
+            <span>ادعم استمرار تعريب</span>
+          </div>
+          <span class="text-xs text-rose-300 group-hover:-translate-x-0.5 transition">↗</span>
+        </div>
+        <div class="text-[11px] text-rose-200/75 font-bold mt-1">Patreon • wessam_alghamdy63</div>
       </a>
     `;
 
-    const authActionsHtml = user
-      ? `<div class="flex items-center gap-2 shrink-0">
-          ${!admin ? userTicketsLink : ''}
-          <a href="${BASE}auth.html" class="px-3 py-2 rounded-xl bg-[var(--bg-card)] border border-white/10 text-sm font-bold text-white hover:border-[var(--accent-secondary)] whitespace-nowrap transition" title="${escapeHtml(user.email)}">
-            ${admin ? '👑 ' : ''}${escapeHtml(user.email)}
+    const userCardHtml = user
+      ? `
+        <div class="rounded-xl p-3 bg-[var(--bg-elevated)] border border-white/[0.07] space-y-2.5">
+          <a href="${BASE}auth.html" class="flex items-center gap-2.5 min-w-0 group" title="${escapeHtml(user.email)}">
+            <span class="w-8 h-8 rounded-lg bg-[var(--accent-primary)]/20 border border-[var(--border-accent)] grid place-items-center text-xs font-black text-[var(--accent-secondary)] shrink-0">
+              ${admin ? '👑' : '👤'}
+            </span>
+            <span class="min-w-0">
+              <span class="block text-xs font-black text-white truncate group-hover:text-[var(--accent-secondary)] transition">${escapeHtml(user.email)}</span>
+              <span class="block text-[11px] font-bold text-slate-400">${admin ? 'حساب المدير' : 'عضو مسجل'}</span>
+            </span>
           </a>
-          <button type="button" data-signout class="px-3 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-400/40 text-sm font-extrabold text-red-200 whitespace-nowrap transition cursor-pointer">
-            خروج
-          </button>
-        </div>`
-      : `<a href="${BASE}auth.html" class="btn-sky text-sm py-2 px-3.5 whitespace-nowrap">
-          تسجيل الدخول / حسابي
-        </a>`;
-
-    header.innerHTML = `
-      <div class="site-container py-3 flex flex-wrap items-center justify-between gap-3">
-        <div class="order-1 shrink-0">
-          ${renderBrandLogo({ href: BASE, compact: true })}
-        </div>
-
-        <div class="order-2 flex xl:hidden items-center gap-2">
-          <button id="navMobileToggle" type="button" aria-label="القائمة" class="btn-ghost px-3 py-2 text-sm whitespace-nowrap">
-            <span>☰</span>
-            <span>القائمة</span>
+          <button
+            type="button"
+            data-signout
+            class="w-full py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-400/30 text-xs font-extrabold text-red-200 transition cursor-pointer"
+          >
+            تسجيل الخروج
           </button>
         </div>
+      `
+      : `
+        <a href="${BASE}auth.html" class="btn-gold w-full text-sm py-2.5">
+          <span>تسجيل الدخول / حسابي</span>
+        </a>
+      `;
 
-        <nav class="order-2 hidden xl:flex items-center gap-1.5 min-w-0">
-          ${publicNavHtml}
-        </nav>
-
-        <div class="order-3 w-full sm:w-auto flex flex-wrap items-center justify-between sm:justify-end gap-2 shrink-0">
-          ${patreonBtnHtml}
-          ${authActionsHtml}
-        </div>
+    const sidebarInnerHtml = `
+      <div class="p-4 border-b border-white/[0.07] flex items-center justify-between gap-2">
+        ${renderBrandLogo({ href: BASE, compact: false })}
+        <button id="sidebarCloseBtn" type="button" aria-label="إغلاق القائمة" class="lg:hidden btn-ghost px-2.5 py-1.5 text-sm">✕</button>
       </div>
 
-      ${adminSubBarHtml}
+      <nav class="flex-1 overflow-y-auto p-3.5 space-y-1.5" aria-label="التنقل الرئيسي">
+        ${publicLinksHtml}
+        ${adminSectionHtml}
+      </nav>
 
-      <div id="mobileNavDrawer" class="hidden xl:hidden border-t border-white/10 bg-[var(--bg-main)] px-4 py-3">
-        <div class="site-container flex flex-col gap-1.5">
-          ${publicNavHtml}
-          ${!admin && user ? userTicketsLink : ''}
-        </div>
+      <div class="p-3.5 border-t border-white/[0.07] space-y-2.5">
+        ${patreonCardHtml}
+        ${userCardHtml}
       </div>
     `;
 
+    header.innerHTML = `
+      <!-- Mobile Compact Top Bar (< lg) -->
+      <div class="lg:hidden sticky top-0 z-30 border-b border-white/[0.07] bg-[var(--bg-card)]/95 backdrop-blur-md px-4 py-3 flex items-center justify-between gap-3">
+        ${renderBrandLogo({ href: BASE, compact: true })}
+        <button id="navMobileToggle" type="button" aria-label="فتح القائمة" class="btn-ghost px-3.5 py-2 text-sm">
+          <span>☰</span>
+          <span>القائمة</span>
+        </button>
+      </div>
+
+      <!-- Mobile Backdrop -->
+      <div id="sidebarBackdrop" class="hidden fixed inset-0 z-40 bg-black/65 backdrop-blur-sm lg:hidden"></div>
+
+      <!-- Fixed Right Sidebar (Desktop w-64 + Mobile Slide-Over Drawer) -->
+      <aside
+        id="siteSidebar"
+        class="fixed top-0 bottom-0 right-0 z-50 w-72 lg:w-64 bg-[var(--bg-card)] border-l border-white/[0.07] flex flex-col translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out"
+      >
+        ${sidebarInnerHtml}
+      </aside>
+    `;
+
+    const sidebar = document.getElementById('siteSidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
     const toggleBtn = document.getElementById('navMobileToggle');
-    const drawer = document.getElementById('mobileNavDrawer');
-    if (toggleBtn && drawer) {
-      toggleBtn.addEventListener('click', () => {
-        drawer.classList.toggle('hidden');
-      });
-    }
+    const closeBtn = document.getElementById('sidebarCloseBtn');
+
+    const openDrawer = () => {
+      sidebar?.classList.remove('translate-x-full');
+      backdrop?.classList.remove('hidden');
+    };
+
+    const closeDrawer = () => {
+      sidebar?.classList.add('translate-x-full');
+      backdrop?.classList.add('hidden');
+    };
+
+    toggleBtn?.addEventListener('click', openDrawer);
+    closeBtn?.addEventListener('click', closeDrawer);
+    backdrop?.addEventListener('click', closeDrawer);
 
     header.querySelectorAll('[data-signout]').forEach((btn) => {
       btn.addEventListener('click', async () => {
