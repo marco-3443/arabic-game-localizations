@@ -1,5 +1,6 @@
 import '../styles/theme.css';
 import { isAdminUser, supabase } from '../core/supabase.js';
+import { getSiteSettings } from '../core/theme-engine.js';
 import { escapeHtml, initFooter, initShell } from '../ui/shell.js';
 import {
   getRequestShieldToken,
@@ -616,7 +617,16 @@ async function init() {
   currentUser = await initShell();
   isAdmin = isAdminUser(currentUser);
 
-  if (!currentUser) {
+  const siteSettings = getSiteSettings();
+  if (!siteSettings.suggestions_enabled && !isAdmin) {
+    suggestionsLoginBox.classList.remove('hidden');
+    suggestionsLoginBox.innerHTML = `
+      <div class="space-y-3 text-center">
+        <p class="text-base sm:text-lg font-extrabold text-white">💡 استقبال الاقتراحات الجديدة متوقف مؤقتاً من إدارة الموقع.</p>
+        <a href="./" class="btn-sky text-sm">← العودة للمكتبة الرئيسية</a>
+      </div>
+    `;
+  } else if (!currentUser) {
     suggestionsLoginBox.classList.remove('hidden');
   } else {
     suggestionForm.classList.remove('hidden');

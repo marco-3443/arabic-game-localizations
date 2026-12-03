@@ -1,5 +1,6 @@
 import '../styles/theme.css';
 import { supabase } from '../core/supabase.js';
+import { getSiteSettings } from '../core/theme-engine.js';
 import { escapeHtml, initFooter, initShell } from '../ui/shell.js';
 import { fetchMessagesGrouped } from '../ui/ticket-chat.js';
 import {
@@ -270,6 +271,14 @@ async function init() {
 
   const gamesOk = await loadGames();
   if (!gamesOk) return;
+
+  const siteSettings = getSiteSettings();
+  if (!siteSettings.reports_enabled) {
+    loginRequiredBox.classList.remove('hidden');
+    loginRequiredBox.innerHTML =
+      '<p class="text-lg text-white font-extrabold">🛠️ استقبال البلاغات الجديدة متوقف مؤقتاً من إدارة الموقع.</p><a href="./tickets.html" class="btn-sky">💬 متابعة تذاكري السابقة</a>';
+    return;
+  }
 
   if (!currentUser) {
     const redirectTarget = `reports.html${window.location.search}`;

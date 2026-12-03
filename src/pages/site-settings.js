@@ -3,13 +3,16 @@ import { isAdminUser, supabase } from '../core/supabase.js';
 import { escapeHtml, initFooter, initShell } from '../ui/shell.js';
 import {
   DARK_THEMES,
+  DEFAULT_SITE_SETTINGS,
   DEFAULT_THEME_ID,
   getActiveThemeId,
+  getSiteSettings,
   getStoredCustomColors,
   getThemeById,
   initSiteTheme,
   previewCustomColors,
   saveCustomSiteTheme,
+  saveSiteSettings,
   saveSiteTheme,
 } from '../core/theme-engine.js';
 import { guardAdminEnvironment, shieldSanitizeText } from '../security/shield.js';
@@ -20,6 +23,27 @@ const root = document.getElementById('siteSettingsRoot');
 const themesGrid = document.getElementById('themesGrid');
 const themeSaveStatus = document.getElementById('themeSaveStatus');
 const resetDefaultThemeBtn = document.getElementById('resetDefaultThemeBtn');
+
+const saveSiteSettingsBtn = document.getElementById('saveSiteSettingsBtn');
+const resetSiteSettingsBtn = document.getElementById('resetSiteSettingsBtn');
+const siteSettingsSaveStatus = document.getElementById('siteSettingsSaveStatus');
+
+const settingBannerEnabled = document.getElementById('settingBannerEnabled');
+const settingBannerType = document.getElementById('settingBannerType');
+const settingBannerText = document.getElementById('settingBannerText');
+const settingBannerLink = document.getElementById('settingBannerLink');
+const settingSpotlightEnabled = document.getElementById('settingSpotlightEnabled');
+const settingSpotlightGameId = document.getElementById('settingSpotlightGameId');
+const settingHeroTitle = document.getElementById('settingHeroTitle');
+const settingHeroSubtitle = document.getElementById('settingHeroSubtitle');
+const settingMaintenanceMode = document.getElementById('settingMaintenanceMode');
+const settingMaintenanceMessage = document.getElementById('settingMaintenanceMessage');
+const settingCommentsEnabled = document.getElementById('settingCommentsEnabled');
+const settingSuggestionsEnabled = document.getElementById('settingSuggestionsEnabled');
+const settingReportsEnabled = document.getElementById('settingReportsEnabled');
+const settingGridColumns = document.getElementById('settingGridColumns');
+const settingDefaultSort = document.getElementById('settingDefaultSort');
+const settingBorderRadiusMode = document.getElementById('settingBorderRadiusMode');
 
 const customActiveBadge = document.getElementById('customActiveBadge');
 const pickBgMain = document.getElementById('pickBgMain');
@@ -57,6 +81,103 @@ function setStatus(el, msg, ok = true) {
     ? 'text-sm font-extrabold text-emerald-300'
     : 'text-sm font-extrabold text-red-300';
 }
+
+function syncSettingsForm(settings) {
+  const s = settings || getSiteSettings();
+  if (settingBannerEnabled) settingBannerEnabled.checked = Boolean(s.banner_enabled);
+  if (settingBannerType) settingBannerType.value = s.banner_type || 'info';
+  if (settingBannerText) settingBannerText.value = s.banner_text || '';
+  if (settingBannerLink) settingBannerLink.value = s.banner_link || '';
+  if (settingSpotlightEnabled) settingSpotlightEnabled.checked = Boolean(s.spotlight_enabled);
+  if (settingSpotlightGameId) settingSpotlightGameId.value = s.spotlight_game_id || 'auto';
+  if (settingHeroTitle) settingHeroTitle.value = s.hero_title || DEFAULT_SITE_SETTINGS.hero_title;
+  if (settingHeroSubtitle) settingHeroSubtitle.value = s.hero_subtitle || DEFAULT_SITE_SETTINGS.hero_subtitle;
+  if (settingMaintenanceMode) settingMaintenanceMode.checked = Boolean(s.maintenance_mode);
+  if (settingMaintenanceMessage) {
+    settingMaintenanceMessage.value = s.maintenance_message || DEFAULT_SITE_SETTINGS.maintenance_message;
+  }
+  if (settingCommentsEnabled) settingCommentsEnabled.checked = Boolean(s.comments_enabled);
+  if (settingSuggestionsEnabled) settingSuggestionsEnabled.checked = Boolean(s.suggestions_enabled);
+  if (settingReportsEnabled) settingReportsEnabled.checked = Boolean(s.reports_enabled);
+  if (settingGridColumns) settingGridColumns.value = String(s.grid_columns || 3);
+  if (settingDefaultSort) settingDefaultSort.value = s.default_sort || 'newest';
+  if (settingBorderRadiusMode) settingBorderRadiusMode.value = s.border_radius_mode || 'rounded';
+}
+
+function readSettingsForm() {
+  return {
+    banner_enabled: Boolean(settingBannerEnabled?.checked),
+    banner_type: settingBannerType?.value || 'info',
+    banner_text: shieldSanitizeText(settingBannerText?.value?.trim() || ''),
+    banner_link: settingBannerLink?.value?.trim() || '',
+    spotlight_enabled: Boolean(settingSpotlightEnabled?.checked),
+    spotlight_game_id: settingSpotlightGameId?.value || 'auto',
+    hero_title: shieldSanitizeText(settingHeroTitle?.value?.trim() || '') || DEFAULT_SITE_SETTINGS.hero_title,
+    hero_subtitle:
+      shieldSanitizeText(settingHeroSubtitle?.value?.trim() || '') || DEFAULT_SITE_SETTINGS.hero_subtitle,
+    maintenance_mode: Boolean(settingMaintenanceMode?.checked),
+    maintenance_message:
+      shieldSanitizeText(settingMaintenanceMessage?.value?.trim() || '') ||
+      DEFAULT_SITE_SETTINGS.maintenance_message,
+    comments_enabled: Boolean(settingCommentsEnabled?.checked),
+    suggestions_enabled: Boolean(settingSuggestionsEnabled?.checked),
+    reports_enabled: Boolean(settingReportsEnabled?.checked),
+    grid_columns: Number(settingGridColumns?.value) || 3,
+    default_sort: settingDefaultSort?.value || 'newest',
+    border_radius_mode: settingBorderRadiusMode?.value || 'rounded',
+  };
+}
+
+async function populateSpotlightGameOptions() {
+  if (!settingSpotlightGameId) return;
+  try {
+    const res = await fetch(`${BASE}data/games.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    const games = Array.isArray(data.games) ? data.games.filter((g) => !g.is_locked) : [];
+    const currentValue = settingSpotlightGameId.value || getSiteSettings().spotlight_game_id || 'auto';
+
+    settingSpotlightGameId.innerHTML = [
+      '<option value="auto">تلقائي (أحدث تعريب مكتمل 100%)</option>',
+      ...games.map(
+        (g) => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.title_en)} (${escapeHtml(g.status)})</option>`
+      ),
+    ].join('');
+
+    settingSpotlightGameId.value = currentValue;
+  } catch {
+    // Keep auto option only
+  }
+}
+
+saveSiteSettingsBtn?.addEventListener('click', async () => {
+  if (!isAdminUser(currentAdmin)) return;
+  saveSiteSettingsBtn.disabled = true;
+  setStatus(siteSettingsSaveStatus, 'جاري حفظ إعدادات الموقع...', true);
+  try {
+    const saved = await saveSiteSettings(readSettingsForm());
+    syncSettingsForm(saved);
+    setStatus(siteSettingsSaveStatus, '✓ تم حفظ وتطبيق جميع إعدادات الموقع للزوار فوراً!', true);
+  } catch (err) {
+    setStatus(siteSettingsSaveStatus, `تعذر الحفظ: ${err.message}`, false);
+  } finally {
+    saveSiteSettingsBtn.disabled = false;
+  }
+});
+
+resetSiteSettingsBtn?.addEventListener('click', async () => {
+  if (!isAdminUser(currentAdmin)) return;
+  resetSiteSettingsBtn.disabled = true;
+  try {
+    const saved = await saveSiteSettings({ ...DEFAULT_SITE_SETTINGS });
+    syncSettingsForm(saved);
+    setStatus(siteSettingsSaveStatus, '✓ تمت استعادة الإعدادات الافتراضية للموقع.', true);
+  } catch (err) {
+    setStatus(siteSettingsSaveStatus, `تعذر الاستعادة: ${err.message}`, false);
+  } finally {
+    resetSiteSettingsBtn.disabled = false;
+  }
+});
 
 function readCustomPickerValues() {
   return {
@@ -125,7 +246,7 @@ function renderThemesGrid() {
           </div>
           ${
             active
-              ? '<span class="px-2 py-0.5 rounded text-[11px] font-black bg-emerald-500 text-[#09090b] shrink-0">✅ نشط</span>'
+              ? '<span class="px-2 py-0.5 rounded text-[11px] font-black bg-emerald-500 text-[#08090d] shrink-0">✅ نشط</span>'
               : ''
           }
         </div>
@@ -443,10 +564,15 @@ async function init() {
   currentAdmin = user;
   root.classList.remove('hidden');
   void initShell();
-  await initSiteTheme((id, customColors) => {
+
+  await populateSpotlightGameOptions();
+  const settings = await initSiteTheme((id, customColors, nextSettings) => {
     renderThemesGrid();
     syncPickersFromTheme(id, customColors);
+    if (nextSettings) syncSettingsForm(nextSettings);
   });
+
+  syncSettingsForm(settings);
   renderThemesGrid();
   syncPickersFromTheme(getActiveThemeId(), getStoredCustomColors());
   await loadUpcomingGamesList();

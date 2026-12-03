@@ -1,6 +1,7 @@
 import '../styles/theme.css';
 import { escapeHtml, initFooter, initShell } from '../ui/shell.js';
 import { supabase } from '../core/supabase.js';
+import { getSiteSettings } from '../core/theme-engine.js';
 import { mountGameComments } from '../ui/comments.js';
 import {
   initShield,
@@ -419,6 +420,7 @@ function renderGamePage(game) {
 
   const commentsSlot = document.getElementById('gameCommentsSlot');
   if (commentsSlot) {
+    const siteSettings = getSiteSettings();
     if (isLocked) {
       commentsSlot.innerHTML = `
         <div class="surface-card rounded-2xl p-6 text-center space-y-2">
@@ -426,6 +428,16 @@ function renderGamePage(game) {
           <h3 class="text-lg font-black text-white">التعليقات والتقييم مغلقة</h3>
           <p class="text-sm sm:text-base font-bold text-slate-300">
             التعليقات والتقييم مغلقة لهذه اللعبة.
+          </p>
+        </div>
+      `;
+    } else if (!siteSettings.comments_enabled) {
+      commentsSlot.innerHTML = `
+        <div class="surface-card rounded-2xl p-6 text-center space-y-2">
+          <div class="text-2xl">💬</div>
+          <h3 class="text-lg font-black text-white">التعليقات والتقييم مغلقة مؤقتاً</h3>
+          <p class="text-sm sm:text-base font-bold text-slate-300">
+            تم إيقاف التعليقات والتقييمات مؤقتاً من إعدادات إدارة الموقع.
           </p>
         </div>
       `;

@@ -13,32 +13,213 @@
   <main id="siteSettingsRoot" class="hidden site-container py-6 space-y-6 flex-1">
     <section class="surface-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
       <div>
-        <h1 class="text-2xl sm:text-3xl font-black text-white">⚙️ إدارة الموقع والمظهر العام</h1>
-        <p class="text-sm sm:text-base text-slate-200 mt-1">
-          اختر أحد القوالب الـ 25 الداكنة الاحترافية أو خصّص الألوان يدوياً، وأدر قائمة ألعاب قريباً للتعريب.
+        <h1 class="text-2xl sm:text-3xl font-black text-white">⚙️ إدارة الموقع والتحكم الشامل</h1>
+        <p class="text-sm sm:text-base text-slate-300 mt-1">
+          تحكم بجميع إعدادات المنصة الفورية، الثيمات الـ 25، الألوان المخصصة، وألعاب قريباً للتعريب من لوحة واحدة.
         </p>
       </div>
-      <div class="flex items-center gap-3">
-        <span id="themeSaveStatus" class="text-sm font-extrabold text-emerald-300"></span>
-        <button id="resetDefaultThemeBtn" type="button" class="btn-ghost text-sm">↺ استعادة الافتراضي</button>
+      <div class="flex flex-wrap items-center gap-3">
+        <span id="siteSettingsSaveStatus" class="text-sm font-extrabold text-emerald-300"></span>
+        <button id="saveSiteSettingsBtn" type="button" class="btn-gold text-sm">💾 حفظ إعدادات الموقع</button>
+        <button id="resetSiteSettingsBtn" type="button" class="btn-ghost text-sm">↺ استعادة الإعدادات الافتراضية</button>
       </div>
     </section>
 
+    <!-- 6 Integrated Site Settings Groups -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- Group 1: Announcement Banner -->
+      <div class="surface-card rounded-2xl p-6 space-y-4">
+        <div class="flex items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
+          <div>
+            <h2 class="text-lg font-black text-white">1. 📢 الشريط الإعلاني العلوي</h2>
+            <p class="text-xs text-slate-400 font-bold mt-0.5">يظهر أعلى جميع صفحات الموقع عند تفعيله.</p>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer text-sm font-extrabold text-white">
+            <input id="settingBannerEnabled" type="checkbox" class="w-4 h-4 accent-[var(--accent-primary)] rounded cursor-pointer" />
+            <span>تفعيل</span>
+          </label>
+        </div>
+
+        <div class="space-y-3">
+          <div class="space-y-1.5">
+            <label for="settingBannerType" class="block text-xs font-extrabold text-slate-300">نوع التنبيه</label>
+            <select id="settingBannerType" class="ui-select text-sm">
+              <option value="info">معلومة (أزرق هادئ)</option>
+              <option value="success">إنجاز / إطلاق جديد (أخضر)</option>
+              <option value="warning">تنبيه مهم (كهرماني)</option>
+              <option value="urgent">عاجل (أحمر داكن)</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="settingBannerText" class="block text-xs font-extrabold text-slate-300">نص الإعلان</label>
+            <input id="settingBannerText" type="text" placeholder="مثال: تم إطلاق تعريب جديد بالكامل..." class="ui-input text-sm" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="settingBannerLink" class="block text-xs font-extrabold text-slate-300">رابط اختياري (https:// أو ./game.html?id=...)</label>
+            <input id="settingBannerLink" type="text" dir="ltr" placeholder="./game.html?id=cat-quest-ar" class="ui-input text-sm" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Group 2: Hero Spotlight & Home Titles -->
+      <div class="surface-card rounded-2xl p-6 space-y-4">
+        <div class="flex items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
+          <div>
+            <h2 class="text-lg font-black text-white">2. ✨ العرض المميز وعناوين الرئيسية</h2>
+            <p class="text-xs text-slate-400 font-bold mt-0.5">التحكم ببطاقة البانر المميز ونصوص الترحيب.</p>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer text-sm font-extrabold text-white">
+            <input id="settingSpotlightEnabled" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)] rounded cursor-pointer" />
+            <span>عرض البانر</span>
+          </label>
+        </div>
+
+        <div class="space-y-3">
+          <div class="space-y-1.5">
+            <label for="settingSpotlightGameId" class="block text-xs font-extrabold text-slate-300">المشروع المعروض في البانر المميز</label>
+            <select id="settingSpotlightGameId" class="ui-select text-sm">
+              <option value="auto">تلقائي (أحدث تعريب مكتمل 100%)</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="settingHeroTitle" class="block text-xs font-extrabold text-slate-300">عنوان المكتبة الرئيسي</label>
+            <input id="settingHeroTitle" type="text" value="مكتبة التعريبات العربية" class="ui-input text-sm" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="settingHeroSubtitle" class="block text-xs font-extrabold text-slate-300">الوصف الفرعي أسفل العنوان</label>
+            <input id="settingHeroSubtitle" type="text" value="تعريبات احترافية عالية الجودة للألعاب والبرامج بالذكاء الاصطناعي والهندسة العكسية" class="ui-input text-sm" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Group 3: Maintenance Mode -->
+      <div class="surface-card rounded-2xl p-6 space-y-4">
+        <div class="flex items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
+          <div>
+            <h2 class="text-lg font-black text-white">3. 🛠️ وضع الصيانة والتطوير</h2>
+            <p class="text-xs text-slate-400 font-bold mt-0.5">يحجب الموقع عن الزوار مؤقتاً مع إبقاء الوصول متاحاً للمدير.</p>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer text-sm font-extrabold text-amber-300">
+            <input id="settingMaintenanceMode" type="checkbox" class="w-4 h-4 accent-amber-500 rounded cursor-pointer" />
+            <span>تفعيل الصيانة</span>
+          </label>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="settingMaintenanceMessage" class="block text-xs font-extrabold text-slate-300">رسالة الصيانة للزوار</label>
+          <textarea
+            id="settingMaintenanceMessage"
+            rows="3"
+            class="ui-input text-sm resize-none"
+            placeholder="الموقع تحت الصيانة والتطوير حالياً، سنعود قريباً."
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Group 4: Feature Toggles -->
+      <div class="surface-card rounded-2xl p-6 space-y-4">
+        <div class="border-b border-white/[0.07] pb-3">
+          <h2 class="text-lg font-black text-white">4. 🎛️ التحكم بالميزات التفاعلية</h2>
+          <p class="text-xs text-slate-400 font-bold mt-0.5">تفعيل أو إيقاف التعليقات والاقتراحات والبلاغات الجديدة فوراً.</p>
+        </div>
+
+        <div class="space-y-3">
+          <label class="theme-elevated rounded-xl p-3.5 flex items-center justify-between gap-3 cursor-pointer">
+            <div>
+              <span class="block text-sm font-black text-white">💬 التعليقات والتقييمات</span>
+              <span class="block text-xs font-bold text-slate-400">السماح بالتعليق والتقييم داخل صفحات الألعاب.</span>
+            </div>
+            <input id="settingCommentsEnabled" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)] rounded cursor-pointer shrink-0" />
+          </label>
+
+          <label class="theme-elevated rounded-xl p-3.5 flex items-center justify-between gap-3 cursor-pointer">
+            <div>
+              <span class="block text-sm font-black text-white">💡 اقتراح مشاريع جديدة</span>
+              <span class="block text-xs font-bold text-slate-400">السماح بإرسال اقتراحات جديدة في صفحة الاقتراحات.</span>
+            </div>
+            <input id="settingSuggestionsEnabled" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)] rounded cursor-pointer shrink-0" />
+          </label>
+
+          <label class="theme-elevated rounded-xl p-3.5 flex items-center justify-between gap-3 cursor-pointer">
+            <div>
+              <span class="block text-sm font-black text-white">🛠️ فتح بلاغات جديدة</span>
+              <span class="block text-xs font-bold text-slate-400">السماح بإرسال بلاغات جديدة في صفحة البلاغات.</span>
+            </div>
+            <input id="settingReportsEnabled" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)] rounded cursor-pointer shrink-0" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Group 5: Grid Layout & Default Sort -->
+      <div class="surface-card rounded-2xl p-6 space-y-4">
+        <div class="border-b border-white/[0.07] pb-3">
+          <h2 class="text-lg font-black text-white">5. 📐 تخطيط الشبكة والفرز الافتراضي</h2>
+          <p class="text-xs text-slate-400 font-bold mt-0.5">تحديد عدد الأعمدة وطريقة ترتيب البطاقات في الصفحة الرئيسية.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label for="settingGridColumns" class="block text-xs font-extrabold text-slate-300">عدد الأعمدة (سطح المكتب)</label>
+            <select id="settingGridColumns" class="ui-select text-sm">
+              <option value="2">عمودان (2 أعمدة واسعة)</option>
+              <option value="3" selected>3 أعمدة (الافتراضي المتوازن)</option>
+              <option value="4">4 أعمدة (كثافة عالية)</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="settingDefaultSort" class="block text-xs font-extrabold text-slate-300">الترتيب الافتراضي للمكتبة</label>
+            <select id="settingDefaultSort" class="ui-select text-sm">
+              <option value="newest" selected>الأحدث تحديثاً أولاً</option>
+              <option value="progress">الأعلى إنجازاً أولاً</option>
+              <option value="alphabetical">أبجدياً (A → Z)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group 6: Border Radius Mode -->
+      <div class="surface-card rounded-2xl p-6 space-y-4">
+        <div class="border-b border-white/[0.07] pb-3">
+          <h2 class="text-lg font-black text-white">6. 🧱 نمط استدارة الزوايا والهوية</h2>
+          <p class="text-xs text-slate-400 font-bold mt-0.5">التحكم بشكل حواف البطاقات والأزرار في جميع صفحات الموقع.</p>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="settingBorderRadiusMode" class="block text-xs font-extrabold text-slate-300">نمط الحواف (Border Radius)</label>
+          <select id="settingBorderRadiusMode" class="ui-select text-sm">
+            <option value="rounded" selected>دائري متوازن (Rounded — الافتراضي)</option>
+            <option value="sharp">حاد هندسي (Sharp Edges)</option>
+            <option value="pill">انسيابي ناعم (Pill &amp; Soft)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Themes Picker (25 Dark Themes) -->
     <section class="surface-card rounded-2xl p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-        <h2 class="text-xl font-black text-white">🎨 القوالب الداكنة الفاخرة (25 ثيماً)</h2>
-        <span class="text-xs font-bold text-slate-300">انقر على أي قالب لتفعيله وحفظه للجميع فوراً</span>
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] pb-3">
+        <h2 class="text-xl font-black text-white">🎨 القوالب الداكنة الفاخرة</h2>
+        <div class="flex items-center gap-3">
+          <span id="themeSaveStatus" class="text-sm font-extrabold text-emerald-300"></span>
+          <button id="resetDefaultThemeBtn" type="button" class="btn-ghost text-xs">↺ استعادة ثيم الفحم الياقوتي</button>
+        </div>
       </div>
       <div id="themesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5"></div>
     </section>
 
+    <!-- Custom Color Picker -->
     <section class="surface-card rounded-2xl p-6 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
         <div>
-          <h2 class="text-xl font-black text-white">🎛️ تخصيص الألوان يدوياً</h2>
+          <h2 class="text-xl font-black text-white">🖌️ تخصيص الألوان يدوياً</h2>
           <p class="text-sm text-slate-300 mt-0.5">جرّب الألوان مباشرة ثم احفظها في قاعدة البيانات لتطبيقها على كامل الموقع.</p>
         </div>
-        <span id="customActiveBadge" class="hidden px-3 py-1 rounded-full text-xs font-black bg-emerald-500 text-[#09090b]">
+        <span id="customActiveBadge" class="hidden px-3 py-1 rounded-full text-xs font-black bg-emerald-500 text-[#08090d]">
           ✅ التخصيص اليدوي نشط حالياً
         </span>
       </div>
@@ -47,32 +228,32 @@
         <label class="theme-elevated rounded-xl p-4 flex flex-col gap-2.5">
           <span class="text-sm font-extrabold text-white">1. لون الخلفية الرئيسية</span>
           <div class="flex items-center gap-3">
-            <input id="pickBgMain" type="color" value="#09090b" class="w-12 h-10 rounded-lg bg-transparent border border-white/20 cursor-pointer shrink-0" />
-            <input id="hexBgMain" type="text" dir="ltr" value="#09090b" class="ui-input text-sm font-mono" maxlength="7" />
+            <input id="pickBgMain" type="color" value="#08090d" class="w-12 h-10 rounded-lg bg-transparent border border-white/20 cursor-pointer shrink-0" />
+            <input id="hexBgMain" type="text" dir="ltr" value="#08090d" class="ui-input text-sm font-mono" maxlength="7" />
           </div>
         </label>
 
         <label class="theme-elevated rounded-xl p-4 flex flex-col gap-2.5">
           <span class="text-sm font-extrabold text-white">2. لون البطاقات والأسطح</span>
           <div class="flex items-center gap-3">
-            <input id="pickBgCard" type="color" value="#121215" class="w-12 h-10 rounded-lg bg-transparent border border-white/20 cursor-pointer shrink-0" />
-            <input id="hexBgCard" type="text" dir="ltr" value="#121215" class="ui-input text-sm font-mono" maxlength="7" />
+            <input id="pickBgCard" type="color" value="#10121a" class="w-12 h-10 rounded-lg bg-transparent border border-white/20 cursor-pointer shrink-0" />
+            <input id="hexBgCard" type="text" dir="ltr" value="#10121a" class="ui-input text-sm font-mono" maxlength="7" />
           </div>
         </label>
 
         <label class="theme-elevated rounded-xl p-4 flex flex-col gap-2.5">
           <span class="text-sm font-extrabold text-white">3. لون التمييز الأساسي</span>
           <div class="flex items-center gap-3">
-            <input id="pickAccentPrimary" type="color" value="#eab308" class="w-12 h-10 rounded-lg bg-transparent border border-white/20 cursor-pointer shrink-0" />
-            <input id="hexAccentPrimary" type="text" dir="ltr" value="#eab308" class="ui-input text-sm font-mono" maxlength="7" />
+            <input id="pickAccentPrimary" type="color" value="#3b82f6" class="w-12 h-10 rounded-lg bg-transparent border border-white/20 cursor-pointer shrink-0" />
+            <input id="hexAccentPrimary" type="text" dir="ltr" value="#3b82f6" class="ui-input text-sm font-mono" maxlength="7" />
           </div>
         </label>
 
         <label class="theme-elevated rounded-xl p-4 flex flex-col gap-2.5">
           <span class="text-sm font-extrabold text-white">4. لون التمييز الثانوي</span>
           <div class="flex items-center gap-3">
-            <input id="pickAccentSecondary" type="color" value="#fde047" class="w-12 h-10 rounded-lg bg-transparent border border-white/20 cursor-pointer shrink-0" />
-            <input id="hexAccentSecondary" type="text" dir="ltr" value="#fde047" class="ui-input text-sm font-mono" maxlength="7" />
+            <input id="pickAccentSecondary" type="color" value="#60a5fa" class="w-12 h-10 rounded-lg bg-transparent border border-white/20 cursor-pointer shrink-0" />
+            <input id="hexAccentSecondary" type="text" dir="ltr" value="#60a5fa" class="ui-input text-sm font-mono" maxlength="7" />
           </div>
         </label>
       </div>
@@ -86,8 +267,9 @@
       </div>
     </section>
 
+    <!-- Upcoming Games Manager -->
     <section class="surface-card rounded-2xl p-6 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
         <div>
           <h2 class="text-xl font-black text-white">⏳ إدارة ألعاب قريباً للتعريب</h2>
           <p class="text-sm text-slate-300 mt-0.5">
@@ -167,7 +349,7 @@
         </div>
       </div>
 
-      <div class="space-y-3 pt-2 border-t border-white/10">
+      <div class="space-y-3 pt-2 border-t border-white/[0.07]">
         <h3 class="text-base font-black text-white">📋 الألعاب القادمة المسجلة حالياً</h3>
         <div id="upcomingGamesList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="theme-elevated rounded-xl p-4 text-sm font-bold text-slate-300">جاري تحميل القائمة...</div>

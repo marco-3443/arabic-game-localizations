@@ -1,11 +1,14 @@
 import '../styles/theme.css';
 import { escapeHtml, initFooter, initShell } from '../ui/shell.js';
 import { supabase } from '../core/supabase.js';
+import { getSiteSettings } from '../core/theme-engine.js';
 import { verifyGamesJsonOrBlock } from '../security/shield.js';
 
 const BASE = import.meta.env.BASE_URL;
 const CACHE_BUSTER = Date.now();
 
+const heroTitleEl = document.getElementById('heroTitle');
+const heroSubtitleEl = document.getElementById('heroSubtitle');
 const heroSpotlight = document.getElementById('heroSpotlight');
 const gamesGrid = document.getElementById('gamesGrid');
 const searchInput = document.getElementById('searchInput');
@@ -16,6 +19,7 @@ const statCompleted = document.getElementById('statCompleted');
 const statInProgress = document.getElementById('statInProgress');
 const statUpcoming = document.getElementById('statUpcoming');
 
+let publishedGames = [];
 let allGames = [];
 let activeFilter = 'all';
 let activeTypeFilter = 'all';
@@ -36,19 +40,53 @@ function updateStats(games) {
   }
 }
 
-function renderHeroSpotlight(publishedGames) {
+function applyGridColumns(cols) {
+  if (!gamesGrid) return;
+  const colClass =
+    cols === 2
+      ? 'grid grid-cols-1 md:grid-cols-2 gap-5 pb-4'
+      : cols === 4
+        ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 pb-4'
+        : 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 pb-4';
+  gamesGrid.className = colClass;
+}
+
+function applyHeroTexts(settings) {
+  if (heroTitleEl && settings.hero_title) {
+    heroTitleEl.textContent = settings.hero_title;
+  }
+  if (heroSubtitleEl && settings.hero_subtitle) {
+    heroSubtitleEl.textContent = settings.hero_subtitle;
+  }
+}
+
+function renderHeroSpotlight(games, settings) {
   if (!heroSpotlight) return;
-  const completed = publishedGames.filter(
-    (g) => !g.is_locked && (g.status === 'مكتمل' || Number(g.progress) === 100)
-  );
-  if (completed.length === 0) {
+  if (!settings.spotlight_enabled) {
     heroSpotlight.classList.add('hidden');
     return;
   }
 
-  const featured = [...completed].sort((a, b) =>
-    String(b.updated_at || '').localeCompare(String(a.updated_at || ''))
-  )[0];
+  let featured = null;
+  if (settings.spotlight_game_id && settings.spotlight_game_id !== 'auto') {
+    featured = games.find((g) => g.id === settings.spotlight_game_id && !g.is_locked) || null;
+  }
+
+  if (!featured) {
+    const completed = games.filter(
+      (g) => !g.is_locked && (g.status === 'مكتمل' || Number(g.progress) === 100)
+    );
+    if (completed.length > 0) {
+      featured = [...completed].sort((a, b) =>
+        String(b.updated_at || '').localeCompare(String(a.updated_at || ''))
+      )[0];
+    }
+  }
+
+  if (!featured) {
+    heroSpotlight.classList.add('hidden');
+    return;
+  }
 
   const gameHref = `${BASE}game.html?id=${encodeURIComponent(featured.id)}`;
   const workDurationLabel = featured.workDuration
@@ -58,6 +96,7 @@ function renderHeroSpotlight(publishedGames) {
       : '';
   const summaryParts = [featured.version, featured.file_size, featured.engine].filter(Boolean);
   if (workDurationLabel) summaryParts.push(`مدة العمل: ${workDurationLabel}`);
+  const pct = Number(featured.progress) || 100;
 
   heroSpotlight.classList.remove('hidden');
   heroSpotlight.innerHTML = `
@@ -74,10 +113,10 @@ function renderHeroSpotlight(publishedGames) {
         <div class="space-y-3">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-3 py-1 rounded-lg text-xs font-black bg-[var(--accent-primary)]/15 text-[var(--accent-secondary)] border border-[var(--border-accent)]">
-              ✨ أحدث تعريب مكتمل
+              ✨ عرض مميز
             </span>
             <span class="px-3 py-1 rounded-lg text-xs font-black bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-              مكتمل 100%
+              ${escapeHtml(featured.status || 'مكتمل')} ${pct}%
             </span>
             <span class="text-xs font-bold text-slate-400 mr-auto">${escapeHtml(featured.updated_at || '')}</span>
           </div>
@@ -94,10 +133,10 @@ function renderHeroSpotlight(publishedGames) {
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold">
               <span class="text-slate-300">${escapeHtml(featured.stage_note || 'جاهز للتحميل والتثبيت')}</span>
-              <span class="text-emerald-300 font-black">100%</span>
+              <span class="text-emerald-300 font-black">${pct}%</span>
             </div>
             <div class="h-2 rounded-full bg-[#08090d] overflow-hidden border border-white/[0.07]">
-              <div class="h-full rounded-full theme-progress-fill" style="width: 100%"></div>
+              <div class="h-full rounded-full theme-progress-fill" style="width: ${pct}%"></div>
             </div>
           </div>
 
@@ -116,18 +155,35 @@ function renderHeroSpotlight(publishedGames) {
   `;
 }
 
+function sortGames(list, sortMode) {
+  const copy = [...list];
+  if (sortMode === 'alphabetical') {
+    return copy.sort((a, b) => String(a.title_en || '').localeCompare(String(b.title_en || '')));
+  }
+  if (sortMode === 'progress') {
+    return copy.sort((a, b) => (Number(b.progress) || 0) - (Number(a.progress) || 0));
+  }
+  return copy.sort((a, b) => String(b.updated_at || '').localeCompare(String(a.updated_at || '')));
+}
+
 function renderGames() {
+  const settings = getSiteSettings();
+  applyGridColumns(settings.grid_columns);
+
   const q = searchQuery.trim().toLowerCase();
-  const filtered = allGames.filter((g) => {
-    const projectType = g.type === 'برنامج' || g.type === 'أداة تعديل' ? 'برنامج' : 'لعبة';
-    if (activeTypeFilter !== 'all' && projectType !== activeTypeFilter) return false;
-    if (activeFilter !== 'all' && g.status !== activeFilter) return false;
-    if (!q) return true;
-    return [g.title_en, g.engine, g.genre, projectType, g.release_tag, g.id]
-      .join(' ')
-      .toLowerCase()
-      .includes(q);
-  });
+  const filtered = sortGames(
+    allGames.filter((g) => {
+      const projectType = g.type === 'برنامج' || g.type === 'أداة تعديل' ? 'برنامج' : 'لعبة';
+      if (activeTypeFilter !== 'all' && projectType !== activeTypeFilter) return false;
+      if (activeFilter !== 'all' && g.status !== activeFilter) return false;
+      if (!q) return true;
+      return [g.title_en, g.engine, g.genre, projectType, g.release_tag, g.id]
+        .join(' ')
+        .toLowerCase()
+        .includes(q);
+    }),
+    settings.default_sort
+  );
 
   if (filtered.length === 0) {
     gamesGrid.innerHTML =
@@ -299,6 +355,14 @@ function renderGames() {
 async function init() {
   void initShell();
   initFooter();
+  applyHeroTexts(getSiteSettings());
+
+  window.addEventListener('agl:settings-updated', (e) => {
+    const s = e?.detail || getSiteSettings();
+    applyHeroTexts(s);
+    renderHeroSpotlight(publishedGames, s);
+    renderGames();
+  });
 
   searchInput.addEventListener('input', (e) => {
     searchQuery = e.target.value || '';
@@ -328,7 +392,7 @@ async function init() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const rawText = await res.text();
     const data = await verifyGamesJsonOrBlock(rawText);
-    const publishedGames = Array.isArray(data.games) ? data.games : [];
+    publishedGames = Array.isArray(data.games) ? data.games : [];
 
     let upcomingList = [];
     try {
@@ -357,8 +421,10 @@ async function init() {
     }
 
     allGames = [...publishedGames, ...upcomingList];
+    const currentSettings = getSiteSettings();
     updateStats(allGames);
-    renderHeroSpotlight(publishedGames);
+    applyHeroTexts(currentSettings);
+    renderHeroSpotlight(publishedGames, currentSettings);
     renderGames();
   } catch (err) {
     gamesGrid.innerHTML = `<div class="col-span-full text-center py-12 surface-card rounded-2xl text-red-300 font-bold">تعذر تحميل بيانات الألعاب: ${escapeHtml(err.message)}</div>`;

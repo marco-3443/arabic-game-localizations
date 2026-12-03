@@ -17,6 +17,28 @@
   --glow-shadow: rgba(59, 130, 246, 0.12);
 }
 
+html[data-radius-mode='sharp'] .surface-card,
+html[data-radius-mode='sharp'] .surface-card-hover,
+html[data-radius-mode='sharp'] .theme-elevated,
+html[data-radius-mode='sharp'] .btn-gold,
+html[data-radius-mode='sharp'] .btn-sky,
+html[data-radius-mode='sharp'] .btn-ghost,
+html[data-radius-mode='sharp'] .ui-input,
+html[data-radius-mode='sharp'] .ui-select {
+  border-radius: 0.35rem !important;
+}
+
+html[data-radius-mode='pill'] .surface-card,
+html[data-radius-mode='pill'] .surface-card-hover {
+  border-radius: 1.5rem !important;
+}
+
+html[data-radius-mode='pill'] .btn-gold,
+html[data-radius-mode='pill'] .btn-sky,
+html[data-radius-mode='pill'] .btn-ghost {
+  border-radius: 9999px !important;
+}
+
 @layer base {
   html {
     font-size: clamp(15px, 0.72vw + 5px, 18px);

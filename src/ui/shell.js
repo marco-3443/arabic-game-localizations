@@ -1,5 +1,5 @@
 import { isAdminUser, supabase } from '../core/supabase.js';
-import { initSiteTheme } from '../core/theme-engine.js';
+import { getSiteSettings, initSiteTheme } from '../core/theme-engine.js';
 import { renderBrandLogo } from './brand-logo.js';
 
 const BASE = import.meta.env.BASE_URL;
@@ -11,6 +11,114 @@ export function escapeHtml(value) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+function sanitizeBannerHref(url) {
+  const raw = String(url || '').trim();
+  if (!raw) return '';
+  if (/^https?:\/\//i.test(raw) || raw.startsWith('/') || raw.startsWith('./')) {
+    return raw;
+  }
+  return '';
+}
+
+function applyAnnouncementBanner(settings, isAdmin) {
+  const existing = document.getElementById('siteAnnouncementBanner');
+  if (existing) existing.remove();
+
+  const mainEl = document.querySelector('main');
+  if (!mainEl) return;
+
+  const showMaintAdminNotice = settings.maintenance_mode && isAdmin;
+  const showAnnouncement = settings.banner_enabled && String(settings.banner_text || '').trim().length > 0;
+
+  if (!showMaintAdminNotice && !showAnnouncement) return;
+
+  const typeStyles = {
+    info: 'bg-[var(--accent-primary)]/15 border-[var(--border-accent)] text-slate-100',
+    success: 'bg-emerald-500/15 border-emerald-500/35 text-emerald-100',
+    warning: 'bg-amber-500/15 border-amber-500/35 text-amber-100',
+    urgent: 'bg-rose-500/15 border-rose-500/40 text-rose-100',
+  };
+  const typeIcons = {
+    info: '📢',
+    success: '✅',
+    warning: '⚠️',
+    urgent: '🚨',
+  };
+
+  const container = document.createElement('div');
+  container.id = 'siteAnnouncementBanner';
+  container.className = 'site-container pt-4 space-y-2';
+
+  let html = '';
+  if (showMaintAdminNotice) {
+    html += `
+      <div class="rounded-xl px-4 py-2.5 border border-amber-500/40 bg-amber-500/15 text-amber-100 text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-between gap-2">
+        <span>🛠️ وضع الصيانة مُفعّل حالياً للزوار (أنت تتصفح بصلاحية المدير).</span>
+        <a href="${BASE}site-settings.html" class="underline hover:text-white">إدارة الإعدادات ←</a>
+      </div>
+    `;
+  }
+
+  if (showAnnouncement) {
+    const cls = typeStyles[settings.banner_type] || typeStyles.info;
+    const icon = typeIcons[settings.banner_type] || '📢';
+    const safeHref = sanitizeBannerHref(settings.banner_link);
+    html += `
+      <div class="rounded-xl px-4 py-3 border ${cls} text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span aria-hidden="true">${icon}</span>
+          <span>${escapeHtml(settings.banner_text)}</span>
+        </div>
+        ${
+          safeHref
+            ? `<a href="${escapeHtml(safeHref)}" class="px-3 py-1 rounded-lg bg-black/25 hover:bg-black/40 border border-white/15 text-xs font-black shrink-0 transition">التفاصيل ←</a>`
+            : ''
+        }
+      </div>
+    `;
+  }
+
+  container.innerHTML = html;
+  mainEl.parentNode.insertBefore(container, mainEl);
+}
+
+function applyMaintenanceGate(settings, isAdmin) {
+  const existing = document.getElementById('siteMaintenanceOverlay');
+  const isAuthPage = window.location.pathname.endsWith('/auth.html');
+  const shouldBlock = settings.maintenance_mode && !isAdmin && !isAuthPage;
+
+  if (!shouldBlock) {
+    if (existing) existing.remove();
+    return;
+  }
+
+  if (existing) {
+    const msgEl = existing.querySelector('[data-maint-msg]');
+    if (msgEl) msgEl.textContent = settings.maintenance_message;
+    return;
+  }
+
+  const overlay = document.createElement('div');
+  overlay.id = 'siteMaintenanceOverlay';
+  overlay.setAttribute('dir', 'rtl');
+  overlay.className = 'fixed inset-0 z-[90] bg-[#08090d]/98 backdrop-blur-md flex items-center justify-center p-5';
+  overlay.innerHTML = `
+    <div class="max-w-lg w-full surface-card rounded-2xl p-7 text-center space-y-4 border-[var(--border-accent)]">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-[var(--accent-primary)]/15 border border-[var(--border-accent)] grid place-items-center text-3xl">
+        🛠️
+      </div>
+      <h1 class="text-2xl font-black text-white">الموقع تحت الصيانة والتطوير</h1>
+      <p data-maint-msg class="text-sm sm:text-base text-slate-300 font-bold leading-relaxed">
+        ${escapeHtml(settings.maintenance_message)}
+      </p>
+      <div class="pt-2">
+        <a href="${BASE}auth.html" class="btn-ghost text-xs">تسجيل دخول الإدارة</a>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
 }
 
 async function countOpenTickets(user, admin) {
@@ -67,9 +175,7 @@ export function initFooter(footerId = 'siteFooter') {
 }
 
 export async function initShell(headerId = 'siteHeader') {
-  void initSiteTheme();
   document.body.classList.add('has-sidebar');
-
   const header = document.getElementById(headerId);
   if (!header) return null;
 
@@ -84,6 +190,8 @@ export async function initShell(headerId = 'siteHeader') {
   const isAdminPage = currentPath.endsWith('/admin.html');
   const isSiteSettingsPage = currentPath.endsWith('/site-settings.html');
 
+  let latestUser = null;
+
   const navLink = (href, icon, label, active, badgeCount = 0) => `
     <a href="${href}" class="sidebar-nav-link ${active ? 'active' : ''}">
       <span class="text-base shrink-0" aria-hidden="true">${icon}</span>
@@ -96,7 +204,22 @@ export async function initShell(headerId = 'siteHeader') {
     </a>
   `;
 
+  const applySettingsUi = (settings) => {
+    const admin = isAdminUser(latestUser);
+    applyAnnouncementBanner(settings, admin);
+    applyMaintenanceGate(settings, admin);
+  };
+
+  window.addEventListener('agl:settings-updated', (e) => {
+    if (e?.detail) applySettingsUi(e.detail);
+  });
+
+  void initSiteTheme((_id, _custom, settings) => {
+    if (settings) applySettingsUi(settings);
+  });
+
   const render = async (user) => {
+    latestUser = user;
     const admin = isAdminUser(user);
     const ticketCount = user ? await countOpenTickets(user, admin) : 0;
 
@@ -185,7 +308,6 @@ export async function initShell(headerId = 'siteHeader') {
     `;
 
     header.innerHTML = `
-      <!-- Mobile Compact Top Bar (< lg) -->
       <div class="lg:hidden sticky top-0 z-30 border-b border-white/[0.07] bg-[var(--bg-card)]/95 backdrop-blur-md px-4 py-3 flex items-center justify-between gap-3">
         ${renderBrandLogo({ href: BASE, compact: true })}
         <button id="navMobileToggle" type="button" aria-label="فتح القائمة" class="btn-ghost px-3.5 py-2 text-sm">
@@ -194,10 +316,8 @@ export async function initShell(headerId = 'siteHeader') {
         </button>
       </div>
 
-      <!-- Mobile Backdrop -->
       <div id="sidebarBackdrop" class="hidden fixed inset-0 z-40 bg-black/65 backdrop-blur-sm lg:hidden"></div>
 
-      <!-- Fixed Right Sidebar (Desktop w-64 + Mobile Slide-Over Drawer) -->
       <aside
         id="siteSidebar"
         class="fixed top-0 bottom-0 right-0 z-50 w-72 lg:w-64 bg-[var(--bg-card)] border-l border-white/[0.07] flex flex-col translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out"
@@ -231,6 +351,8 @@ export async function initShell(headerId = 'siteHeader') {
         window.location.reload();
       });
     });
+
+    applySettingsUi(getSiteSettings());
   };
 
   const { data } = await supabase.auth.getSession();
