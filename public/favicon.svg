@@ -1,23 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260" fill="none">
   <defs>
-    <linearGradient id="aglFavGold" x1="18" y1="12" x2="110" y2="116" gradientUnits="userSpaceOnUse">
+    <linearGradient id="aglFavGold" x1="28" y1="18" x2="212" y2="242" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#fbbf24" />
-      <stop offset="52%" stop-color="#eab308" />
+      <stop offset="55%" stop-color="#eab308" />
       <stop offset="100%" stop-color="#d97706" />
     </linearGradient>
-    <linearGradient id="aglFavMetal" x1="64" y1="6" x2="64" y2="122" gradientUnits="userSpaceOnUse">
+    <linearGradient id="aglFavMetal" x1="120" y1="10" x2="120" y2="250" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#1b1c22" />
-      <stop offset="100%" stop-color="#0b0c10" />
+      <stop offset="100%" stop-color="#09090b" />
     </linearGradient>
   </defs>
-  <path d="M64 8L112 25V62C112 91.5 91.2 111.6 64 120C36.8 111.6 16 91.5 16 62V25L64 8Z" fill="url(#aglFavMetal)" stroke="#2e313d" stroke-width="3" />
-  <path d="M64 15L105 29.5V61.5C105 86.5 87.2 104 64 112C40.8 104 23 86.5 23 61.5V29.5L64 15Z" fill="none" stroke="url(#aglFavGold)" stroke-width="2.5" />
-  <path d="M36 53H43V46H51V53H58V61H51V68H43V61H36V53Z" fill="url(#aglFavGold)" />
-  <path d="M84 44L89 49L84 54L79 49Z" fill="url(#aglFavGold)" />
-  <path d="M93 53L98 58L93 63L88 58Z" fill="url(#aglFavGold)" />
-  <path d="M84 62L89 67L84 72L79 67Z" fill="url(#aglFavGold)" />
-  <path d="M75 53L80 58L75 63L70 58Z" fill="url(#aglFavGold)" />
-  <path d="M37 83H91V89H72V97H65V89H53V97H46V89H37V83Z" fill="#f8fafc" />
-  <rect x="46" y="75" width="5" height="5" rx="1" fill="url(#aglFavGold)" />
-  <rect x="54" y="75" width="5" height="5" rx="1" fill="url(#aglFavGold)" />
+
+  <path
+    d="M120 12L216 44V128C216 186 175 227 120 246C65 227 24 186 24 128V44L120 12Z"
+    fill="url(#aglFavMetal)"
+    stroke="#2e313d"
+    stroke-width="5"
+  />
+  <path
+    d="M120 24L204 52V127C204 178 168 214 120 232C72 214 36 178 36 127V52L120 24Z"
+    fill="none"
+    stroke="url(#aglFavGold)"
+    stroke-width="3"
+    stroke-opacity="0.82"
+  />
+
+  <path d="M62 84H75V71H89V84H102V98H89V111H75V98H62V84Z" fill="url(#aglFavGold)" />
+  <path d="M156 68L165 77L156 86L147 77Z" fill="url(#aglFavGold)" />
+  <path d="M172 84L181 93L172 102L163 93Z" fill="url(#aglFavGold)" />
+  <path d="M156 100L165 109L156 118L147 109Z" fill="url(#aglFavGold)" />
+  <path d="M140 84L149 93L140 102L131 93Z" fill="url(#aglFavGold)" />
+
+  <path d="M176 152V172H118V192H106" stroke="#ffffff" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter" />
+  <path d="M152 172V158H136V172" stroke="#ffffff" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter" />
+  <path d="M96 154V172H56V154" stroke="#ffffff" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter" />
+
+  <rect x="169" y="136" width="6" height="6" fill="#f59e0b" />
+  <rect x="177" y="136" width="6" height="6" fill="#f59e0b" />
+  <rect x="89" y="182" width="6" height="6" fill="#f59e0b" />
+  <rect x="97" y="182" width="6" height="6" fill="#f59e0b" />
+  <rect x="73" y="182" width="6" height="6" fill="#f59e0b" />
 </svg>
