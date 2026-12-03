@@ -9,6 +9,13 @@ const CACHE_BUSTER = Date.now();
 
 const heroTitleEl = document.getElementById('heroTitle');
 const heroSubtitleEl = document.getElementById('heroSubtitle');
+const statsBarEl = document.getElementById('statsBar');
+const gamesCatalogEl = document.getElementById('gamesCatalog');
+const searchBarWrapper = document.getElementById('searchBarWrapper');
+const filtersRow = document.getElementById('filtersRow');
+const typeFilterWrapper = document.getElementById('typeFilterWrapper');
+const filterDivider = document.getElementById('filterDivider');
+const statusFilterWrapper = document.getElementById('statusFilterWrapper');
 const heroSpotlight = document.getElementById('heroSpotlight');
 const gamesGrid = document.getElementById('gamesGrid');
 const searchInput = document.getElementById('searchInput');
@@ -51,13 +58,23 @@ function applyGridColumns(cols) {
   gamesGrid.className = colClass;
 }
 
-function applyHeroTexts(settings) {
+function applyHomeVisibilityAndTexts(settings) {
   if (heroTitleEl && settings.hero_title) {
     heroTitleEl.textContent = settings.hero_title;
   }
   if (heroSubtitleEl && settings.hero_subtitle) {
     heroSubtitleEl.textContent = settings.hero_subtitle;
   }
+  statsBarEl?.classList.toggle('hidden', !settings.show_stats_bar);
+  searchBarWrapper?.classList.toggle('hidden', !settings.show_search_bar);
+  typeFilterWrapper?.classList.toggle('hidden', !settings.show_type_filters);
+  statusFilterWrapper?.classList.toggle('hidden', !settings.show_status_filters);
+  filterDivider?.classList.toggle('hidden', !(settings.show_type_filters && settings.show_status_filters));
+  filtersRow?.classList.toggle('hidden', !(settings.show_type_filters || settings.show_status_filters));
+  gamesCatalogEl?.classList.toggle(
+    'hidden',
+    !(settings.show_search_bar || settings.show_type_filters || settings.show_status_filters)
+  );
 }
 
 function renderHeroSpotlight(games, settings) {
@@ -94,9 +111,20 @@ function renderHeroSpotlight(games, settings) {
     : Number(featured.workHours) > 0
       ? `${Number(featured.workHours)} ساعة`
       : '';
-  const summaryParts = [featured.version, featured.file_size, featured.engine].filter(Boolean);
-  if (workDurationLabel) summaryParts.push(`مدة العمل: ${workDurationLabel}`);
+  const summaryParts = [
+    settings.card_show_version ? featured.version : '',
+    settings.card_show_size ? featured.file_size : '',
+    settings.card_show_engine ? featured.engine : '',
+  ].filter(Boolean);
+  if (settings.card_show_work_hours && workDurationLabel) {
+    summaryParts.push(`مدة العمل: ${workDurationLabel}`);
+  }
   const pct = Number(featured.progress) || 100;
+  const noteText =
+    String(settings.spotlight_custom_note || '').trim() ||
+    featured.description ||
+    featured.stage_note ||
+    'تعريب عربي احترافي متكامل جاهز للتحميل والتثبيت.';
 
   heroSpotlight.classList.remove('hidden');
   heroSpotlight.innerHTML = `
@@ -113,18 +141,22 @@ function renderHeroSpotlight(games, settings) {
         <div class="space-y-3">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-3 py-1 rounded-lg text-xs font-black bg-[var(--accent-primary)]/15 text-[var(--accent-secondary)] border border-[var(--border-accent)]">
-              ✨ عرض مميز
+              ✨ ${escapeHtml(settings.spotlight_badge_text || 'إصدار مميز')}
             </span>
             <span class="px-3 py-1 rounded-lg text-xs font-black bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
               ${escapeHtml(featured.status || 'مكتمل')} ${pct}%
             </span>
-            <span class="text-xs font-bold text-slate-400 mr-auto">${escapeHtml(featured.updated_at || '')}</span>
+            ${
+              settings.card_show_date
+                ? `<span class="text-xs font-bold text-slate-400 mr-auto">${escapeHtml(featured.updated_at || '')}</span>`
+                : ''
+            }
           </div>
 
           <div>
             <h2 dir="ltr" class="text-2xl sm:text-3xl font-black text-white text-start">${escapeHtml(featured.title_en)}</h2>
             <p class="text-sm sm:text-base text-slate-300 font-bold mt-2 leading-relaxed">
-              ${escapeHtml(featured.description || featured.stage_note || 'تعريب عربي احترافي متكامل جاهز للتحميل والتثبيت.')}
+              ${escapeHtml(noteText)}
             </p>
           </div>
         </div>
@@ -145,7 +177,7 @@ function renderHeroSpotlight(games, settings) {
               ${escapeHtml(summaryParts.join(' • '))}
             </div>
             <a href="${escapeHtml(gameHref)}" class="btn-gold text-sm sm:text-base px-5 py-2.5">
-              <span>عرض الصفحة والتحميل</span>
+              <span>${escapeHtml(settings.download_btn_label || 'عرض وتحميل')}</span>
               <span aria-hidden="true">←</span>
             </a>
           </div>
@@ -166,16 +198,27 @@ function sortGames(list, sortMode) {
   return copy.sort((a, b) => String(b.updated_at || '').localeCompare(String(a.updated_at || '')));
 }
 
+function getAspectClass(ratio) {
+  if (ratio === '4/3') return 'aspect-[4/3]';
+  if (ratio === '16/10') return 'aspect-[16/10]';
+  return 'aspect-[16/9]';
+}
+
 function renderGames() {
   const settings = getSiteSettings();
   applyGridColumns(settings.grid_columns);
+  const aspectCls = getAspectClass(settings.card_aspect_ratio);
+  const imgFitCls = settings.card_image_fit === 'contain' ? 'object-contain p-2' : 'object-cover object-center';
 
-  const q = searchQuery.trim().toLowerCase();
+  const q = settings.show_search_bar ? searchQuery.trim().toLowerCase() : '';
+  const typeFilter = settings.show_type_filters ? activeTypeFilter : 'all';
+  const statusFilter = settings.show_status_filters ? activeFilter : 'all';
+
   const filtered = sortGames(
     allGames.filter((g) => {
       const projectType = g.type === 'برنامج' || g.type === 'أداة تعديل' ? 'برنامج' : 'لعبة';
-      if (activeTypeFilter !== 'all' && projectType !== activeTypeFilter) return false;
-      if (activeFilter !== 'all' && g.status !== activeFilter) return false;
+      if (typeFilter !== 'all' && projectType !== typeFilter) return false;
+      if (statusFilter !== 'all' && g.status !== statusFilter) return false;
       if (!q) return true;
       return [g.title_en, g.engine, g.genre, projectType, g.release_tag, g.id]
         .join(' ')
@@ -200,8 +243,8 @@ function renderGames() {
             href="${escapeHtml(upcomingHref)}"
             class="group surface-card-hover rounded-2xl overflow-hidden flex flex-col"
           >
-            <div class="relative aspect-[16/9] w-full bg-[#08090d] overflow-hidden border-b border-white/[0.07]">
-              <img src="${escapeHtml(game.cover)}" alt="${escapeHtml(game.title_en)}" class="w-full h-full object-cover object-center transition duration-300 group-hover:scale-[1.03]" loading="lazy" />
+            <div class="relative ${aspectCls} w-full bg-[#08090d] overflow-hidden border-b border-white/[0.07]">
+              <img src="${escapeHtml(game.cover)}" alt="${escapeHtml(game.title_en)}" class="w-full h-full ${imgFitCls} transition duration-300 group-hover:scale-[1.03]" loading="lazy" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#08090d]/70 via-transparent to-transparent"></div>
               <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-xs font-black bg-[#08090d]/90 text-[var(--accent-secondary)] border border-[var(--border-accent)]">
                 ⏳ ${escapeHtml(game.status)}
@@ -226,9 +269,13 @@ function renderGames() {
               </div>
 
               <div class="mt-auto pt-3 border-t border-white/[0.07] flex items-center justify-between gap-2">
-                <span class="text-xs text-slate-400 font-bold">${escapeHtml(game.updated_at)}</span>
+                ${
+                  settings.card_show_date
+                    ? `<span class="text-xs text-slate-400 font-bold">${escapeHtml(game.updated_at)}</span>`
+                    : '<span></span>'
+                }
                 <span class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[var(--bg-elevated)] text-slate-300 border border-white/[0.07]">
-                  🔒 قريباً
+                  🔒 ${escapeHtml(settings.upcoming_btn_label || 'قريباً للتعريب')}
                 </span>
               </div>
             </div>
@@ -249,14 +296,28 @@ function renderGames() {
           : 'bg-[var(--accent-primary)] text-[var(--accent-contrast)]';
       const badgeText = isLocked ? 'تم إنهاء التعريب' : escapeHtml(game.status);
 
-      const techSummaryParts = [game.version, game.file_size, game.engine].filter(Boolean);
+      const workDurationLabel =
+        !isLocked && Number(game.progress) === 100
+          ? game.workDuration
+            ? String(game.workDuration)
+            : Number(game.workHours) > 0
+              ? `${Number(game.workHours)} ساعة`
+              : ''
+          : '';
+
+      const techSummaryParts = [
+        settings.card_show_version ? game.version : '',
+        settings.card_show_size ? game.file_size : '',
+        settings.card_show_engine ? game.engine : '',
+        settings.card_show_work_hours && workDurationLabel ? `⏱️ ${workDurationLabel}` : '',
+      ].filter(Boolean);
       const techSummary = techSummaryParts.join(' • ');
 
       if (isLocked) {
         return `
           <div class="surface-card rounded-2xl overflow-hidden flex flex-col border-rose-500/25">
-            <div class="relative aspect-[16/9] w-full bg-[#08090d] overflow-hidden border-b border-white/[0.07]">
-              <img src="${escapeHtml(resolveAsset(game.cover))}" alt="${escapeHtml(game.title_en)}" class="w-full h-full object-cover object-center opacity-80" loading="lazy" />
+            <div class="relative ${aspectCls} w-full bg-[#08090d] overflow-hidden border-b border-white/[0.07]">
+              <img src="${escapeHtml(resolveAsset(game.cover))}" alt="${escapeHtml(game.title_en)}" class="w-full h-full ${imgFitCls} opacity-80" loading="lazy" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#08090d]/80 via-transparent to-transparent"></div>
               <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-xs font-black ${badgeCls}">
                 ${badgeText}
@@ -289,7 +350,7 @@ function renderGames() {
                   disabled
                   class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-rose-950/40 text-rose-300 border border-rose-500/30 cursor-not-allowed"
                 >
-                  🔒 مغلق
+                  🔒 ${escapeHtml(settings.locked_btn_label || 'مغلق')}
                 </button>
               </div>
             </div>
@@ -304,8 +365,8 @@ function renderGames() {
           href="${escapeHtml(gameHref)}"
           class="group surface-card-hover rounded-2xl overflow-hidden flex flex-col"
         >
-          <div class="relative aspect-[16/9] w-full bg-[#08090d] overflow-hidden border-b border-white/[0.07]">
-            <img src="${escapeHtml(resolveAsset(game.cover))}" alt="${escapeHtml(game.title_en)}" class="w-full h-full object-cover object-center transition duration-300 group-hover:scale-[1.03]" loading="lazy" />
+          <div class="relative ${aspectCls} w-full bg-[#08090d] overflow-hidden border-b border-white/[0.07]">
+            <img src="${escapeHtml(resolveAsset(game.cover))}" alt="${escapeHtml(game.title_en)}" class="w-full h-full ${imgFitCls} transition duration-300 group-hover:scale-[1.03]" loading="lazy" />
             <div class="absolute inset-0 bg-gradient-to-t from-[#08090d]/70 via-transparent to-transparent"></div>
             <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-xs font-black shadow ${badgeCls}">
               ${badgeText}
@@ -325,24 +386,36 @@ function renderGames() {
               </div>
             </div>
 
-            <div class="text-xs font-bold text-slate-300 truncate bg-[#08090d] border border-white/[0.07] rounded-xl px-3 py-2">
-              ${escapeHtml(techSummary)}
-            </div>
+            ${
+              techSummary
+                ? `<div class="text-xs font-bold text-slate-300 truncate bg-[#08090d] border border-white/[0.07] rounded-xl px-3 py-2">
+                     ${escapeHtml(techSummary)}
+                   </div>`
+                : ''
+            }
 
-            <div class="mt-auto space-y-2 pt-1">
-              <div class="flex items-center justify-between text-xs font-bold">
-                <span class="truncate text-slate-400">${escapeHtml(game.stage_note || game.status)}</span>
-                <strong class="theme-secondary-text font-black shrink-0">${progressPct}%</strong>
-              </div>
-              <div class="h-1.5 rounded-full bg-[#08090d] overflow-hidden border border-white/[0.07]">
-                <div class="h-full rounded-full theme-progress-fill" style="width: ${progressPct}%"></div>
-              </div>
-            </div>
+            ${
+              settings.card_show_progress
+                ? `<div class="mt-auto space-y-2 pt-1">
+                     <div class="flex items-center justify-between text-xs font-bold">
+                       <span class="truncate text-slate-400">${escapeHtml(game.stage_note || game.status)}</span>
+                       <strong class="theme-secondary-text font-black shrink-0">${progressPct}%</strong>
+                     </div>
+                     <div class="h-1.5 rounded-full bg-[#08090d] overflow-hidden border border-white/[0.07]">
+                       <div class="h-full rounded-full theme-progress-fill" style="width: ${progressPct}%"></div>
+                     </div>
+                   </div>`
+                : '<div class="mt-auto"></div>'
+            }
 
             <div class="pt-3 border-t border-white/[0.07] flex items-center justify-between gap-2">
-              <span class="text-xs text-slate-400 font-bold">${escapeHtml(game.updated_at)}</span>
+              ${
+                settings.card_show_date
+                  ? `<span class="text-xs text-slate-400 font-bold">${escapeHtml(game.updated_at)}</span>`
+                  : '<span></span>'
+              }
               <span class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[var(--accent-primary)] text-[var(--accent-contrast)] group-hover:bg-[var(--accent-primary-hover)] transition">
-                عرض وتحميل ←
+                ${escapeHtml(settings.download_btn_label || 'عرض وتحميل')} ←
               </span>
             </div>
           </div>
@@ -355,11 +428,11 @@ function renderGames() {
 async function init() {
   void initShell();
   initFooter();
-  applyHeroTexts(getSiteSettings());
+  applyHomeVisibilityAndTexts(getSiteSettings());
 
   window.addEventListener('agl:settings-updated', (e) => {
     const s = e?.detail || getSiteSettings();
-    applyHeroTexts(s);
+    applyHomeVisibilityAndTexts(s);
     renderHeroSpotlight(publishedGames, s);
     renderGames();
   });
@@ -423,7 +496,7 @@ async function init() {
     allGames = [...publishedGames, ...upcomingList];
     const currentSettings = getSiteSettings();
     updateStats(allGames);
-    applyHeroTexts(currentSettings);
+    applyHomeVisibilityAndTexts(currentSettings);
     renderHeroSpotlight(publishedGames, currentSettings);
     renderGames();
   } catch (err) {

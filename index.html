@@ -19,7 +19,7 @@
         <p id="heroSubtitle" class="text-sm sm:text-base text-slate-400 font-bold">تعريبات احترافية عالية الجودة للألعاب والبرامج بالذكاء الاصطناعي والهندسة العكسية</p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
+      <div id="statsBar" class="flex flex-wrap items-center gap-2">
         <div class="px-3 py-1.5 rounded-xl bg-[var(--bg-card)] border border-white/[0.07] flex items-center gap-2 text-xs sm:text-sm">
           <span class="text-slate-400 font-bold">الإجمالي:</span>
           <strong id="statTotal" class="font-black text-white">0</strong>
@@ -44,7 +44,7 @@
 
     <!-- Compact Top Control & Filter Bar -->
     <section id="gamesCatalog" class="surface-card rounded-2xl p-4 sm:p-5 space-y-4" aria-label="البحث والتصفية">
-      <div class="flex items-center gap-3 rounded-xl theme-elevated px-4 py-2.5 focus-within:border-[var(--accent-primary)] transition">
+      <div id="searchBarWrapper" class="flex items-center gap-3 rounded-xl theme-elevated px-4 py-2.5 focus-within:border-[var(--accent-primary)] transition">
         <svg class="theme-secondary-text shrink-0" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4">
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
         </svg>
@@ -57,8 +57,8 @@
         />
       </div>
 
-      <div class="flex flex-col md:flex-row md:flex-wrap items-start md:items-center gap-3 md:gap-5 pt-1">
-        <div class="flex flex-wrap items-center gap-2">
+      <div id="filtersRow" class="flex flex-col md:flex-row md:flex-wrap items-start md:items-center gap-3 md:gap-5 pt-1">
+        <div id="typeFilterWrapper" class="flex flex-wrap items-center gap-2">
           <span class="text-xs sm:text-sm font-extrabold text-slate-400 shrink-0">النوع:</span>
           <div id="typeFilterPills" class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#08090d] border border-white/[0.07]" role="tablist" aria-label="تصفية حسب النوع">
             <button type="button" data-type-filter="all" class="filter-btn active">الكل</button>
@@ -67,9 +67,9 @@
           </div>
         </div>
 
-        <div class="hidden md:block w-px h-7 bg-white/[0.08] shrink-0" aria-hidden="true"></div>
+        <div id="filterDivider" class="hidden md:block w-px h-7 bg-white/[0.08] shrink-0" aria-hidden="true"></div>
 
-        <div class="flex flex-wrap items-center gap-2">
+        <div id="statusFilterWrapper" class="flex flex-wrap items-center gap-2">
           <span class="text-xs sm:text-sm font-extrabold text-slate-400 shrink-0">الحالة:</span>
           <div id="filterPills" class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#08090d] border border-white/[0.07]" role="tablist" aria-label="تصفية حسب الحالة">
             <button type="button" data-filter="all" class="filter-btn active">كل الحالات</button>

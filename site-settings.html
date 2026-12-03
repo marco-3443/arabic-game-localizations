@@ -5,354 +5,674 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://zggsutzcdmaixthxgpih.supabase.co wss://zggsutzcdmaixthxgpih.supabase.co https://store.steampowered.com https://corsproxy.io https://api.allorigins.win https://github.com https://*.githubusercontent.com; object-src 'none'; base-uri 'self';" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <title>إدارة الموقع — تعريب | wessam alghamdy63</title>
+  <title>مركز التحكم الشامل — تعريب | wessam alghamdy63</title>
 </head>
 <body class="min-h-screen flex flex-col">
   <header id="siteHeader"></header>
 
   <main id="siteSettingsRoot" class="hidden site-container py-6 space-y-6 flex-1">
-    <section class="surface-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <h1 class="text-2xl sm:text-3xl font-black text-white">⚙️ إدارة الموقع والتحكم الشامل</h1>
-        <p class="text-sm sm:text-base text-slate-300 mt-1">
-          تحكم بجميع إعدادات المنصة الفورية، الثيمات الـ 25، الألوان المخصصة، وألعاب قريباً للتعريب من لوحة واحدة.
+    <!-- Master Control Header -->
+    <section class="surface-card rounded-2xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[var(--accent-primary)]/15 border border-[var(--border-accent)] text-xs font-black text-[var(--accent-secondary)]">
+          <span>👑 لوحة المدير الحصرية</span>
+          <span>•</span>
+          <span>معاينة حية فورية</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-black text-white">⚙️ مركز التحكم الشامل بالموقع</h1>
+        <p class="text-xs sm:text-sm text-slate-400 font-bold">
+          تحكم كامل ومباشر في الهوية، الألوان، التخطيط، بطاقات الألعاب، الإعلانات، الميزات، الحماية، وألعاب قريباً للتعريب.
         </p>
       </div>
-      <div class="flex flex-wrap items-center gap-3">
-        <span id="siteSettingsSaveStatus" class="text-sm font-extrabold text-emerald-300"></span>
-        <button id="saveSiteSettingsBtn" type="button" class="btn-gold text-sm">💾 حفظ إعدادات الموقع</button>
-        <button id="resetSiteSettingsBtn" type="button" class="btn-ghost text-sm">↺ استعادة الإعدادات الافتراضية</button>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span id="siteSettingsSaveStatus" class="text-xs sm:text-sm font-extrabold text-emerald-300"></span>
+        <button id="saveSiteSettingsBtn" type="button" class="btn-gold text-sm px-5 py-2.5">💾 حفظ كافة الإعدادات</button>
+        <button id="resetSiteSettingsBtn" type="button" class="btn-ghost text-xs sm:text-sm">↺ استعادة الافتراضي</button>
       </div>
     </section>
 
-    <!-- 6 Integrated Site Settings Groups -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-      <!-- Group 1: Announcement Banner -->
+    <!-- 10-Tab Navigation Bar -->
+    <nav id="settingsTabsNav" class="surface-card rounded-2xl p-2.5 flex flex-wrap items-center gap-1.5" role="tablist" aria-label="أقسام التحكم">
+      <button type="button" data-tab="tab-identity" class="filter-btn active text-xs sm:text-sm">1. الهوية والشعار</button>
+      <button type="button" data-tab="tab-colors" class="filter-btn text-xs sm:text-sm">2. الثيمات والألوان</button>
+      <button type="button" data-tab="tab-layout" class="filter-btn text-xs sm:text-sm">3. التخطيط والشبكة</button>
+      <button type="button" data-tab="tab-cards" class="filter-btn text-xs sm:text-sm">4. بطاقات الألعاب</button>
+      <button type="button" data-tab="tab-spotlight" class="filter-btn text-xs sm:text-sm">5. البانر المميز</button>
+      <button type="button" data-tab="tab-banners" class="filter-btn text-xs sm:text-sm">6. الإعلانات والترحيب</button>
+      <button type="button" data-tab="tab-nav" class="filter-btn text-xs sm:text-sm">7. القائمة والروابط</button>
+      <button type="button" data-tab="tab-features" class="filter-btn text-xs sm:text-sm">8. الميزات والصيانة</button>
+      <button type="button" data-tab="tab-security" class="filter-btn text-xs sm:text-sm">9. الحماية والـ SEO</button>
+      <button type="button" data-tab="tab-upcoming" class="filter-btn text-xs sm:text-sm">10. قريباً والنسخ الاحتياطي</button>
+    </nav>
+
+    <!-- TAB 1: Identity, Logo & Core Texts -->
+    <section id="tab-identity" class="settings-tab-panel surface-card rounded-2xl p-6 space-y-5">
+      <div class="border-b border-white/[0.07] pb-3">
+        <h2 class="text-xl font-black text-white">1. 🏷️ الهوية والشعار والنصوص الأساسية</h2>
+        <p class="text-xs sm:text-sm text-slate-400 font-bold mt-0.5">تعديل اسم المنصة، الشعار، نصوص الترحيب في الرئيسية، ونصوص التذييل.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <label class="space-y-1.5">
+          <span class="block text-xs font-extrabold text-slate-300">اسم المنصة الرئيسي</span>
+          <input id="settingBrandName" type="text" class="ui-input text-sm" value="تعريب" />
+        </label>
+
+        <label class="space-y-1.5">
+          <span class="block text-xs font-extrabold text-slate-300">وسم المطور أسفل الشعار</span>
+          <input id="settingDeveloperTag" type="text" dir="ltr" class="ui-input text-sm" value="wessam alghamdy63" />
+        </label>
+
+        <label class="space-y-1.5">
+          <span class="block text-xs font-extrabold text-slate-300">نمط الشعار</span>
+          <select id="settingLogoMode" class="ui-select text-sm">
+            <option value="svg_crest">الشعار المتجهي الرسمي (SVG Crest)</option>
+            <option value="custom_url">رابط صورة شعار مخصص</option>
+            <option value="text_only">نصي فقط بدون أيقونة</option>
+          </select>
+        </label>
+
+        <label class="space-y-1.5 md:col-span-2">
+          <span class="block text-xs font-extrabold text-slate-300">رابط الشعار المخصص (عند اختيار رابط مخصص)</span>
+          <input id="settingCustomLogoUrl" type="url" dir="ltr" placeholder="https://..." class="ui-input text-sm" />
+        </label>
+
+        <label class="space-y-1.5">
+          <span class="block text-xs font-extrabold text-slate-300">حجم الشعار بالبكسل (28–72px)</span>
+          <input id="settingLogoSizePx" type="number" min="28" max="72" value="48" class="ui-input text-sm font-mono" />
+        </label>
+
+        <label class="space-y-1.5 md:col-span-3">
+          <span class="block text-xs font-extrabold text-slate-300">عنوان الصفحة الرئيسية</span>
+          <input id="settingHeroTitle" type="text" class="ui-input text-sm" value="مكتبة التعريبات العربية" />
+        </label>
+
+        <label class="space-y-1.5 md:col-span-3">
+          <span class="block text-xs font-extrabold text-slate-300">الوصف الفرعي للصفحة الرئيسية</span>
+          <input id="settingHeroSubtitle" type="text" class="ui-input text-sm" />
+        </label>
+
+        <label class="space-y-1.5 md:col-span-3">
+          <span class="block text-xs font-extrabold text-slate-300">نص حقوق التذييل (Footer Copyright)</span>
+          <input id="settingFooterCopyright" type="text" class="ui-input text-sm" />
+        </label>
+
+        <label class="space-y-1.5 md:col-span-3">
+          <span class="block text-xs font-extrabold text-slate-300">وصف التذييل (Footer Description)</span>
+          <textarea id="settingFooterDescription" rows="2" class="ui-input text-sm resize-none"></textarea>
+        </label>
+      </div>
+    </section>
+
+    <!-- TAB 2: Themes, Colors, Typography & Custom CSS -->
+    <section id="tab-colors" class="settings-tab-panel hidden space-y-6">
       <div class="surface-card rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] pb-3">
           <div>
-            <h2 class="text-lg font-black text-white">1. 📢 الشريط الإعلاني العلوي</h2>
-            <p class="text-xs text-slate-400 font-bold mt-0.5">يظهر أعلى جميع صفحات الموقع عند تفعيله.</p>
+            <h2 class="text-xl font-black text-white">2. 🎨 القوالب الداكنة الفاخرة (26 ثيماً)</h2>
+            <p class="text-xs text-slate-400 font-bold mt-0.5">انقر على أي قالب لتفعيله وحفظه للجميع فوراً.</p>
           </div>
-          <label class="inline-flex items-center gap-2 cursor-pointer text-sm font-extrabold text-white">
-            <input id="settingBannerEnabled" type="checkbox" class="w-4 h-4 accent-[var(--accent-primary)] rounded cursor-pointer" />
-            <span>تفعيل</span>
+          <div class="flex items-center gap-3">
+            <span id="themeSaveStatus" class="text-xs sm:text-sm font-extrabold text-emerald-300"></span>
+            <button id="resetDefaultThemeBtn" type="button" class="btn-ghost text-xs">↺ استعادة ثيم الفحم الياقوتي</button>
+          </div>
+        </div>
+        <div id="themesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5"></div>
+      </div>
+
+      <div class="surface-card rounded-2xl p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
+          <div>
+            <h3 class="text-lg font-black text-white">🖌️ تخصيص الألوان الأساسية يدوياً</h3>
+            <p class="text-xs text-slate-400 font-bold mt-0.5">معاينة فورية وحفظ مستقل في قاعدة البيانات.</p>
+          </div>
+          <span id="customActiveBadge" class="hidden px-3 py-1 rounded-full text-xs font-black bg-emerald-500 text-[#08090d]">✅ التخصيص اليدوي نشط</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <label class="theme-elevated rounded-xl p-4 flex flex-col gap-2">
+            <span class="text-xs font-extrabold text-white">الخلفية الرئيسية</span>
+            <div class="flex items-center gap-2.5">
+              <input id="pickBgMain" type="color" value="#08090d" class="w-11 h-9 rounded-lg bg-transparent border border-white/20 cursor-pointer shrink-0" />
+              <input id="hexBgMain" type="text" dir="ltr" value="#08090d" class="ui-input text-xs font-mono" maxlength="7" />
+            </div>
+          </label>
+          <label class="theme-elevated rounded-xl p-4 flex flex-col gap-2">
+            <span class="text-xs font-extrabold text-white">خلفية البطاقات</span>
+            <div class="flex items-center gap-2.5">
+              <input id="pickBgCard" type="color" value="#10121a" class="w-11 h-9 rounded-lg bg-transparent border border-white/20 cursor-pointer shrink-0" />
+              <input id="hexBgCard" type="text" dir="ltr" value="#10121a" class="ui-input text-xs font-mono" maxlength="7" />
+            </div>
+          </label>
+          <label class="theme-elevated rounded-xl p-4 flex flex-col gap-2">
+            <span class="text-xs font-extrabold text-white">التمييز الأساسي</span>
+            <div class="flex items-center gap-2.5">
+              <input id="pickAccentPrimary" type="color" value="#3b82f6" class="w-11 h-9 rounded-lg bg-transparent border border-white/20 cursor-pointer shrink-0" />
+              <input id="hexAccentPrimary" type="text" dir="ltr" value="#3b82f6" class="ui-input text-xs font-mono" maxlength="7" />
+            </div>
+          </label>
+          <label class="theme-elevated rounded-xl p-4 flex flex-col gap-2">
+            <span class="text-xs font-extrabold text-white">التمييز الثانوي</span>
+            <div class="flex items-center gap-2.5">
+              <input id="pickAccentSecondary" type="color" value="#60a5fa" class="w-11 h-9 rounded-lg bg-transparent border border-white/20 cursor-pointer shrink-0" />
+              <input id="hexAccentSecondary" type="text" dir="ltr" value="#60a5fa" class="ui-input text-xs font-mono" maxlength="7" />
+            </div>
           </label>
         </div>
 
-        <div class="space-y-3">
-          <div class="space-y-1.5">
-            <label for="settingBannerType" class="block text-xs font-extrabold text-slate-300">نوع التنبيه</label>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="saveCustomThemeBtn" type="button" class="btn-gold text-xs sm:text-sm">💾 حفظ الألوان المخصصة</button>
+            <button id="previewResetBtn" type="button" class="btn-sky text-xs sm:text-sm">👁️ معاينة الألوان</button>
+          </div>
+          <span id="customSaveStatus" class="text-xs sm:text-sm font-extrabold text-emerald-300"></span>
+        </div>
+      </div>
+
+      <div class="surface-card rounded-2xl p-6 space-y-4">
+        <div class="border-b border-white/[0.07] pb-3">
+          <h3 class="text-lg font-black text-white">🎛️ الألوان المتقدمة والخطوط والشفافية</h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <label class="space-y-1.5">
+            <span class="block text-xs font-extrabold text-slate-300">لون النص الأساسي</span>
+            <input id="settingTextPrimaryColor" type="color" value="#f4f4f5" class="w-full h-10 rounded-xl bg-transparent border border-white/15 cursor-pointer" />
+          </label>
+          <label class="space-y-1.5">
+            <span class="block text-xs font-extrabold text-slate-300">لون النص الثانوي</span>
+            <input id="settingTextSecondaryColor" type="color" value="#a1a1aa" class="w-full h-10 rounded-xl bg-transparent border border-white/15 cursor-pointer" />
+          </label>
+          <label class="space-y-1.5">
+            <span class="block text-xs font-extrabold text-slate-300">لون الحدود المخصص</span>
+            <input id="settingBorderColorHex" type="color" value="#27272a" class="w-full h-10 rounded-xl bg-transparent border border-white/15 cursor-pointer" />
+          </label>
+          <label class="space-y-1.5">
+            <span class="block text-xs font-extrabold text-slate-300">سُمك خط العناوين (Cairo)</span>
+            <select id="settingHeadingFontWeight" class="ui-select text-sm">
+              <option value="700">700 (Bold)</option>
+              <option value="800" selected>800 (ExtraBold)</option>
+              <option value="900">900 (Black)</option>
+            </select>
+          </label>
+          <label class="space-y-1.5">
+            <span class="block text-xs font-extrabold text-slate-300">شفافية الأسطح (<span id="valSurfaceOpacity">95</span>%)</span>
+            <input id="settingSurfaceOpacity" type="range" min="50" max="100" value="95" class="w-full accent-[var(--accent-primary)]" />
+          </label>
+          <label class="space-y-1.5">
+            <span class="block text-xs font-extrabold text-slate-300">ضبابية الزجاج (<span id="valGlassBlur">12</span>px)</span>
+            <input id="settingGlassBlur" type="range" min="0" max="24" value="12" class="w-full accent-[var(--accent-primary)]" />
+          </label>
+          <label class="space-y-1.5 sm:col-span-2">
+            <span class="block text-xs font-extrabold text-slate-300">مقياس حجم الخط العام (<span id="valBaseFontScale">100</span>%)</span>
+            <input id="settingBaseFontScale" type="range" min="85" max="120" value="100" class="w-full accent-[var(--accent-primary)]" />
+          </label>
+        </div>
+
+        <label class="block space-y-1.5">
+          <span class="block text-xs font-extrabold text-slate-300">أكواد CSS مخصصة متقدمة (Custom CSS Overrides)</span>
+          <textarea id="settingCustomCss" rows="3" dir="ltr" placeholder="/* مثال: .surface-card { border-width: 1px; } */" class="ui-input text-xs font-mono resize-y"></textarea>
+        </label>
+      </div>
+    </section>
+
+    <!-- TAB 3: Layout & Grid -->
+    <section id="tab-layout" class="settings-tab-panel hidden surface-card rounded-2xl p-6 space-y-5">
+      <div class="border-b border-white/[0.07] pb-3">
+        <h2 class="text-xl font-black text-white">3. 📐 التخطيط العام والواجهة الرئيسية</h2>
+        <p class="text-xs sm:text-sm text-slate-400 font-bold mt-0.5">التحكم بموضع الشريط الجانبي، أبعاد الشبكة، وتأثيرات البطاقات.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <label class="space-y-1.5">
+          <span class="block text-xs font-extrabold text-slate-300">نمط التخطيط العام</span>
+          <select id="settingLayoutMode" class="ui-select text-sm">
+            <option value="sidebar_right">شريط جانبي يمين (الافتراضي)</option>
+            <option value="sidebar_left">شريط جانبي يسار</option>
+            <option value="topbar">شريط علوي فقط (Topbar)</option>
+          </select>
+        </label>
+
+        <label class="space-y-1.5">
+          <span class="block text-xs font-extrabold text-slate-300">عرض الشريط الجانبي (<span id="valSidebarWidth">260</span>px)</span>
+          <input id="settingSidebarWidth" type="range" min="220" max="320" value="260" class="w-full accent-[var(--accent-primary)] mt-2" />
+        </label>
+
+        <label class="space-y-1.5">
+          <span class="block text-xs font-extrabold text-slate-300">عدد الأعمدة في الشبكة</span>
+          <select id="settingGridColumns" class="ui-select text-sm">
+            <option value="2">عمودان (2)</option>
+            <option value="3" selected>3 أعمدة</option>
+            <option value="4">4 أعمدة</option>
+          </select>
+        </label>
+
+        <label class="space-y-1.5">
+          <span class="block text-xs font-extrabold text-slate-300">نسبة أبعاد الغلاف</span>
+          <select id="settingCardAspectRatio" class="ui-select text-sm">
+            <option value="16/9">16/9 (سينمائي)</option>
+            <option value="4/3">4/3 (كلاسيكي)</option>
+            <option value="16/10">16/10 (عريض)</option>
+          </select>
+        </label>
+
+        <label class="space-y-1.5">
+          <span class="block text-xs font-extrabold text-slate-300">ملاءمة صورة الغلاف</span>
+          <select id="settingCardImageFit" class="ui-select text-sm">
+            <option value="cover">ملء الإطار (Cover)</option>
+            <option value="contain">احتواء كامل دون قص (Contain)</option>
+          </select>
+        </label>
+
+        <label class="space-y-1.5">
+          <span class="block text-xs font-extrabold text-slate-300">استدارة الحواف</span>
+          <select id="settingBorderRadiusMode" class="ui-select text-sm">
+            <option value="rounded">دائري متوازن (Rounded)</option>
+            <option value="sharp">حاد هندسي (Sharp)</option>
+            <option value="pill">انسيابي ناعم (Pill)</option>
+          </select>
+        </label>
+
+        <label class="space-y-1.5">
+          <span class="block text-xs font-extrabold text-slate-300">تأثير تمرير الفأرة على البطاقة</span>
+          <select id="settingCardHoverEffect" class="ui-select text-sm">
+            <option value="lift">رفع خفيف للأعلى (Lift)</option>
+            <option value="glow">توهج الإطار (Glow)</option>
+            <option value="none">بدون حركة (None)</option>
+          </select>
+        </label>
+
+        <label class="space-y-1.5">
+          <span class="block text-xs font-extrabold text-slate-300">الترتيب الافتراضي للألعاب</span>
+          <select id="settingDefaultSort" class="ui-select text-sm">
+            <option value="newest">الأحدث تحديثاً أولاً</option>
+            <option value="progress">الأعلى إنجازاً أولاً</option>
+            <option value="alphabetical">أبجدياً (A → Z)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-white/[0.07]">
+        <label class="theme-elevated rounded-xl p-3 flex items-center justify-between gap-2 cursor-pointer">
+          <span class="text-xs font-extrabold text-white">إظهار شريط الإحصائيات</span>
+          <input id="settingShowStatsBar" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)]" />
+        </label>
+        <label class="theme-elevated rounded-xl p-3 flex items-center justify-between gap-2 cursor-pointer">
+          <span class="text-xs font-extrabold text-white">إظهار شريط البحث</span>
+          <input id="settingShowSearchBar" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)]" />
+        </label>
+        <label class="theme-elevated rounded-xl p-3 flex items-center justify-between gap-2 cursor-pointer">
+          <span class="text-xs font-extrabold text-white">إظهار فلاتر النوع</span>
+          <input id="settingShowTypeFilters" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)]" />
+        </label>
+        <label class="theme-elevated rounded-xl p-3 flex items-center justify-between gap-2 cursor-pointer">
+          <span class="text-xs font-extrabold text-white">إظهار فلاتر الحالة</span>
+          <input id="settingShowStatusFilters" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)]" />
+        </label>
+      </div>
+    </section>
+
+    <!-- TAB 4: Game Card Data Customization -->
+    <section id="tab-cards" class="settings-tab-panel hidden surface-card rounded-2xl p-6 space-y-5">
+      <div class="border-b border-white/[0.07] pb-3">
+        <h2 class="text-xl font-black text-white">4. 🃏 تخصيص بيانات بطاقات الألعاب</h2>
+        <p class="text-xs sm:text-sm text-slate-400 font-bold mt-0.5">إظهار أو إخفاء عناصر البطاقة وتخصيص نصوص الأزرار.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <label class="theme-elevated rounded-xl p-3.5 flex items-center justify-between gap-2 cursor-pointer">
+          <span class="text-xs font-extrabold text-white">عرض رقم الإصدار</span>
+          <input id="settingCardShowVersion" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)]" />
+        </label>
+        <label class="theme-elevated rounded-xl p-3.5 flex items-center justify-between gap-2 cursor-pointer">
+          <span class="text-xs font-extrabold text-white">عرض حجم الملف</span>
+          <input id="settingCardShowSize" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)]" />
+        </label>
+        <label class="theme-elevated rounded-xl p-3.5 flex items-center justify-between gap-2 cursor-pointer">
+          <span class="text-xs font-extrabold text-white">عرض اسم المحرك</span>
+          <input id="settingCardShowEngine" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)]" />
+        </label>
+        <label class="theme-elevated rounded-xl p-3.5 flex items-center justify-between gap-2 cursor-pointer">
+          <span class="text-xs font-extrabold text-white">عرض مدة العمل (الساعات)</span>
+          <input id="settingCardShowWorkHours" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)]" />
+        </label>
+        <label class="theme-elevated rounded-xl p-3.5 flex items-center justify-between gap-2 cursor-pointer">
+          <span class="text-xs font-extrabold text-white">عرض تاريخ التحديث</span>
+          <input id="settingCardShowDate" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)]" />
+        </label>
+        <label class="theme-elevated rounded-xl p-3.5 flex items-center justify-between gap-2 cursor-pointer">
+          <span class="text-xs font-extrabold text-white">عرض شريط التقدم</span>
+          <input id="settingCardShowProgress" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)]" />
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-white/[0.07]">
+        <label class="space-y-1.5">
+          <span class="block text-xs font-extrabold text-slate-300">نص زر التحميل</span>
+          <input id="settingDownloadBtnLabel" type="text" value="عرض وتحميل" class="ui-input text-sm" />
+        </label>
+        <label class="space-y-1.5">
+          <span class="block text-xs font-extrabold text-slate-300">نص زر الألعاب المقفلة</span>
+          <input id="settingLockedBtnLabel" type="text" value="مغلق" class="ui-input text-sm" />
+        </label>
+        <label class="space-y-1.5">
+          <span class="block text-xs font-extrabold text-slate-300">نص زر ألعاب قريباً</span>
+          <input id="settingUpcomingBtnLabel" type="text" value="قريباً للتعريب" class="ui-input text-sm" />
+        </label>
+      </div>
+    </section>
+
+    <!-- TAB 5: Hero Spotlight -->
+    <section id="tab-spotlight" class="settings-tab-panel hidden surface-card rounded-2xl p-6 space-y-5">
+      <div class="flex items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
+        <div>
+          <h2 class="text-xl font-black text-white">5. ✨ البانر المميز (Hero Spotlight)</h2>
+          <p class="text-xs sm:text-sm text-slate-400 font-bold mt-0.5">اختيار اللعبة المميزة في أعلى الصفحة الرئيسية ونصوص البانر.</p>
+        </div>
+        <label class="inline-flex items-center gap-2 cursor-pointer text-sm font-extrabold text-white">
+          <input id="settingSpotlightEnabled" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)]" />
+          <span>تفعيل البانر المميز</span>
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <label class="space-y-1.5">
+          <span class="block text-xs font-extrabold text-slate-300">المشروع المعروض</span>
+          <select id="settingSpotlightGameId" class="ui-select text-sm">
+            <option value="auto">تلقائي (أحدث تعريب مكتمل 100%)</option>
+          </select>
+        </label>
+
+        <label class="space-y-1.5">
+          <span class="block text-xs font-extrabold text-slate-300">نص شارة التميز</span>
+          <input id="settingSpotlightBadgeText" type="text" value="إصدار مميز" class="ui-input text-sm" />
+        </label>
+
+        <label class="space-y-1.5 md:col-span-2">
+          <span class="block text-xs font-extrabold text-slate-300">نبذة مخصصة للبانر (اتركه فارغاً لاستخدام وصف اللعبة)</span>
+          <textarea id="settingSpotlightCustomNote" rows="2" class="ui-input text-sm resize-none" placeholder="مثال: تعريب كامل بأعلى دقة..."></textarea>
+        </label>
+      </div>
+    </section>
+
+    <!-- TAB 6: Announcements & Welcome Modal -->
+    <section id="tab-banners" class="settings-tab-panel hidden surface-card rounded-2xl p-6 space-y-6">
+      <div class="space-y-4">
+        <div class="flex items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
+          <div>
+            <h2 class="text-xl font-black text-white">6. 📢 شريط الإعلانات العلوي</h2>
+            <p class="text-xs sm:text-sm text-slate-400 font-bold mt-0.5">شريط إشعارات يظهر أعلى جميع الصفحات.</p>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer text-sm font-extrabold text-white">
+            <input id="settingBannerEnabled" type="checkbox" class="w-4 h-4 accent-[var(--accent-primary)]" />
+            <span>تفعيل الشريط</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <label class="space-y-1.5">
+            <span class="block text-xs font-extrabold text-slate-300">نوع الشريط</span>
             <select id="settingBannerType" class="ui-select text-sm">
-              <option value="info">معلومة (أزرق هادئ)</option>
-              <option value="success">إنجاز / إطلاق جديد (أخضر)</option>
-              <option value="warning">تنبيه مهم (كهرماني)</option>
-              <option value="urgent">عاجل (أحمر داكن)</option>
+              <option value="info">معلومة (أزرق)</option>
+              <option value="success">إطلاق جديد (أخضر)</option>
+              <option value="warning">تنبيه (كهرماني)</option>
+              <option value="urgent">عاجل (أحمر)</option>
             </select>
-          </div>
+          </label>
 
-          <div class="space-y-1.5">
-            <label for="settingBannerText" class="block text-xs font-extrabold text-slate-300">نص الإعلان</label>
-            <input id="settingBannerText" type="text" placeholder="مثال: تم إطلاق تعريب جديد بالكامل..." class="ui-input text-sm" />
-          </div>
+          <label class="theme-elevated rounded-xl p-3.5 flex items-center justify-between gap-2 cursor-pointer self-end">
+            <span class="text-xs font-extrabold text-white">السماح للزائر بإغلاق التنبيه</span>
+            <input id="settingBannerDismissible" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)]" />
+          </label>
 
-          <div class="space-y-1.5">
-            <label for="settingBannerLink" class="block text-xs font-extrabold text-slate-300">رابط اختياري (https:// أو ./game.html?id=...)</label>
-            <input id="settingBannerLink" type="text" dir="ltr" placeholder="./game.html?id=cat-quest-ar" class="ui-input text-sm" />
-          </div>
+          <label class="space-y-1.5 md:col-span-2">
+            <span class="block text-xs font-extrabold text-slate-300">نص الإعلان</span>
+            <input id="settingBannerText" type="text" class="ui-input text-sm" placeholder="اكتب نص الإعلان هنا..." />
+          </label>
+
+          <label class="space-y-1.5">
+            <span class="block text-xs font-extrabold text-slate-300">رابط الزر (اختياري)</span>
+            <input id="settingBannerLink" type="text" dir="ltr" class="ui-input text-sm" placeholder="./game.html?id=..." />
+          </label>
+
+          <label class="space-y-1.5">
+            <span class="block text-xs font-extrabold text-slate-300">نص زر الرابط</span>
+            <input id="settingBannerLinkLabel" type="text" value="التفاصيل" class="ui-input text-sm" />
+          </label>
         </div>
       </div>
 
-      <!-- Group 2: Hero Spotlight & Home Titles -->
-      <div class="surface-card rounded-2xl p-6 space-y-4">
-        <div class="flex items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
+      <div class="space-y-4 pt-4 border-t border-white/[0.07]">
+        <div class="flex items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-black text-white">2. ✨ العرض المميز وعناوين الرئيسية</h2>
-            <p class="text-xs text-slate-400 font-bold mt-0.5">التحكم ببطاقة البانر المميز ونصوص الترحيب.</p>
+            <h3 class="text-lg font-black text-white">👋 النافذة المنبثقة الترحيبية (Welcome Modal)</h3>
+            <p class="text-xs text-slate-400 font-bold mt-0.5">تظهر مرة واحدة للزائر في الجلسة عند تفعيلها.</p>
           </div>
           <label class="inline-flex items-center gap-2 cursor-pointer text-sm font-extrabold text-white">
-            <input id="settingSpotlightEnabled" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)] rounded cursor-pointer" />
-            <span>عرض البانر</span>
+            <input id="settingWelcomeModalEnabled" type="checkbox" class="w-4 h-4 accent-[var(--accent-primary)]" />
+            <span>تفعيل النافذة</span>
           </label>
         </div>
 
-        <div class="space-y-3">
-          <div class="space-y-1.5">
-            <label for="settingSpotlightGameId" class="block text-xs font-extrabold text-slate-300">المشروع المعروض في البانر المميز</label>
-            <select id="settingSpotlightGameId" class="ui-select text-sm">
-              <option value="auto">تلقائي (أحدث تعريب مكتمل 100%)</option>
-            </select>
-          </div>
-
-          <div class="space-y-1.5">
-            <label for="settingHeroTitle" class="block text-xs font-extrabold text-slate-300">عنوان المكتبة الرئيسي</label>
-            <input id="settingHeroTitle" type="text" value="مكتبة التعريبات العربية" class="ui-input text-sm" />
-          </div>
-
-          <div class="space-y-1.5">
-            <label for="settingHeroSubtitle" class="block text-xs font-extrabold text-slate-300">الوصف الفرعي أسفل العنوان</label>
-            <input id="settingHeroSubtitle" type="text" value="تعريبات احترافية عالية الجودة للألعاب والبرامج بالذكاء الاصطناعي والهندسة العكسية" class="ui-input text-sm" />
-          </div>
+        <div class="grid grid-cols-1 gap-3">
+          <label class="space-y-1.5">
+            <span class="block text-xs font-extrabold text-slate-300">عنوان النافذة</span>
+            <input id="settingWelcomeModalTitle" type="text" value="مرحباً بك في منصة تعريب" class="ui-input text-sm" />
+          </label>
+          <label class="space-y-1.5">
+            <span class="block text-xs font-extrabold text-slate-300">محتوى الرسالة الترحيبية</span>
+            <textarea id="settingWelcomeModalBody" rows="3" class="ui-input text-sm resize-none" placeholder="اكتب رسالتك للزوار الجدد..."></textarea>
+          </label>
         </div>
       </div>
+    </section>
 
-      <!-- Group 3: Maintenance Mode -->
-      <div class="surface-card rounded-2xl p-6 space-y-4">
+    <!-- TAB 7: Navigation & Links -->
+    <section id="tab-nav" class="settings-tab-panel hidden surface-card rounded-2xl p-6 space-y-5">
+      <div class="border-b border-white/[0.07] pb-3">
+        <h2 class="text-xl font-black text-white">7. 🧭 إظهار/إخفاء الصفحات والأزرار في القائمة</h2>
+        <p class="text-xs sm:text-sm text-slate-400 font-bold mt-0.5">التحكم بروابط الشريط الجانبي وزر الدعم على Patreon.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label class="theme-elevated rounded-xl p-4 flex items-center justify-between gap-2 cursor-pointer">
+          <span class="text-sm font-extrabold text-white">📖 رابط منهجية التعريب</span>
+          <input id="settingNavShowMethodology" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)]" />
+        </label>
+        <label class="theme-elevated rounded-xl p-4 flex items-center justify-between gap-2 cursor-pointer">
+          <span class="text-sm font-extrabold text-white">💡 رابط اقتراح مشروع</span>
+          <input id="settingNavShowSuggestions" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)]" />
+        </label>
+        <label class="theme-elevated rounded-xl p-4 flex items-center justify-between gap-2 cursor-pointer">
+          <span class="text-sm font-extrabold text-white">🛠️ رابط الإبلاغ عن مشكلة</span>
+          <input id="settingNavShowReports" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)]" />
+        </label>
+        <label class="theme-elevated rounded-xl p-4 flex items-center justify-between gap-2 cursor-pointer">
+          <span class="text-sm font-extrabold text-white">❤️ زر/بطاقة Patreon</span>
+          <input id="settingNavShowPatreon" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)]" />
+        </label>
+      </div>
+
+      <label class="block space-y-1.5">
+        <span class="block text-xs font-extrabold text-slate-300">نص زر الدعم على Patreon</span>
+        <input id="settingPatreonBtnLabel" type="text" value="ادعمنا على Patreon" class="ui-input text-sm" />
+      </label>
+    </section>
+
+    <!-- TAB 8: Feature Gates & Maintenance -->
+    <section id="tab-features" class="settings-tab-panel hidden surface-card rounded-2xl p-6 space-y-6">
+      <div class="space-y-4">
         <div class="flex items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
           <div>
-            <h2 class="text-lg font-black text-white">3. 🛠️ وضع الصيانة والتطوير</h2>
-            <p class="text-xs text-slate-400 font-bold mt-0.5">يحجب الموقع عن الزوار مؤقتاً مع إبقاء الوصول متاحاً للمدير.</p>
+            <h2 class="text-xl font-black text-white">8. 🛠️ وضع الصيانة وبوابات التفاعل</h2>
+            <p class="text-xs sm:text-sm text-slate-400 font-bold mt-0.5">إغلاق الموقع مؤقتاً للصيانة والتحكم بقيود التعليقات والاقتراحات والبلاغات.</p>
           </div>
           <label class="inline-flex items-center gap-2 cursor-pointer text-sm font-extrabold text-amber-300">
-            <input id="settingMaintenanceMode" type="checkbox" class="w-4 h-4 accent-amber-500 rounded cursor-pointer" />
-            <span>تفعيل الصيانة</span>
+            <input id="settingMaintenanceMode" type="checkbox" class="w-4 h-4 accent-amber-500" />
+            <span>تفعيل وضع الصيانة</span>
           </label>
         </div>
 
-        <div class="space-y-1.5">
-          <label for="settingMaintenanceMessage" class="block text-xs font-extrabold text-slate-300">رسالة الصيانة للزوار</label>
-          <textarea
-            id="settingMaintenanceMessage"
-            rows="3"
-            class="ui-input text-sm resize-none"
-            placeholder="الموقع تحت الصيانة والتطوير حالياً، سنعود قريباً."
-          ></textarea>
-        </div>
-      </div>
-
-      <!-- Group 4: Feature Toggles -->
-      <div class="surface-card rounded-2xl p-6 space-y-4">
-        <div class="border-b border-white/[0.07] pb-3">
-          <h2 class="text-lg font-black text-white">4. 🎛️ التحكم بالميزات التفاعلية</h2>
-          <p class="text-xs text-slate-400 font-bold mt-0.5">تفعيل أو إيقاف التعليقات والاقتراحات والبلاغات الجديدة فوراً.</p>
-        </div>
-
-        <div class="space-y-3">
-          <label class="theme-elevated rounded-xl p-3.5 flex items-center justify-between gap-3 cursor-pointer">
-            <div>
-              <span class="block text-sm font-black text-white">💬 التعليقات والتقييمات</span>
-              <span class="block text-xs font-bold text-slate-400">السماح بالتعليق والتقييم داخل صفحات الألعاب.</span>
-            </div>
-            <input id="settingCommentsEnabled" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)] rounded cursor-pointer shrink-0" />
+        <div class="grid grid-cols-1 gap-3">
+          <label class="space-y-1.5">
+            <span class="block text-xs font-extrabold text-slate-300">عنوان شاشة الصيانة</span>
+            <input id="settingMaintenanceTitle" type="text" value="الموقع قيد التحديث والصيانة" class="ui-input text-sm" />
           </label>
-
-          <label class="theme-elevated rounded-xl p-3.5 flex items-center justify-between gap-3 cursor-pointer">
-            <div>
-              <span class="block text-sm font-black text-white">💡 اقتراح مشاريع جديدة</span>
-              <span class="block text-xs font-bold text-slate-400">السماح بإرسال اقتراحات جديدة في صفحة الاقتراحات.</span>
-            </div>
-            <input id="settingSuggestionsEnabled" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)] rounded cursor-pointer shrink-0" />
-          </label>
-
-          <label class="theme-elevated rounded-xl p-3.5 flex items-center justify-between gap-3 cursor-pointer">
-            <div>
-              <span class="block text-sm font-black text-white">🛠️ فتح بلاغات جديدة</span>
-              <span class="block text-xs font-bold text-slate-400">السماح بإرسال بلاغات جديدة في صفحة البلاغات.</span>
-            </div>
-            <input id="settingReportsEnabled" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)] rounded cursor-pointer shrink-0" />
+          <label class="space-y-1.5">
+            <span class="block text-xs font-extrabold text-slate-300">رسالة الصيانة للزوار</span>
+            <textarea id="settingMaintenanceMessage" rows="2" class="ui-input text-sm resize-none"></textarea>
           </label>
         </div>
       </div>
 
-      <!-- Group 5: Grid Layout & Default Sort -->
-      <div class="surface-card rounded-2xl p-6 space-y-4">
-        <div class="border-b border-white/[0.07] pb-3">
-          <h2 class="text-lg font-black text-white">5. 📐 تخطيط الشبكة والفرز الافتراضي</h2>
-          <p class="text-xs text-slate-400 font-bold mt-0.5">تحديد عدد الأعمدة وطريقة ترتيب البطاقات في الصفحة الرئيسية.</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="space-y-1.5">
-            <label for="settingGridColumns" class="block text-xs font-extrabold text-slate-300">عدد الأعمدة (سطح المكتب)</label>
-            <select id="settingGridColumns" class="ui-select text-sm">
-              <option value="2">عمودان (2 أعمدة واسعة)</option>
-              <option value="3" selected>3 أعمدة (الافتراضي المتوازن)</option>
-              <option value="4">4 أعمدة (كثافة عالية)</option>
-            </select>
-          </div>
-
-          <div class="space-y-1.5">
-            <label for="settingDefaultSort" class="block text-xs font-extrabold text-slate-300">الترتيب الافتراضي للمكتبة</label>
-            <select id="settingDefaultSort" class="ui-select text-sm">
-              <option value="newest" selected>الأحدث تحديثاً أولاً</option>
-              <option value="progress">الأعلى إنجازاً أولاً</option>
-              <option value="alphabetical">أبجدياً (A → Z)</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <!-- Group 6: Border Radius Mode -->
-      <div class="surface-card rounded-2xl p-6 space-y-4">
-        <div class="border-b border-white/[0.07] pb-3">
-          <h2 class="text-lg font-black text-white">6. 🧱 نمط استدارة الزوايا والهوية</h2>
-          <p class="text-xs text-slate-400 font-bold mt-0.5">التحكم بشكل حواف البطاقات والأزرار في جميع صفحات الموقع.</p>
-        </div>
-
-        <div class="space-y-1.5">
-          <label for="settingBorderRadiusMode" class="block text-xs font-extrabold text-slate-300">نمط الحواف (Border Radius)</label>
-          <select id="settingBorderRadiusMode" class="ui-select text-sm">
-            <option value="rounded" selected>دائري متوازن (Rounded — الافتراضي)</option>
-            <option value="sharp">حاد هندسي (Sharp Edges)</option>
-            <option value="pill">انسيابي ناعم (Pill &amp; Soft)</option>
-          </select>
-        </div>
-      </div>
-    </section>
-
-    <!-- Themes Picker (25 Dark Themes) -->
-    <section class="surface-card rounded-2xl p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] pb-3">
-        <h2 class="text-xl font-black text-white">🎨 القوالب الداكنة الفاخرة</h2>
-        <div class="flex items-center gap-3">
-          <span id="themeSaveStatus" class="text-sm font-extrabold text-emerald-300"></span>
-          <button id="resetDefaultThemeBtn" type="button" class="btn-ghost text-xs">↺ استعادة ثيم الفحم الياقوتي</button>
-        </div>
-      </div>
-      <div id="themesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5"></div>
-    </section>
-
-    <!-- Custom Color Picker -->
-    <section class="surface-card rounded-2xl p-6 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
-        <div>
-          <h2 class="text-xl font-black text-white">🖌️ تخصيص الألوان يدوياً</h2>
-          <p class="text-sm text-slate-300 mt-0.5">جرّب الألوان مباشرة ثم احفظها في قاعدة البيانات لتطبيقها على كامل الموقع.</p>
-        </div>
-        <span id="customActiveBadge" class="hidden px-3 py-1 rounded-full text-xs font-black bg-emerald-500 text-[#08090d]">
-          ✅ التخصيص اليدوي نشط حالياً
-        </span>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <label class="theme-elevated rounded-xl p-4 flex flex-col gap-2.5">
-          <span class="text-sm font-extrabold text-white">1. لون الخلفية الرئيسية</span>
-          <div class="flex items-center gap-3">
-            <input id="pickBgMain" type="color" value="#08090d" class="w-12 h-10 rounded-lg bg-transparent border border-white/20 cursor-pointer shrink-0" />
-            <input id="hexBgMain" type="text" dir="ltr" value="#08090d" class="ui-input text-sm font-mono" maxlength="7" />
-          </div>
-        </label>
-
-        <label class="theme-elevated rounded-xl p-4 flex flex-col gap-2.5">
-          <span class="text-sm font-extrabold text-white">2. لون البطاقات والأسطح</span>
-          <div class="flex items-center gap-3">
-            <input id="pickBgCard" type="color" value="#10121a" class="w-12 h-10 rounded-lg bg-transparent border border-white/20 cursor-pointer shrink-0" />
-            <input id="hexBgCard" type="text" dir="ltr" value="#10121a" class="ui-input text-sm font-mono" maxlength="7" />
-          </div>
-        </label>
-
-        <label class="theme-elevated rounded-xl p-4 flex flex-col gap-2.5">
-          <span class="text-sm font-extrabold text-white">3. لون التمييز الأساسي</span>
-          <div class="flex items-center gap-3">
-            <input id="pickAccentPrimary" type="color" value="#3b82f6" class="w-12 h-10 rounded-lg bg-transparent border border-white/20 cursor-pointer shrink-0" />
-            <input id="hexAccentPrimary" type="text" dir="ltr" value="#3b82f6" class="ui-input text-sm font-mono" maxlength="7" />
-          </div>
-        </label>
-
-        <label class="theme-elevated rounded-xl p-4 flex flex-col gap-2.5">
-          <span class="text-sm font-extrabold text-white">4. لون التمييز الثانوي</span>
-          <div class="flex items-center gap-3">
-            <input id="pickAccentSecondary" type="color" value="#60a5fa" class="w-12 h-10 rounded-lg bg-transparent border border-white/20 cursor-pointer shrink-0" />
-            <input id="hexAccentSecondary" type="text" dir="ltr" value="#60a5fa" class="ui-input text-sm font-mono" maxlength="7" />
-          </div>
-        </label>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <div class="flex flex-wrap items-center gap-3">
-          <button id="saveCustomThemeBtn" type="button" class="btn-gold">💾 حفظ الألوان المخصصة للجميع</button>
-          <button id="previewResetBtn" type="button" class="btn-sky">👁️ معاينة الألوان الحالية</button>
-        </div>
-        <span id="customSaveStatus" class="text-sm font-extrabold text-emerald-300"></span>
-      </div>
-    </section>
-
-    <!-- Upcoming Games Manager -->
-    <section class="surface-card rounded-2xl p-6 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
-        <div>
-          <h2 class="text-xl font-black text-white">⏳ إدارة ألعاب قريباً للتعريب</h2>
-          <p class="text-sm text-slate-300 mt-0.5">
-            أضف الألعاب القادمة عبر رابط Steam أو Steam App ID لعرضها في الصفحة الرئيسية مع إغلاق التحميل والتعليقات والبلاغات حتى الإطلاق.
-          </p>
-        </div>
-        <span id="upcomingStatusMsg" class="text-sm font-extrabold text-emerald-300"></span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
-        <div class="md:col-span-6 space-y-1.5">
-          <label for="upcomingSteamUrl" class="block text-sm font-extrabold text-white">
-            رابط اللعبة في Steam
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-white/[0.07]">
+        <div class="theme-elevated rounded-xl p-4 space-y-3">
+          <label class="flex items-center justify-between gap-2 cursor-pointer">
+            <span class="text-sm font-black text-white">💬 التعليقات</span>
+            <input id="settingCommentsEnabled" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)]" />
           </label>
-          <input
-            id="upcomingSteamUrl"
-            type="url"
-            dir="ltr"
-            placeholder="https://store.steampowered.com/app/1245620/ELDEN_RING/"
-            class="ui-input text-sm"
-          />
-        </div>
-
-        <div class="md:col-span-3 space-y-1.5">
-          <label for="upcomingAppId" class="block text-sm font-extrabold text-white">
-            Steam App ID
-          </label>
-          <input
-            id="upcomingAppId"
-            type="text"
-            dir="ltr"
-            inputmode="numeric"
-            placeholder="1245620"
-            class="ui-input text-sm font-mono"
-          />
-        </div>
-
-        <div class="md:col-span-3">
-          <button id="fetchSteamUpcomingBtn" type="button" class="btn-sky w-full py-2.5 text-sm">
-            🔍 جلب البيانات من Steam
-          </button>
-        </div>
-      </div>
-
-      <div id="upcomingPreviewCard" class="hidden theme-elevated rounded-2xl p-4 space-y-4 border-[var(--border-accent)]">
-        <div class="flex flex-wrap items-center gap-4">
-          <img id="upcomingPreviewCover" src="" alt="" class="w-40 h-24 object-cover rounded-xl border border-white/10 shrink-0" />
-          <div class="flex-1 min-w-[200px] space-y-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-lg text-xs font-black bg-[var(--bg-card)] text-[var(--accent-primary)] border border-[var(--border-accent)]">
-                ⏳ قريباً للتعريب
-              </span>
-              <span id="upcomingPreviewAppId" dir="ltr" class="text-xs font-bold text-[var(--accent-secondary)]"></span>
-            </div>
-            <h3 id="upcomingPreviewTitle" dir="ltr" class="text-xl font-black text-white text-start"></h3>
-            <a id="upcomingPreviewLink" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-300 hover:text-white underline inline-block" dir="ltr"></a>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-          <div class="md:col-span-9 space-y-1.5">
-            <label for="upcomingDevNote" class="block text-sm font-extrabold text-white">
-              ملاحظة المطور (اختياري)
+          <div class="grid grid-cols-2 gap-2">
+            <label class="space-y-1">
+              <span class="block text-[11px] font-bold text-slate-400">أقل طول</span>
+              <input id="settingCommentsMinLength" type="number" min="1" max="200" value="5" class="ui-input py-1.5 text-xs font-mono" />
             </label>
-            <input
-              id="upcomingDevNote"
-              type="text"
-              placeholder="مثال: جاري فك تشفير النصوص — أو قريباً ضمن القائمة القادمة"
-              class="ui-input text-sm"
-            />
+            <label class="space-y-1">
+              <span class="block text-[11px] font-bold text-slate-400">أقصى طول</span>
+              <input id="settingCommentsMaxLength" type="number" min="50" max="2000" value="500" class="ui-input py-1.5 text-xs font-mono" />
+            </label>
+          </div>
+        </div>
+
+        <div class="theme-elevated rounded-xl p-4 space-y-3">
+          <label class="flex items-center justify-between gap-2 cursor-pointer">
+            <span class="text-sm font-black text-white">💡 الاقتراحات</span>
+            <input id="settingSuggestionsEnabled" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)]" />
+          </label>
+          <label class="flex items-center justify-between gap-2 cursor-pointer pt-1 border-t border-white/[0.07]">
+            <span class="text-xs font-bold text-slate-300">إلزام رابط Steam</span>
+            <input id="settingSuggestionsRequireSteam" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)]" />
+          </label>
+        </div>
+
+        <div class="theme-elevated rounded-xl p-4 space-y-3">
+          <label class="flex items-center justify-between gap-2 cursor-pointer">
+            <span class="text-sm font-black text-white">🛠️ البلاغات</span>
+            <input id="settingReportsEnabled" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)]" />
+          </label>
+          <label class="flex items-center justify-between gap-2 cursor-pointer pt-1 border-t border-white/[0.07]">
+            <span class="text-xs font-bold text-slate-300">السماح بإرفاق صور</span>
+            <input id="settingReportsAllowImages" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)]" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 9: Security, Privacy & SEO -->
+    <section id="tab-security" class="settings-tab-panel hidden surface-card rounded-2xl p-6 space-y-5">
+      <div class="border-b border-white/[0.07] pb-3">
+        <h2 class="text-xl font-black text-white">9. 🛡️ الحماية، الخصوصية، والـ SEO</h2>
+        <p class="text-xs sm:text-sm text-slate-400 font-bold mt-0.5">حماية المحتوى والصور وبيانات محركات البحث.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <label class="theme-elevated rounded-xl p-4 flex items-center justify-between gap-2 cursor-pointer">
+          <span class="text-xs font-extrabold text-white">منع نسخ النصوص</span>
+          <input id="settingAntiCopyText" type="checkbox" class="w-4 h-4 accent-[var(--accent-primary)]" />
+        </label>
+        <label class="theme-elevated rounded-xl p-4 flex items-center justify-between gap-2 cursor-pointer">
+          <span class="text-xs font-extrabold text-white">منع الزر الأيمن على الصور</span>
+          <input id="settingAntiRightClickImages" type="checkbox" class="w-4 h-4 accent-[var(--accent-primary)]" />
+        </label>
+        <label class="theme-elevated rounded-xl p-4 flex items-center justify-between gap-2 cursor-pointer">
+          <span class="text-xs font-extrabold text-white">إظهار شارة حماية Rust WASM</span>
+          <input id="settingShowSecurityBadge" type="checkbox" checked class="w-4 h-4 accent-[var(--accent-primary)]" />
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 pt-2 border-t border-white/[0.07]">
+        <label class="space-y-1.5">
+          <span class="block text-xs font-extrabold text-slate-300">وصف الموقع لمحركات البحث (Meta Description)</span>
+          <textarea id="settingMetaDescription" rows="2" class="ui-input text-sm resize-none"></textarea>
+        </label>
+        <label class="space-y-1.5">
+          <span class="block text-xs font-extrabold text-slate-300">الكلمات المفتاحية (Meta Keywords)</span>
+          <input id="settingMetaKeywords" type="text" class="ui-input text-sm" />
+        </label>
+      </div>
+    </section>
+
+    <!-- TAB 10: Upcoming Games & Backup -->
+    <section id="tab-upcoming" class="settings-tab-panel hidden space-y-6">
+      <div class="surface-card rounded-2xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
+          <div>
+            <h2 class="text-xl font-black text-white">📦 النسخ الاحتياطي واستعادة الإعدادات (JSON)</h2>
+            <p class="text-xs text-slate-400 font-bold mt-0.5">تصدير كافة إعدادات مركز التحكم أو استيرادها من ملف JSON.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="exportSettingsBtn" type="button" class="btn-sky text-xs sm:text-sm">⬇️ تصدير JSON</button>
+            <label class="btn-ghost text-xs sm:text-sm cursor-pointer">
+              <span>⬆️ استيراد JSON</span>
+              <input id="importSettingsInput" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="surface-card rounded-2xl p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
+          <div>
+            <h2 class="text-xl font-black text-white">⏳ إدارة ألعاب قريباً للتعريب</h2>
+            <p class="text-xs sm:text-sm text-slate-400 font-bold mt-0.5">
+              أضف الألعاب القادمة عبر رابط Steam أو App ID مع إغلاق التحميل والتعليقات والبلاغات حتى الإطلاق.
+            </p>
+          </div>
+          <span id="upcomingStatusMsg" class="text-sm font-extrabold text-emerald-300"></span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+          <div class="md:col-span-6 space-y-1.5">
+            <label for="upcomingSteamUrl" class="block text-xs font-extrabold text-white">رابط اللعبة في Steam</label>
+            <input id="upcomingSteamUrl" type="url" dir="ltr" placeholder="https://store.steampowered.com/app/1245620/ELDEN_RING/" class="ui-input text-sm" />
+          </div>
+          <div class="md:col-span-3 space-y-1.5">
+            <label for="upcomingAppId" class="block text-xs font-extrabold text-white">Steam App ID</label>
+            <input id="upcomingAppId" type="text" dir="ltr" inputmode="numeric" placeholder="1245620" class="ui-input text-sm font-mono" />
           </div>
           <div class="md:col-span-3">
-            <button id="saveUpcomingGameBtn" type="button" class="btn-gold w-full py-2.5 text-sm">
-              ➕ إضافة للقائمة
-            </button>
+            <button id="fetchSteamUpcomingBtn" type="button" class="btn-sky w-full py-2.5 text-sm">🔍 جلب من Steam</button>
           </div>
         </div>
-      </div>
 
-      <div class="space-y-3 pt-2 border-t border-white/[0.07]">
-        <h3 class="text-base font-black text-white">📋 الألعاب القادمة المسجلة حالياً</h3>
-        <div id="upcomingGamesList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="theme-elevated rounded-xl p-4 text-sm font-bold text-slate-300">جاري تحميل القائمة...</div>
+        <div id="upcomingPreviewCard" class="hidden theme-elevated rounded-2xl p-4 space-y-4 border-[var(--border-accent)]">
+          <div class="flex flex-wrap items-center gap-4">
+            <img id="upcomingPreviewCover" src="" alt="" class="w-40 h-24 object-cover rounded-xl border border-white/10 shrink-0" />
+            <div class="flex-1 min-w-[200px] space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-black bg-[var(--bg-card)] text-[var(--accent-primary)] border border-[var(--border-accent)]">⏳ قريباً للتعريب</span>
+                <span id="upcomingPreviewAppId" dir="ltr" class="text-xs font-bold text-[var(--accent-secondary)]"></span>
+              </div>
+              <h3 id="upcomingPreviewTitle" dir="ltr" class="text-xl font-black text-white text-start"></h3>
+              <a id="upcomingPreviewLink" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-300 hover:text-white underline inline-block" dir="ltr"></a>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+            <div class="md:col-span-9 space-y-1.5">
+              <label for="upcomingDevNote" class="block text-xs font-extrabold text-white">ملاحظة المطور (اختياري)</label>
+              <input id="upcomingDevNote" type="text" placeholder="مثال: جاري فك تشفير النصوص" class="ui-input text-sm" />
+            </div>
+            <div class="md:col-span-3">
+              <button id="saveUpcomingGameBtn" type="button" class="btn-gold w-full py-2.5 text-sm">➕ إضافة للقائمة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3 pt-2 border-t border-white/[0.07]">
+          <h3 class="text-base font-black text-white">📋 الألعاب القادمة المسجلة حالياً</h3>
+          <div id="upcomingGamesList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="theme-elevated rounded-xl p-4 text-sm font-bold text-slate-300">جاري تحميل القائمة...</div>
+          </div>
         </div>
       </div>
     </section>

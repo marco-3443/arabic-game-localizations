@@ -288,6 +288,11 @@ async function init() {
   }
 
   reportForm.classList.remove('hidden');
+  if (!siteSettings.reports_allow_images) {
+    dropZone?.classList.add('hidden');
+    imagePreviews?.classList.add('hidden');
+    queuedFiles.length = 0;
+  }
   myReportsSection.classList.remove('hidden');
   await loadMyReports();
 }

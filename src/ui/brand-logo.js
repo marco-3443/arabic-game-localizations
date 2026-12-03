@@ -1,3 +1,5 @@
+import { getSiteSettings } from '../core/theme-engine.js';
+
 const BASE = import.meta.env.BASE_URL;
 
 export const BRAND_LOGO_SVG = `
@@ -60,16 +62,38 @@ export const BRAND_LOGO_SVG = `
   </svg>
 `;
 
+function escapeAttr(val) {
+  return String(val ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 export function renderBrandLogo({ href = BASE, compact = false } = {}) {
-  const sizeClass = compact ? 'w-10 h-10' : 'w-12 h-12';
+  const settings = getSiteSettings();
+  const brandName = escapeAttr(settings.site_brand_name || 'تعريب');
+  const devTag = escapeAttr(settings.site_developer_tag || 'wessam alghamdy63');
+  const sizePx = compact ? Math.min(40, settings.logo_size_px || 48) : (settings.logo_size_px || 48);
   const titleSize = compact ? 'text-base' : 'text-lg';
+
+  const customUrl = /^https?:\/\//i.test(settings.custom_logo_url || '')
+    ? settings.custom_logo_url
+    : `${BASE}logo.svg`;
+
+  let iconHtml = '';
+  if (settings.logo_mode === 'custom_url') {
+    iconHtml = `<img src="${escapeAttr(customUrl)}" alt="${brandName}" style="width:${sizePx}px;height:${sizePx}px;" class="rounded-xl border border-white/[0.07] bg-[#08090d] p-0.5 object-contain shrink-0 group-hover:border-[var(--border-accent)] transition" />`;
+  } else if (settings.logo_mode === 'svg_crest') {
+    iconHtml = `<img src="${BASE}logo.svg" alt="${brandName}" style="width:${sizePx}px;height:${sizePx}px;" class="rounded-xl border border-white/[0.07] bg-[#08090d] p-0.5 object-contain shrink-0 group-hover:border-[var(--border-accent)] transition" />`;
+  }
 
   return `
     <a href="${href}" class="inline-flex items-center gap-3 group shrink-0">
-      <img src="${BASE}logo.svg" alt="شعار تعريب" width="48" height="48" class="${sizeClass} rounded-xl border border-white/[0.07] bg-[#08090d] p-0.5 object-contain shrink-0 group-hover:border-[var(--border-accent)] transition" />
+      ${iconHtml}
       <span class="whitespace-nowrap text-start">
-        <span class="block ${titleSize} font-black tracking-tight text-white group-hover:text-[var(--accent-secondary)] transition leading-tight">تعريب</span>
-        <span class="block text-xs font-bold text-slate-400 leading-tight">wessam alghamdy63</span>
+        <span class="block ${titleSize} font-black tracking-tight text-white group-hover:text-[var(--accent-secondary)] transition leading-tight">${brandName}</span>
+        <span class="block text-xs font-bold text-slate-400 leading-tight">${devTag}</span>
       </span>
     </a>
   `;

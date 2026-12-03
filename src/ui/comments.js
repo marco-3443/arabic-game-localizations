@@ -1,4 +1,5 @@
 import { isAdminUser, supabase } from '../core/supabase.js';
+import { getSiteSettings } from '../core/theme-engine.js';
 import { escapeHtml } from './shell.js';
 import {
   shieldCheckRateLimit,
@@ -129,6 +130,18 @@ export async function mountGameComments({ container, gameId }) {
       }
       const cleanBody = shieldSanitizeText(textInput.value.trim());
       if (!cleanBody) return;
+
+      const { comments_min_length: minLen, comments_max_length: maxLen } = getSiteSettings();
+      if (cleanBody.length < minLen) {
+        feedback.textContent = `يجب أن لا يقل التعليق عن ${minLen} أحرف.`;
+        feedback.className = 'text-xs font-extrabold text-red-300';
+        return;
+      }
+      if (cleanBody.length > maxLen) {
+        feedback.textContent = `يجب أن لا يتجاوز التعليق ${maxLen} حرفاً.`;
+        feedback.className = 'text-xs font-extrabold text-red-300';
+        return;
+      }
 
       submitBtn.disabled = true;
       submitBtn.textContent = 'جاري النشر...';
