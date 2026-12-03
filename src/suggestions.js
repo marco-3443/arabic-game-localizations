@@ -32,6 +32,13 @@ const suggestionFeedback = document.getElementById('suggestionFeedback');
 const submitSuggestionBtn = document.getElementById('submitSuggestionBtn');
 const suggestionFilterPills = document.getElementById('suggestionFilterPills');
 const suggestionsGrid = document.getElementById('suggestionsGrid');
+const modeGameBtn = document.getElementById('modeGameBtn');
+const modeAppBtn = document.getElementById('modeAppBtn');
+const steamLookupBox = document.getElementById('steamLookupBox');
+const appLookupBox = document.getElementById('appLookupBox');
+const appTitleInput = document.getElementById('appTitleInput');
+const appUrlInput = document.getElementById('appUrlInput');
+const confirmAppBtn = document.getElementById('confirmAppBtn');
 
 let currentUser = null;
 let isAdmin = false;
@@ -118,10 +125,18 @@ function clearSelection() {
 
 function selectSteamGame(game) {
   selectedSteamGame = game;
-  confirmedCover.src = game.header_image;
-  confirmedCover.alt = game.title;
+  if (game.header_image) {
+    confirmedCover.src = game.header_image;
+    confirmedCover.alt = game.title;
+    confirmedCover.classList.remove('hidden');
+  } else {
+    confirmedCover.removeAttribute('src');
+    confirmedCover.classList.add('hidden');
+  }
   confirmedTitle.textContent = game.title;
-  confirmedAppId.textContent = `Steam App ID: ${game.app_id}`;
+  confirmedAppId.textContent = String(game.app_id).startsWith('app:')
+    ? `💻 برنامج • ${game.steam_url}`
+    : `Steam App ID: ${game.app_id}`;
   confirmedGameCard.classList.remove('hidden');
   steamResultsGrid.classList.add('hidden');
   steamSearchStatus.classList.add('hidden');
@@ -343,7 +358,14 @@ function renderSuggestions() {
       return `
         <article class="surface-card-hover rounded-2xl overflow-hidden flex flex-col">
           <div class="relative aspect-video w-full bg-[#060911] border-b border-[#1e293b] overflow-hidden">
-            <img src="${escapeHtml(s.header_image || '')}" alt="${escapeHtml(s.game_title)}" class="w-full h-full object-cover" loading="lazy" />
+            ${
+              s.header_image
+                ? `<img src="${escapeHtml(s.header_image)}" alt="${escapeHtml(s.game_title)}" class="w-full h-full object-cover" loading="lazy" />`
+                : `<div class="w-full h-full flex flex-col items-center justify-center gap-2 bg-[var(--bg-elevated)]">
+                     <span class="text-4xl">💻</span>
+                     <span class="text-xs font-extrabold text-[var(--accent-secondary)]">برنامج / أداة</span>
+                   </div>`
+            }
             ${
               isMine
                 ? `<span class="absolute top-3 right-3 px-3 py-1 rounded-lg text-xs font-black bg-[#060911]/90 text-[#fbbf24] border border-[#fbbf24]/60 shadow">
@@ -369,9 +391,13 @@ function renderSuggestions() {
 
               <div class="flex flex-wrap items-center justify-between gap-2 mt-2 text-xs sm:text-sm">
                 <a href="${escapeHtml(s.steam_url)}" target="_blank" rel="noopener noreferrer" class="text-[#38bdf8] hover:underline font-extrabold">
-                  🔗 Steam (#${escapeHtml(s.steam_app_id)})
+                  ${
+                    String(s.steam_app_id || '').startsWith('app:')
+                      ? '🔗 الرابط الرسمي / GitHub'
+                      : `🔗 Steam (#${escapeHtml(s.steam_app_id)})`
+                  }
                 </a>
-                <span class="text-slate-300 font-bold">اقترحها: <strong class="text-white">${escapeHtml(proposerName)}</strong></span>
+                <span class="text-slate-300 font-bold">اقترحه: <strong class="text-white">${escapeHtml(proposerName)}</strong></span>
               </div>
             </div>
 
@@ -489,6 +515,55 @@ steamSearchInput.addEventListener('input', () => {
 });
 steamUrlVerifyBtn.addEventListener('click', () => void verifySteamUrl());
 clearConfirmedBtn.addEventListener('click', clearSelection);
+
+modeGameBtn?.addEventListener('click', () => {
+  modeGameBtn.classList.add('active');
+  modeAppBtn?.classList.remove('active');
+  steamLookupBox?.classList.remove('hidden');
+  appLookupBox?.classList.add('hidden');
+  clearSelection();
+});
+
+modeAppBtn?.addEventListener('click', () => {
+  modeAppBtn.classList.add('active');
+  modeGameBtn?.classList.remove('active');
+  appLookupBox?.classList.remove('hidden');
+  steamLookupBox?.classList.add('hidden');
+  steamResultsGrid?.classList.add('hidden');
+  steamSearchStatus?.classList.add('hidden');
+  clearSelection();
+});
+
+confirmAppBtn?.addEventListener('click', () => {
+  const title = wasmSanitizeText(appTitleInput?.value?.trim() || '');
+  const rawUrl = appUrlInput?.value?.trim() || '';
+  if (!title || title.length < 2) {
+    showFeedback('يرجى كتابة اسم البرنامج أو الأداة أولاً.', true);
+    return;
+  }
+  let parsed;
+  try {
+    parsed = new URL(rawUrl);
+  } catch {
+    showFeedback('يرجى إدخال رابط رسمي صحيح يبدأ بـ https://', true);
+    return;
+  }
+  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+    showFeedback('الرابط يجب أن يكون بصيغة http أو https.', true);
+    return;
+  }
+  const slug = title
+    .toLowerCase()
+    .replace(/[^a-z0-9\u0600-\u06ff]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 48) || 'program';
+  selectSteamGame({
+    app_id: `app:${slug}`,
+    title,
+    steam_url: parsed.toString(),
+    header_image: '',
+  });
+});
 
 suggestionForm.addEventListener('submit', async (e) => {
   e.preventDefault();

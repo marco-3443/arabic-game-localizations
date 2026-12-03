@@ -152,12 +152,15 @@ function renderGamePage(game) {
 
         <div class="relative z-10 px-5 pt-4 space-y-2">
           <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-0.5 rounded-lg text-sm font-extrabold bg-[#060911]/90 text-white border border-[#1e293b]">
+              ${game.type === 'برنامج' ? '💻 برنامج' : '🎮 لعبة'}
+            </span>
             <span class="px-3 py-0.5 rounded-lg text-sm font-extrabold bg-[#060911]/90 text-[#38bdf8] border border-[#38bdf8]/40">
               ${escapeHtml(game.version)}
             </span>
             ${
               game.genre
-                ? `<span class="px-3 py-0.5 rounded-lg text-sm font-bold bg-[#060911]/90 text-white border border-[#1e293b]">🎮 ${escapeHtml(game.genre)}</span>`
+                ? `<span class="px-3 py-0.5 rounded-lg text-sm font-bold bg-[#060911]/90 text-white border border-[#1e293b]">${escapeHtml(game.genre)}</span>`
                 : ''
             }
             ${
@@ -177,7 +180,7 @@ function renderGamePage(game) {
         <!-- Right Column: Description, Features, Steps, Changelog -->
         <div class="lg:col-span-8 space-y-5">
           <section class="surface-card rounded-2xl p-5 space-y-3">
-            <h2 class="text-xl font-black text-white">📖 وصف اللعبة والتعريب</h2>
+            <h2 class="text-xl font-black text-white">📖 وصف المشروع والتعريب</h2>
             <p class="text-base text-white">${escapeHtml(game.description || '')}</p>
             <div class="rounded-xl bg-[#060911] border border-[#38bdf8]/40 px-4 py-2.5 text-sm sm:text-base font-extrabold text-[#38bdf8]">
               ✨ مُعرَّب باحترافية باستخدام الذكاء الاصطناعي مع التدقيق الشامل وضبط الخطوط
@@ -227,7 +230,7 @@ function renderGamePage(game) {
               ${downloadCtaHtml}
               ${shaBoxHtml}
               <a href="${escapeHtml(reportHref)}" class="btn-sky w-full py-3 px-4 rounded-xl text-base">
-                🛠️ الإبلاغ عن مشكلة في هذه اللعبة
+                🛠️ الإبلاغ عن مشكلة في هذا التعريب
               </a>
               <a href="https://www.patreon.com/cw/wessam_alghamdy63" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl text-base font-extrabold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/50 transition">
                 <span>❤️ ادعمنا على Patreon (اختياري)</span>

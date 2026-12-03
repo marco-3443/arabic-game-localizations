@@ -9,12 +9,14 @@ const CACHE_BUSTER = Date.now();
 const gamesGrid = document.getElementById('gamesGrid');
 const searchInput = document.getElementById('searchInput');
 const filterPills = document.getElementById('filterPills');
+const typeFilterPills = document.getElementById('typeFilterPills');
 const statTotal = document.getElementById('statTotal');
 const statCompleted = document.getElementById('statCompleted');
 const statInProgress = document.getElementById('statInProgress');
 
 let allGames = [];
 let activeFilter = 'all';
+let activeTypeFilter = 'all';
 let searchQuery = '';
 
 function resolveAsset(path) {
@@ -36,9 +38,11 @@ function updateStats(games) {
 function renderGames() {
   const q = searchQuery.trim().toLowerCase();
   const filtered = allGames.filter((g) => {
+    const projectType = g.type === 'برنامج' ? 'برنامج' : 'لعبة';
+    if (activeTypeFilter !== 'all' && projectType !== activeTypeFilter) return false;
     if (activeFilter !== 'all' && g.status !== activeFilter) return false;
     if (!q) return true;
-    return [g.title_en, g.engine, g.genre, g.type, g.release_tag, g.id]
+    return [g.title_en, g.engine, g.genre, projectType, g.release_tag, g.id]
       .join(' ')
       .toLowerCase()
       .includes(q);
@@ -61,6 +65,8 @@ function renderGames() {
       const imgCls = contain
         ? 'w-full h-full object-contain p-5 transition duration-300 group-hover:scale-105'
         : 'w-full h-full object-cover object-center transition duration-300 group-hover:scale-105';
+      const isApp = game.type === 'برنامج';
+      const typeBadgeLabel = isApp ? '💻 برنامج' : '🎮 لعبة';
       const gameHref = `${BASE}game.html?id=${encodeURIComponent(game.id)}`;
 
       return `
@@ -72,6 +78,9 @@ function renderGames() {
             <img src="${escapeHtml(resolveAsset(game.cover))}" alt="${escapeHtml(game.title_en)}" class="${imgCls}" loading="lazy" />
             <span class="absolute top-3 left-3 px-3 py-1 rounded-lg text-xs sm:text-sm font-black shadow-md ${badgeCls}">
               ${escapeHtml(game.status)}
+            </span>
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[var(--bg-main)]/90 text-white border border-[var(--border-subtle)]">
+              ${typeBadgeLabel}
             </span>
           </div>
 
@@ -135,6 +144,15 @@ async function init() {
     if (!btn) return;
     activeFilter = btn.getAttribute('data-filter') || 'all';
     filterPills.querySelectorAll('button[data-filter]').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderGames();
+  });
+
+  typeFilterPills?.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-type-filter]');
+    if (!btn) return;
+    activeTypeFilter = btn.getAttribute('data-type-filter') || 'all';
+    typeFilterPills.querySelectorAll('button[data-type-filter]').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
     renderGames();
   });

@@ -76,7 +76,7 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
     const navTabsHtml = `
       <a href="${homeHref}" class="${navLinkCls(isHome)}">🏠 الرئيسية</a>
       <a href="${methodologyHref}" class="${navLinkCls(isMethodology)}">📖 منهجية التعريب</a>
-      <a href="${suggestionsHref}" class="${navLinkCls(isSuggestions)}">💡 اقتراح لعبة</a>
+      <a href="${suggestionsHref}" class="${navLinkCls(isSuggestions)}">💡 اقتراح مشروع</a>
       <a href="${reportsHref}" class="${navLinkCls(isReports)}">🛠️ الإبلاغ عن مشكلة</a>
       ${
         user
@@ -140,7 +140,7 @@ export async function initNavbarAuth(headerId = 'siteHeader') {
             </svg>
           </span>
           <div class="whitespace-nowrap">
-            <div class="text-base sm:text-lg font-black tracking-tight text-white group-hover:text-[var(--accent-primary)] transition">تعريبات الألعاب العربية</div>
+            <div class="text-base sm:text-lg font-black tracking-tight text-white group-hover:text-[var(--accent-primary)] transition">تعريب</div>
             <div class="text-xs font-bold text-[var(--accent-secondary)]">wessam alghamdy63</div>
           </div>
         </a>

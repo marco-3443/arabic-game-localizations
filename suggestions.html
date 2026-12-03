@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://zggsutzcdmaixthxgpih.supabase.co wss://zggsutzcdmaixthxgpih.supabase.co https://store.steampowered.com https://corsproxy.io https://api.allorigins.win https://github.com https://*.githubusercontent.com; object-src 'none'; base-uri 'self';" />
-  <title>اقتراح لعبة للتعريب | wessam alghamdy63</title>
-  <meta name="description" content="اقترح ألعاب Steam للتعريب وصوّت للألعاب الأكثر طلباً" />
+  <title>اقتراح لعبة أو برنامج للتعريب — تعريب | wessam alghamdy63</title>
+  <meta name="description" content="اقترح ألعاب Steam أو برامج وأدوات للتعريب وصوّت للمشاريع الأكثر طلباً على منصة تعريب" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -17,9 +17,9 @@
     <!-- Header Banner -->
     <section class="surface-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
       <div class="space-y-1">
-        <h1 class="text-2xl sm:text-3xl font-black text-white">💡 اقتراح لعبة للتعريب</h1>
+        <h1 class="text-2xl sm:text-3xl font-black text-white">💡 اقتراح لعبة أو برنامج للتعريب</h1>
         <p class="text-base text-slate-200">
-          ابحث عن اللعبة في متجر <strong class="text-[#38bdf8]">Steam</strong> الرسمي لتأكيد وجودها، أو صوّت لاقتراحات اللاعبين الآخرين.
+          ابحث عن اللعبة في متجر <strong class="text-[#38bdf8]">Steam</strong> الرسمي، أو اقترح برنامجاً/أداة عبر رابطه الرسمي (GitHub أو الموقع الرسمي)، وصوّت للمشاريع الأكثر طلباً.
         </p>
       </div>
       <div class="px-4 py-2 rounded-xl bg-[#060911] border border-[#1e293b] flex items-center gap-2">
@@ -31,7 +31,7 @@
     <!-- Guest Login Prompt -->
     <div id="suggestionsLoginBox" class="hidden surface-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4 border-[#fbbf24]/50">
       <p class="text-base sm:text-lg font-extrabold text-white">
-        سجّل دخولك لتتمكن من اقتراح لعبة جديدة من Steam أو التصويت للألعاب المقترحة.
+        سجّل دخولك لتتمكن من اقتراح لعبة أو برنامج للتعريب أو التصويت للمقترحات.
       </p>
       <a id="suggestionsLoginBtn" href="./auth.html?redirect=suggestions.html" class="btn-gold">
         تسجيل الدخول / إنشاء حساب
@@ -40,7 +40,13 @@
 
     <!-- Suggestion Form (Authenticated Only) -->
     <form id="suggestionForm" class="hidden surface-card rounded-2xl p-5 space-y-4">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="flex flex-wrap items-center gap-2 border-b border-[var(--border-subtle)] pb-3">
+        <span class="text-sm font-extrabold text-slate-300">نوع المشروع المقترح:</span>
+        <button id="modeGameBtn" type="button" class="filter-btn active">🎮 لعبة (تحقق عبر Steam)</button>
+        <button id="modeAppBtn" type="button" class="filter-btn">💻 برنامج / أداة (رابط رسمي)</button>
+      </div>
+
+      <div id="steamLookupBox" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <!-- Search in Steam -->
         <div class="space-y-2">
           <label for="steamSearchInput" class="block text-sm sm:text-base font-extrabold text-white">
@@ -77,6 +83,36 @@
               تحقق
             </button>
           </div>
+        </div>
+      </div>
+
+      <!-- Program Official Link Box -->
+      <div id="appLookupBox" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+        <div class="lg:col-span-5 space-y-2">
+          <label for="appTitleInput" class="block text-sm sm:text-base font-extrabold text-white">
+            1. اسم البرنامج أو الأداة <span class="text-red-400">*</span>
+          </label>
+          <input
+            id="appTitleInput"
+            type="text"
+            placeholder="مثال: ShareX أو OBS Studio..."
+            class="ui-input"
+          />
+        </div>
+        <div class="lg:col-span-5 space-y-2">
+          <label for="appUrlInput" class="block text-sm sm:text-base font-extrabold text-white">
+            2. الرابط الرسمي (GitHub أو الموقع الرسمي) <span class="text-red-400">*</span>
+          </label>
+          <input
+            id="appUrlInput"
+            type="url"
+            dir="ltr"
+            placeholder="https://github.com/..."
+            class="ui-input"
+          />
+        </div>
+        <div class="lg:col-span-2">
+          <button id="confirmAppBtn" type="button" class="btn-sky w-full py-2.5">✓ تأكيد البرنامج</button>
         </div>
       </div>
 

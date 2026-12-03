@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://zggsutzcdmaixthxgpih.supabase.co wss://zggsutzcdmaixthxgpih.supabase.co https://store.steampowered.com https://corsproxy.io https://api.allorigins.win https://github.com https://*.githubusercontent.com; object-src 'none'; base-uri 'self';" />
-  <title>تعريبات الألعاب العربية | wessam alghamdy63</title>
-  <meta name="description" content="منصة نشر وتحديث تعريبات ألعاب الفيديو العربية بإشراف wessam alghamdy63" />
+  <title>تعريب | wessam alghamdy63</title>
+  <meta name="description" content="منصة تعريب لنشر وتحديث تعريبات الألعاب والبرامج العربية بإشراف wessam alghamdy63" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -19,7 +19,7 @@
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div class="space-y-0.5">
           <h1 class="text-2xl sm:text-3xl font-black text-white">مكتبة التعريبات العربية</h1>
-          <p class="text-sm sm:text-base text-slate-200 font-semibold">تعريبات مجانية عالية الجودة بالذكاء الاصطناعي والهندسة العكسية</p>
+          <p class="text-sm sm:text-base text-slate-200 font-semibold">تعريبات احترافية عالية الجودة للألعاب والبرامج بالذكاء الاصطناعي والهندسة العكسية</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
@@ -46,14 +46,20 @@
           <input
             id="searchInput"
             type="search"
-            placeholder="ابحث باسم اللعبة أو المحرك أو الوسم..."
+            placeholder="ابحث باسم اللعبة أو البرنامج أو المحرك أو الوسم..."
             autocomplete="off"
             class="w-full bg-transparent text-base font-semibold text-white placeholder:text-slate-400 focus:outline-none"
           />
         </div>
 
-        <div id="filterPills" class="flex flex-wrap gap-2" role="tablist">
-          <button type="button" data-filter="all" class="filter-btn active">الكل</button>
+        <div id="typeFilterPills" class="flex flex-wrap gap-2" role="tablist" aria-label="تصفية حسب النوع">
+          <button type="button" data-type-filter="all" class="filter-btn active">الكل</button>
+          <button type="button" data-type-filter="لعبة" class="filter-btn">🎮 ألعاب</button>
+          <button type="button" data-type-filter="برنامج" class="filter-btn">💻 برامج</button>
+        </div>
+
+        <div id="filterPills" class="flex flex-wrap gap-2" role="tablist" aria-label="تصفية حسب الحالة">
+          <button type="button" data-filter="all" class="filter-btn active">كل الحالات</button>
           <button type="button" data-filter="مكتمل" class="filter-btn">مكتمل 100%</button>
           <button type="button" data-filter="قيد التطوير" class="filter-btn">قيد التطوير</button>
         </div>

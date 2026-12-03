@@ -9,9 +9,9 @@ export function initFooter(footerId = 'siteFooter') {
   footer.innerHTML = `
     <div class="site-container flex flex-wrap items-center justify-between gap-4">
       <div class="space-y-1">
-        <div class="font-extrabold text-white">جميع الحقوق محفوظة © ${year} — <span class="text-[var(--accent-primary)]">wessam alghamdy63</span></div>
+        <div class="font-extrabold text-white">منصة <span class="text-[var(--accent-primary)]">تعريب</span> © ${year} — <span class="text-[var(--accent-secondary)]">wessam alghamdy63</span></div>
         <p class="text-sm text-slate-200 font-semibold">
-          جميع التعريبات مجانية ومطوّرة بالذكاء الاصطناعي والهندسة العكسية — تابع موقعنا الرسمي دائماً للحصول على أحدث التحديثات.
+          منصة تعريب لتعريب الألعاب والبرامج بالذكاء الاصطناعي والهندسة العكسية مجاناً — تابع موقعنا الرسمي دائماً للحصول على أحدث التحديثات.
         </p>
       </div>
       <a
