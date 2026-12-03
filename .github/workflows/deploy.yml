@@ -31,13 +31,14 @@ jobs:
         run: |
           rustup target add wasm32-unknown-unknown
 
-      - name: Run Rust Guard security audit
-        run: cargo run --manifest-path rust-guard/Cargo.toml -- --check-only
+      - name: Install wasm-pack
+        run: |
+          curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Build Rust Wasm & Vite site
+      - name: Run Rust Guard, Build WASM Shield & Vite Site
         run: npm run build
 
       - name: Setup Pages

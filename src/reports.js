@@ -9,6 +9,7 @@ import {
   wasmSanitizeFilename,
   wasmSanitizeText,
 } from './securityWasm.js';
+import { getRequestShieldToken } from './security/shield.js';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -259,6 +260,9 @@ reportForm.addEventListener('submit', async (e) => {
       const { data: pub } = supabase.storage.from('report-images').getPublicUrl(path);
       uploadedUrls.push(pub.publicUrl);
     }
+
+    const shieldToken = await getRequestShieldToken('submit_report');
+    if (!shieldToken) throw new Error('تعذر توليد بصمة الأمان.');
 
     const gameId = reportGame.value;
     const cleanTitle = wasmSanitizeText(reportTitle.value.trim());

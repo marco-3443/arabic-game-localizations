@@ -1,0 +1,27 @@
+[package]
+name = "rust_wasm_shield"
+version = "0.2.0"
+edition = "2021"
+description = "WebAssembly runtime security shield for arabic-game-localizations"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+js-sys = "0.3"
+sha2 = "0.10"
+wasm-bindgen = "0.2"
+
+[dependencies.web-sys]
+version = "0.3"
+features = [
+  "Document",
+  "Element",
+  "HtmlCollection",
+  "Location",
+  "Window",
+]
+
+[profile.release]
+opt-level = "s"
+lto = true

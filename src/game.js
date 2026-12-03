@@ -2,6 +2,7 @@ import './style.css';
 import { initNavbarAuth } from './authNav.js';
 import { initFooter } from './footer.js';
 import { initSecurityWasm, wasmVerifyGameEntry } from './securityWasm.js';
+import { verifyGamesJsonOrBlock } from './security/shield.js';
 import { mountGameComments } from './gameComments.js';
 
 const BASE = import.meta.env.BASE_URL;
@@ -345,7 +346,8 @@ async function init() {
   try {
     const res = await fetch(`${BASE}data/games.json?t=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
+    const rawText = await res.text();
+    const data = await verifyGamesJsonOrBlock(rawText);
     const games = Array.isArray(data.games) ? data.games : [];
     const game = games.find((g) => g.id === id);
     if (!game) {

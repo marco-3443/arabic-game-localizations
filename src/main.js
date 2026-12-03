@@ -1,6 +1,7 @@
 import './style.css';
 import { initNavbarAuth, escapeHtml } from './authNav.js';
 import { initFooter } from './footer.js';
+import { verifyGamesJsonOrBlock } from './security/shield.js';
 
 const BASE = import.meta.env.BASE_URL;
 const CACHE_BUSTER = Date.now();
@@ -141,7 +142,8 @@ async function init() {
   try {
     const res = await fetch(`${BASE}data/games.json?t=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
+    const rawText = await res.text();
+    const data = await verifyGamesJsonOrBlock(rawText);
     allGames = Array.isArray(data.games) ? data.games : [];
     updateStats(allGames);
     renderGames();

@@ -1,0 +1,1 @@
+C:\Users\fortn\Desktop\MyObsidian\arabic-game-localizations\tools\rust-wasm-shield\target\wasm32-unknown-unknown\release\rust_wasm_shield.wasm: C:\Users\fortn\Desktop\MyObsidian\arabic-game-localizations\tools\rust-wasm-shield\src\../../../src/security/generated_manifest.rs C:\Users\fortn\Desktop\MyObsidian\arabic-game-localizations\tools\rust-wasm-shield\src\lib.rs

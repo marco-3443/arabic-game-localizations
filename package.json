@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build:wasm": "cargo build --manifest-path rust-security/Cargo.toml --target wasm32-unknown-unknown --release && node -e \"const fs=require('fs');fs.mkdirSync('public/wasm',{recursive:true});fs.copyFileSync('rust-security/target/wasm32-unknown-unknown/release/rust_security.wasm','public/wasm/rust_security.wasm')\"",
-    "guard": "cargo run --manifest-path rust-guard/Cargo.toml -- --check-only",
-    "build": "npm run build:wasm && vite build",
+    "build:wasm": "wasm-pack build tools/rust-wasm-shield --target web --out-dir ../../src/wasm-shield",
+    "guard": "cargo run --release --manifest-path tools/rust-guard/Cargo.toml --",
+    "build": "npm run guard && npm run build:wasm && vite build && npm run guard -- --verify-dist",
     "preview": "vite preview"
   },
   "devDependencies": {

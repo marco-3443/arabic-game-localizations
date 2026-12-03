@@ -1,0 +1,9 @@
+C:\Users\fortn\Desktop\MyObsidian\arabic-game-localizations\tools\rust-wasm-shield\target\wasm32-unknown-unknown\debug\build\js-sys/0ac290dfe61b76b2\out\js_sys-0ac290dfe61b76b2.d: C:\Users\fortn\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\js-sys-0.3.107\src\lib.rs C:\Users\fortn\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\js-sys-0.3.107\src\futures\mod.rs C:\Users\fortn\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\js-sys-0.3.107\src\futures\jspi.rs C:\Users\fortn\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\js-sys-0.3.107\src\futures\queue.rs C:\Users\fortn\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\js-sys-0.3.107\src\futures\task\singlethread.rs
+
+C:\Users\fortn\Desktop\MyObsidian\arabic-game-localizations\tools\rust-wasm-shield\target\wasm32-unknown-unknown\debug\build\js-sys/0ac290dfe61b76b2\out\libjs_sys-0ac290dfe61b76b2.rmeta: C:\Users\fortn\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\js-sys-0.3.107\src\lib.rs C:\Users\fortn\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\js-sys-0.3.107\src\futures\mod.rs C:\Users\fortn\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\js-sys-0.3.107\src\futures\jspi.rs C:\Users\fortn\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\js-sys-0.3.107\src\futures\queue.rs C:\Users\fortn\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\js-sys-0.3.107\src\futures\task\singlethread.rs
+
+C:\Users\fortn\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\js-sys-0.3.107\src\lib.rs:
+C:\Users\fortn\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\js-sys-0.3.107\src\futures\mod.rs:
+C:\Users\fortn\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\js-sys-0.3.107\src\futures\jspi.rs:
+C:\Users\fortn\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\js-sys-0.3.107\src\futures\queue.rs:
+C:\Users\fortn\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\js-sys-0.3.107\src\futures\task\singlethread.rs:

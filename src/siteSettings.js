@@ -13,6 +13,7 @@ import {
   saveSiteTheme,
 } from './themeManager.js';
 import { getThemeById } from './themes.js';
+import { guardAdminEnvironment } from './security/shield.js';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -193,6 +194,9 @@ async function init() {
     window.location.replace(BASE);
     return;
   }
+
+  const envSafe = await guardAdminEnvironment();
+  if (!envSafe) return;
 
   currentAdmin = user;
   root.classList.remove('hidden');

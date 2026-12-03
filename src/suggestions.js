@@ -7,6 +7,7 @@ import {
   wasmCheckRateLimit,
   wasmSanitizeText,
 } from './securityWasm.js';
+import { getRequestShieldToken } from './security/shield.js';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -503,6 +504,9 @@ suggestionForm.addEventListener('submit', async (e) => {
   submitSuggestionBtn.textContent = 'جاري إرسال الاقتراح...';
 
   try {
+    const shieldToken = await getRequestShieldToken('submit_suggestion');
+    if (!shieldToken) throw new Error('تعذر توليد بصمة الأمان.');
+
     const cleanNotes = wasmSanitizeText(suggestionNotes.value.trim());
     const { error } = await supabase.from('game_suggestions').insert({
       steam_app_id: selectedSteamGame.app_id,
