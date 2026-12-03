@@ -5,29 +5,68 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://zggsutzcdmaixthxgpih.supabase.co wss://zggsutzcdmaixthxgpih.supabase.co https://store.steampowered.com https://corsproxy.io https://api.allorigins.win https://github.com https://*.githubusercontent.com; object-src 'none'; base-uri 'self';" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <title>التذاكر المفتوحة — تعريب | wessam alghamdy63</title>
+  <title>تذاكري المفتوحة — تعريب | wessam alghamdy63</title>
+  <meta name="description" content="متابعة التذاكر والمحادثات المباشرة مع مطور التعريب — منصة تعريب" />
 </head>
 <body class="min-h-screen flex flex-col">
   <header id="siteHeader"></header>
 
-  <main class="site-container py-6 space-y-5 flex-1">
-    <div id="ticketsLoginBox" class="hidden max-w-xl mx-auto surface-card rounded-2xl p-6 text-center space-y-4 border-[var(--border-accent)]">
-      <h1 class="text-2xl font-black text-white">💬 تذاكري المفتوحة</h1>
-      <p class="text-base text-slate-200">سجّل دخولك لمتابعة الردود والمحادثة مع مطور التعريب.</p>
-      <a href="./auth.html?redirect=tickets.html" class="btn-gold">تسجيل الدخول</a>
-    </div>
+  <main class="site-container py-6 space-y-6 flex-1">
+    <!-- Initial Session Check Box -->
+    <section id="ticketsLoadingBox" class="surface-card rounded-2xl p-8 text-center space-y-2">
+      <div class="text-base font-extrabold text-white">جاري التحقق من الجلسة...</div>
+      <p class="text-xs sm:text-sm text-slate-400 font-bold">يرجى الانتظار لحظة لتحميل تذاكرك المفتوحة.</p>
+    </section>
 
-    <section id="ticketsSection" class="hidden space-y-4">
-      <div class="surface-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 class="text-2xl font-black text-white">💬 التذاكر والمحادثات المفتوحة</h1>
-          <p class="text-sm sm:text-base text-slate-200 mt-0.5">تابع ردود المطور وتواصل معه مباشرة مع إمكانية إرسال الصور.</p>
+    <!-- Logged-Out Card -->
+    <section id="ticketsLoginBox" class="hidden max-w-xl mx-auto surface-card rounded-2xl p-7 text-center space-y-4 border-[var(--border-accent)]">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-[var(--accent-primary)]/15 border border-[var(--border-accent)] grid place-items-center text-2xl">
+        💬
+      </div>
+      <div class="space-y-1.5">
+        <h1 class="text-2xl font-black text-white">💬 تذاكري المفتوحة</h1>
+        <p class="text-sm sm:text-base text-slate-300 font-bold">
+          سجّل دخولك لمتابعة حالة بلاغاتك، عرض ردود المطور، وإرسال رسائل وصور مباشرة.
+        </p>
+      </div>
+      <div class="pt-1">
+        <a href="./auth.html?redirect=tickets.html" class="btn-gold px-6 py-2.5">
+          <span>تسجيل الدخول</span>
+          <span aria-hidden="true">←</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Logged-In Tickets Workspace -->
+    <section id="ticketsSection" class="hidden space-y-5">
+      <div class="surface-card rounded-2xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <h1 class="text-2xl sm:text-3xl font-black text-white">💬 تذاكري المفتوحة</h1>
+          <p class="text-sm sm:text-base text-slate-400 font-bold">
+            انقر على أي تذكرة لفتح نافذة المحادثة المباشرة مع مطور التعريب ومتابعة الردود.
+          </p>
         </div>
-        <a href="./reports.html" class="btn-sky text-sm">🛠️ فتح بلاغ جديد</a>
+        <a href="./reports.html" class="btn-gold text-sm sm:text-base px-5 py-2.5 shrink-0">
+          <span>+ فتح بلاغ جديد</span>
+        </a>
       </div>
 
-      <div id="ticketsList" class="space-y-4">
-        <div class="surface-card rounded-2xl p-8 text-center text-base font-bold text-white">جاري تحميل التذاكر...</div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div id="ticketsList" class="lg:col-span-5 space-y-3">
+          <div class="surface-card rounded-2xl p-8 text-center text-base font-bold text-white">
+            جاري تحميل التذاكر...
+          </div>
+        </div>
+
+        <div id="ticketChatPanel" class="lg:col-span-7 surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="py-12 text-center space-y-2">
+            <div class="text-3xl" aria-hidden="true">💬</div>
+            <h2 class="text-lg font-black text-white">اختر تذكرة لعرض المحادثة</h2>
+            <p class="text-sm text-slate-400 font-bold">
+              اضغط على أي بطاقة تذكرة من القائمة لعرض سجل المحادثة وإرسال رد أو صور.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
