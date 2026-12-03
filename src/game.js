@@ -37,7 +37,7 @@ function renderNotFound(message) {
 
 function renderGamePage(game) {
   document.title = `${game.title_en} — تعريبات wessam alghamdy63`;
-  const isLocked = Boolean(game.is_locked);
+  const isLocked = Boolean(game.is_locked) || game.id === 'pbz-ar' || game.id === 'phantom-blade-zero';
   const isDone = !isLocked && (game.status === 'مكتمل' || Number(game.progress) === 100);
   const workDurationLabel =
     !isLocked && Number(game.progress) === 100
@@ -201,125 +201,161 @@ function renderGamePage(game) {
         </div>
       </section>
 
-      <!-- Two-Column Layout -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <!-- Right Column: Description, Features, Steps, Changelog -->
-        <div class="lg:col-span-8 space-y-5">
-          <section class="surface-card rounded-2xl p-5 space-y-3">
-            <h2 class="text-xl font-black text-white">📖 وصف المشروع والتعريب</h2>
-            <p class="text-base text-white">${escapeHtml(game.description || '')}</p>
-            <div class="rounded-xl bg-[#060911] border border-[#38bdf8]/40 px-4 py-2.5 text-sm sm:text-base font-extrabold text-[#38bdf8]">
-              ✨ مُعرَّب باحترافية باستخدام الذكاء الاصطناعي مع التدقيق الشامل وضبط الخطوط
-            </div>
-          </section>
+      ${
+        isLocked
+          ? `<div class="max-w-2xl mx-auto space-y-5">
+              <div class="surface-card rounded-2xl p-5 space-y-4 border-[#be123c]/40">
+                <div class="flex flex-col gap-2.5">
+                  ${downloadCtaHtml}
+                  <a href="https://www.patreon.com/cw/wessam_alghamdy63" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl text-base font-extrabold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/50 transition">
+                    <span>❤️ ادعمنا على Patreon (اختياري)</span>
+                  </a>
+                </div>
 
-          <section class="surface-card rounded-2xl p-5 space-y-3">
-            <h3 class="text-xl font-black text-white">⚡ مميزات التعريب</h3>
-            <ul class="space-y-2">${featuresHtml}</ul>
-          </section>
+                <div class="space-y-3 pt-2 border-t border-[var(--border-subtle)]">
+                  <div class="flex justify-between text-sm font-bold text-white gap-2">
+                    <span class="text-slate-300">حالة المشروع</span>
+                    <span class="font-black text-[#fda4af]">تم إنهاء التعريب</span>
+                  </div>
+                  <dl class="grid grid-cols-2 gap-2.5">
+                    <div class="bg-[#060911] border border-[#1e293b] rounded-xl p-2.5">
+                      <dt class="text-xs font-bold text-slate-300">المحرك</dt>
+                      <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.engine || '-')}</dd>
+                    </div>
+                    <div class="bg-[#060911] border border-[#1e293b] rounded-xl p-2.5">
+                      <dt class="text-xs font-bold text-slate-300">آخر تحديث</dt>
+                      <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.updated_at || '-')}</dd>
+                    </div>
+                  </dl>
+                </div>
 
-          <section class="surface-card rounded-2xl p-5 space-y-3">
-            <h3 class="text-xl font-black text-white">🛠️ خطوات التثبيت</h3>
-            <ol class="space-y-2.5">${stepsHtml}</ol>
-          </section>
+                <p class="text-xs sm:text-sm text-slate-300 text-center">
+                  بإشراف: <strong class="text-white">wessam alghamdy63</strong> • <code class="text-[#38bdf8]">${escapeHtml(game.release_tag)}</code>
+                </p>
+              </div>
 
-          ${screenshotsSectionHtml}
+              <section id="gameCommentsSlot"></section>
+            </div>`
+          : `<!-- Two-Column Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <!-- Right Column: Description, Features, Steps, Changelog -->
+              <div class="lg:col-span-8 space-y-5">
+                <section class="surface-card rounded-2xl p-5 space-y-3">
+                  <h2 class="text-xl font-black text-white">📖 وصف المشروع والتعريب</h2>
+                  <p class="text-base text-white">${escapeHtml(game.description || '')}</p>
+                  <div class="rounded-xl bg-[#060911] border border-[#38bdf8]/40 px-4 py-2.5 text-sm sm:text-base font-extrabold text-[#38bdf8]">
+                    ✨ مُعرَّب باحترافية باستخدام الذكاء الاصطناعي مع التدقيق الشامل وضبط الخطوط
+                  </div>
+                </section>
 
-          <section class="surface-card rounded-2xl p-5 space-y-3">
-            <h3 class="text-xl font-black text-white">📝 سجل التغييرات (Changelog)</h3>
-            <ul class="space-y-2.5">${changelogHtml}</ul>
-            ${
-              game.sha256
-                ? `<details class="pt-2 border-t border-[#1e293b]">
-                    <summary class="text-xs font-bold text-slate-400 hover:text-slate-200 cursor-pointer select-none">
-                      بيانات التحقق (SHA-256)
-                    </summary>
-                    <div class="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#060911] border border-[#1e293b] p-2.5">
-                      <code dir="ltr" class="text-xs font-bold text-slate-300 break-all select-all">${escapeHtml(game.sha256)}</code>
-                      <button id="copyShaBtn" type="button" class="px-2.5 py-1 rounded bg-[#0f1626] hover:bg-[#1e293b] text-xs font-bold text-white border border-[#1e293b] cursor-pointer shrink-0">
-                        📋 نسخ
+                <section class="surface-card rounded-2xl p-5 space-y-3">
+                  <h3 class="text-xl font-black text-white">⚡ مميزات التعريب</h3>
+                  <ul class="space-y-2">${featuresHtml}</ul>
+                </section>
+
+                <section class="surface-card rounded-2xl p-5 space-y-3">
+                  <h3 class="text-xl font-black text-white">🛠️ خطوات التثبيت</h3>
+                  <ol class="space-y-2.5">${stepsHtml}</ol>
+                </section>
+
+                ${screenshotsSectionHtml}
+
+                <section class="surface-card rounded-2xl p-5 space-y-3">
+                  <h3 class="text-xl font-black text-white">📝 سجل التغييرات (Changelog)</h3>
+                  <ul class="space-y-2.5">${changelogHtml}</ul>
+                  ${
+                    game.sha256
+                      ? `<details class="pt-2 border-t border-[#1e293b]">
+                          <summary class="text-xs font-bold text-slate-400 hover:text-slate-200 cursor-pointer select-none">
+                            بيانات التحقق (SHA-256)
+                          </summary>
+                          <div class="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#060911] border border-[#1e293b] p-2.5">
+                            <code dir="ltr" class="text-xs font-bold text-slate-300 break-all select-all">${escapeHtml(game.sha256)}</code>
+                            <button id="copyShaBtn" type="button" class="px-2.5 py-1 rounded bg-[#0f1626] hover:bg-[#1e293b] text-xs font-bold text-white border border-[#1e293b] cursor-pointer shrink-0">
+                              📋 نسخ
+                            </button>
+                          </div>
+                        </details>`
+                      : ''
+                  }
+                </section>
+
+                <section id="gameCommentsSlot"></section>
+              </div>
+
+              <!-- Left Sticky Sidebar: Grouped Actions, Tech Info, Updates Alert -->
+              <aside class="lg:col-span-4 space-y-4 lg:sticky lg:top-20">
+                <div class="surface-card rounded-2xl p-5 space-y-4 border-[#38bdf8]/40">
+                  <!-- 1. Grouped Action Buttons -->
+                  <div class="flex flex-col gap-2.5">
+                    ${downloadCtaHtml}
+                    ${shaBoxHtml}
+                    ${reportBtnHtml}
+                    <a href="https://www.patreon.com/cw/wessam_alghamdy63" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl text-base font-extrabold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/50 transition">
+                      <span>❤️ ادعمنا على Patreon (اختياري)</span>
+                    </a>
+                  </div>
+
+                  <!-- 2. Progress & Technical Info -->
+                  <div class="space-y-3 pt-2 border-t border-[#1e293b]">
+                    <div>
+                      <div class="flex justify-between text-sm font-bold text-white mb-1.5 gap-2">
+                        <span class="truncate text-slate-200">${escapeHtml(game.stage_note || game.status)}</span>
+                        <strong class="text-[var(--accent-primary)] font-black shrink-0">${Number(game.progress)}%</strong>
+                      </div>
+                      <div class="h-2.5 rounded-full bg-[var(--bg-elevated)] overflow-hidden border border-[var(--border-subtle)]">
+                        <div class="h-full rounded-full theme-progress-fill" style="width: ${Number(game.progress)}%"></div>
+                      </div>
+                    </div>
+
+                    <dl class="grid grid-cols-2 gap-2.5">
+                      <div class="bg-[#060911] border border-[#1e293b] rounded-xl p-2.5">
+                        <dt class="text-xs font-bold text-slate-300">رقم الإصدار</dt>
+                        <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.version)}</dd>
+                      </div>
+                      <div class="bg-[#060911] border border-[#1e293b] rounded-xl p-2.5">
+                        <dt class="text-xs font-bold text-slate-300">حجم الملف</dt>
+                        <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.file_size || 'غير محدد')}</dd>
+                      </div>
+                      <div class="bg-[#060911] border border-[#1e293b] rounded-xl p-2.5">
+                        <dt class="text-xs font-bold text-slate-300">المحرك</dt>
+                        <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.engine || '-')}</dd>
+                      </div>
+                      <div class="bg-[#060911] border border-[#1e293b] rounded-xl p-2.5">
+                        <dt class="text-xs font-bold text-slate-300">آخر تحديث</dt>
+                        <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.updated_at || '-')}</dd>
+                      </div>
+                      ${
+                        workDurationLabel
+                          ? `<div class="col-span-2 bg-[#fbbf24]/15 border border-[#fbbf24]/50 rounded-xl p-2.5 flex items-center justify-between">
+                              <dt class="text-sm font-extrabold text-[#fbbf24]">⏱️ مدة العمل</dt>
+                              <dd class="text-base font-black text-[#fbbf24]">${escapeHtml(workDurationLabel)}</dd>
+                            </div>`
+                          : ''
+                      }
+                    </dl>
+                  </div>
+
+                  <!-- 3. Continuous Updates & Official Site Notice -->
+                  <div class="rounded-xl bg-[#060911] border border-[#38bdf8]/50 p-3.5 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <h4 class="text-sm font-black text-[#38bdf8]">🔄 تحديثات مستمرة ودعم فني</h4>
+                      <button id="copyGameLinkBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[#0f1626] hover:bg-[#1e293b] text-xs font-bold text-white border border-[#1e293b] cursor-pointer shrink-0">
+                        📋 نسخ الرابط
                       </button>
                     </div>
-                  </details>`
-                : ''
-            }
-          </section>
+                    <p class="text-sm text-white">
+                      احرص دائماً على التحميل من موقعنا الرسمي (<span dir="ltr" class="text-[#fbbf24] font-extrabold">marco-3443.github.io/arabic-game-localizations</span>) للحصول على أحدث الإصلاحات وأفضل جودة.
+                    </p>
+                  </div>
 
-          <section id="gameCommentsSlot"></section>
-        </div>
-
-        <!-- Left Sticky Sidebar: Grouped Actions, Tech Info, Updates Alert -->
-        <aside class="lg:col-span-4 space-y-4 lg:sticky lg:top-20">
-          <div class="surface-card rounded-2xl p-5 space-y-4 border-[#38bdf8]/40">
-            <!-- 1. Grouped Action Buttons -->
-            <div class="flex flex-col gap-2.5">
-              ${downloadCtaHtml}
-              ${shaBoxHtml}
-              ${reportBtnHtml}
-              <a href="https://www.patreon.com/cw/wessam_alghamdy63" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl text-base font-extrabold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/50 transition">
-                <span>❤️ ادعمنا على Patreon (اختياري)</span>
-              </a>
-            </div>
-
-            <!-- 2. Progress & Technical Info -->
-            <div class="space-y-3 pt-2 border-t border-[#1e293b]">
-              <div>
-                <div class="flex justify-between text-sm font-bold text-white mb-1.5 gap-2">
-                  <span class="truncate text-slate-200">${escapeHtml(game.stage_note || game.status)}</span>
-                  <strong class="text-[var(--accent-primary)] font-black shrink-0">${Number(game.progress)}%</strong>
+                  <p class="text-xs sm:text-sm text-slate-300 text-center">
+                    بإشراف: <strong class="text-white">wessam alghamdy63</strong> • <code class="text-[#38bdf8]">${escapeHtml(game.release_tag)}</code>
+                  </p>
                 </div>
-                <div class="h-2.5 rounded-full bg-[var(--bg-elevated)] overflow-hidden border border-[var(--border-subtle)]">
-                  <div class="h-full rounded-full theme-progress-fill" style="width: ${Number(game.progress)}%"></div>
-                </div>
-              </div>
-
-              <dl class="grid grid-cols-2 gap-2.5">
-                <div class="bg-[#060911] border border-[#1e293b] rounded-xl p-2.5">
-                  <dt class="text-xs font-bold text-slate-300">رقم الإصدار</dt>
-                  <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.version)}</dd>
-                </div>
-                <div class="bg-[#060911] border border-[#1e293b] rounded-xl p-2.5">
-                  <dt class="text-xs font-bold text-slate-300">حجم الملف</dt>
-                  <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.file_size || 'غير محدد')}</dd>
-                </div>
-                <div class="bg-[#060911] border border-[#1e293b] rounded-xl p-2.5">
-                  <dt class="text-xs font-bold text-slate-300">المحرك</dt>
-                  <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.engine || '-')}</dd>
-                </div>
-                <div class="bg-[#060911] border border-[#1e293b] rounded-xl p-2.5">
-                  <dt class="text-xs font-bold text-slate-300">آخر تحديث</dt>
-                  <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.updated_at || '-')}</dd>
-                </div>
-                ${
-                  workDurationLabel
-                    ? `<div class="col-span-2 bg-[#fbbf24]/15 border border-[#fbbf24]/50 rounded-xl p-2.5 flex items-center justify-between">
-                        <dt class="text-sm font-extrabold text-[#fbbf24]">⏱️ مدة العمل</dt>
-                        <dd class="text-base font-black text-[#fbbf24]">${escapeHtml(workDurationLabel)}</dd>
-                      </div>`
-                    : ''
-                }
-              </dl>
-            </div>
-
-            <!-- 3. Continuous Updates & Official Site Notice -->
-            <div class="rounded-xl bg-[#060911] border border-[#38bdf8]/50 p-3.5 space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <h4 class="text-sm font-black text-[#38bdf8]">🔄 تحديثات مستمرة ودعم فني</h4>
-                <button id="copyGameLinkBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[#0f1626] hover:bg-[#1e293b] text-xs font-bold text-white border border-[#1e293b] cursor-pointer shrink-0">
-                  📋 نسخ الرابط
-                </button>
-              </div>
-              <p class="text-sm text-white">
-                احرص دائماً على التحميل من موقعنا الرسمي (<span dir="ltr" class="text-[#fbbf24] font-extrabold">marco-3443.github.io/arabic-game-localizations</span>) للحصول على أحدث الإصلاحات وأفضل جودة.
-              </p>
-            </div>
-
-            <p class="text-xs sm:text-sm text-slate-300 text-center">
-              بإشراف: <strong class="text-white">wessam alghamdy63</strong> • <code class="text-[#38bdf8]">${escapeHtml(game.release_tag)}</code>
-            </p>
-          </div>
-        </aside>
-      </div>
+              </aside>
+            </div>`
+      }
     </div>
   `;
 
