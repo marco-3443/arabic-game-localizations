@@ -207,6 +207,44 @@
         "انسخ مجلد Cat Quest_Data إلى مجلد تثبيت لعبة Cat Quest الرئيسي ووافق على الاستبدال.",
         "شغّل اللعبة مباشرة؛ ستعمل باللغة العربية تلقائياً من أول تشغيل."
       ]
+    },
+    {
+      "id": "mod-organizer-2",
+      "release_tag": "mo2-ar",
+      "title_en": "Mod Organizer 2",
+      "type": "أداة تعديل",
+      "genre": "إدارة التعديلات / Modding",
+      "engine": "Qt 6",
+      "status": "مكتمل",
+      "stage_note": "مكتمل 100% — تفعيل العربية تلقائياً من أول تشغيل",
+      "progress": 100,
+      "version": "v2.5.2-ar",
+      "file_size": "213 KB",
+      "updated_at": "2026-12-03",
+      "cover": "covers/mo2.jpg",
+      "cover_mode": "cover",
+      "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/download/mo2-ar/ModOrganizer2-Arabic-v2.5.2.zip",
+      "sha256": "e858399852874a26bd71965422d5a6515189307cfd455ef3ba01775dba489566",
+      "description": "تعريب كامل بنسبة 100% لبرنامج Mod Organizer 2 (MO2) يشمل كافة المكونات الـ 37 (2,843 نصاً)، مع أولوية خاصة لمعالج الإعداد الأولي واختيار النسخة (نسخة عامة / نسخة محمولة) واللعبة والربط مع Nexus Mods، وتفعيل اللغة العربية تلقائياً من أول تشغيل.",
+      "features": [
+        "تعريب كامل بنسبة 100% للواجهة الرئيسية ومعالج الإعداد الأولي (Setup Wizard).",
+        "تعريب كافة الإضافات البرمجية ومديري التعديلات والمثبتات (FOMOD, BAIN, OMOD, Wizard) وإضافات الألعاب.",
+        "حماية كاملة لمتغيرات Qt (%1، %2، %n) ووسوم التنسيق (0 أخطاء بعد 5 جولات تدقيق).",
+        "تفعيل اللغة العربية تلقائياً من أول تشغيل عبر ملف ModOrganizer.ini المرفق (language=ar)."
+      ],
+      "changelog": [
+        {
+          "version": "v2.5.2-ar",
+          "date": "2026-12-03",
+          "notes": "الإصدار الكامل 100%: تعريب جميع المكونات الـ 37 (2,843 نصاً) مع دمج ترجمات Qt6 الأساسية وتفعيل العربية تلقائياً من أول تشغيل."
+        }
+      ],
+      "install_steps": [
+        "حمّل ملف التعريب ModOrganizer2-Arabic-v2.5.2.zip وفك الضغط عنه.",
+        "انسخ مجلد translations وملف ModOrganizer.ini إلى مجلد تثبيت Mod Organizer 2 ووافق على الاستبدال.",
+        "إذا كان لديك ملف ModOrganizer.ini سابق، أضف language=ar تحت قسم [Settings].",
+        "شغّل ModOrganizer.exe وسيعمل معالج الإعداد والبرنامج بالعربية فوراً."
+      ]
     }
   ]
 }
