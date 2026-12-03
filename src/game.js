@@ -37,7 +37,14 @@ function renderNotFound(message) {
 function renderGamePage(game) {
   document.title = `${game.title_en} — تعريبات wessam alghamdy63`;
   const isDone = game.status === 'مكتمل' || Number(game.progress) === 100;
-  const hasWorkHours = Number(game.progress) === 100 && Number(game.workHours) > 0;
+  const workDurationLabel =
+    Number(game.progress) === 100
+      ? game.workDuration
+        ? String(game.workDuration)
+        : Number(game.workHours) > 0
+          ? `${Number(game.workHours)} ساعة`
+          : ''
+      : '';
   const contain = game.cover_mode === 'contain' || (game.cover && game.cover.endsWith('.png'));
   const coverUrl = resolveAsset(game.cover);
 
@@ -164,8 +171,8 @@ function renderGamePage(game) {
                 : ''
             }
             ${
-              hasWorkHours
-                ? `<span class="px-3 py-0.5 rounded-lg text-sm font-extrabold bg-[#fbbf24] text-[#060911]">⏱️ مدة العمل: ${Number(game.workHours)} ساعة</span>`
+              workDurationLabel
+                ? `<span class="px-3 py-0.5 rounded-lg text-sm font-extrabold bg-[#fbbf24] text-[#060911]">⏱️ مدة العمل: ${escapeHtml(workDurationLabel)}</span>`
                 : ''
             }
           </div>
@@ -267,10 +274,10 @@ function renderGamePage(game) {
                   <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.updated_at || '-')}</dd>
                 </div>
                 ${
-                  hasWorkHours
+                  workDurationLabel
                     ? `<div class="col-span-2 bg-[#fbbf24]/15 border border-[#fbbf24]/50 rounded-xl p-2.5 flex items-center justify-between">
                         <dt class="text-sm font-extrabold text-[#fbbf24]">⏱️ مدة العمل</dt>
-                        <dd class="text-base font-black text-[#fbbf24]">${Number(game.workHours)} ساعة</dd>
+                        <dd class="text-base font-black text-[#fbbf24]">${escapeHtml(workDurationLabel)}</dd>
                       </div>`
                     : ''
                 }

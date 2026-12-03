@@ -57,7 +57,14 @@ function renderGames() {
   gamesGrid.innerHTML = filtered
     .map((game) => {
       const isDone = game.status === 'مكتمل' || Number(game.progress) === 100;
-      const showWorkHours = Number(game.progress) === 100 && Number(game.workHours) > 0;
+      const workDurationLabel =
+        Number(game.progress) === 100
+          ? game.workDuration
+            ? String(game.workDuration)
+            : Number(game.workHours) > 0
+              ? `${Number(game.workHours)} ساعة`
+              : ''
+          : '';
       const contain = isContainCover(game);
       const badgeCls = isDone
         ? 'bg-emerald-500 text-[#060911]'
@@ -101,8 +108,8 @@ function renderGames() {
               <span class="px-2.5 py-1 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-subtle)]">${escapeHtml(game.engine || '')}</span>
               <span class="px-2.5 py-1 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-subtle)]">${escapeHtml(game.file_size || '')}</span>
               ${
-                showWorkHours
-                  ? `<span class="px-2.5 py-1 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-accent)] text-[var(--accent-primary)] font-extrabold">⏱️ مدة العمل: ${Number(game.workHours)} ساعة</span>`
+                workDurationLabel
+                  ? `<span class="px-2.5 py-1 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-accent)] text-[var(--accent-primary)] font-extrabold">⏱️ مدة العمل: ${escapeHtml(workDurationLabel)}</span>`
                   : ''
               }
             </div>
