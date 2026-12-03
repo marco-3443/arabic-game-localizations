@@ -4,6 +4,7 @@ import { initFooter } from './footer.js';
 import { initSecurityWasm, wasmVerifyGameEntry } from './securityWasm.js';
 import { verifyGamesJsonOrBlock } from './security/shield.js';
 import { mountGameComments } from './gameComments.js';
+import { supabase } from './supabaseClient.js';
 
 const BASE = import.meta.env.BASE_URL;
 const root = document.getElementById('gamePageRoot');
@@ -342,11 +343,103 @@ function renderGamePage(game) {
   }
 }
 
+function renderUpcomingGamePage(u) {
+  document.title = `${u.title} — قريباً للتعريب — تعريب | wessam alghamdy63`;
+  root.innerHTML = `
+    <div class="space-y-5">
+      <section class="relative rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-card)] min-h-[220px] py-5 flex flex-col justify-between">
+        <img src="${escapeHtml(u.cover_url)}" alt="${escapeHtml(u.title)}" class="absolute inset-0 w-full h-full object-cover object-center opacity-50" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg-main)] via-[var(--bg-main)]/75 to-[var(--bg-main)]/35"></div>
+
+        <div class="relative z-10 px-5 flex items-center justify-between gap-3">
+          <a href="${escapeHtml(BASE)}" class="btn-ghost py-1.5 px-3.5 text-sm">← العودة للرئيسية</a>
+          <span class="px-3.5 py-1 rounded-lg text-sm font-black bg-[var(--bg-main)]/95 text-[var(--accent-primary)] border border-[var(--border-accent)]">
+            ⏳ ${escapeHtml(u.status_badge || 'قريباً للتعريب')}
+          </span>
+        </div>
+
+        <div class="relative z-10 px-5 pt-4 space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-0.5 rounded-lg text-sm font-extrabold bg-[var(--bg-main)]/90 text-white border border-[var(--border-subtle)]">
+              🎮 لعبة
+            </span>
+            <span dir="ltr" class="px-3 py-0.5 rounded-lg text-sm font-extrabold bg-[var(--bg-main)]/90 text-[var(--accent-secondary)] border border-[var(--border-subtle)]">
+              Steam #${escapeHtml(u.steam_app_id)}
+            </span>
+          </div>
+          <h1 dir="ltr" class="text-2xl sm:text-4xl font-black text-white text-start">
+            ${escapeHtml(u.title)}
+          </h1>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-8 space-y-5">
+          <section class="surface-card rounded-2xl p-5 space-y-3">
+            <h2 class="text-xl font-black text-white">⏳ حالة المشروع وملاحظة المطور</h2>
+            <p class="text-base text-slate-200 leading-relaxed">
+              ${escapeHtml(u.developer_note || 'هذه اللعبة مدرجة ضمن قائمة التعريبات القادمة على منصة تعريب. ترقّبوا صدور أول نسخة قريباً.')}
+            </p>
+            <div class="pt-1">
+              <a href="${escapeHtml(u.steam_url)}" target="_blank" rel="noopener noreferrer" class="btn-sky text-sm">
+                🔗 عرض صفحة اللعبة الرسمية في Steam
+              </a>
+            </div>
+          </section>
+
+          <section class="surface-card rounded-2xl p-6 text-center space-y-2 border-[var(--border-subtle)]">
+            <div class="text-3xl">🔒</div>
+            <h3 class="text-lg font-black text-white">التقييم والتعليقات مغلقة</h3>
+            <p class="text-sm sm:text-base font-bold text-slate-300">
+              التقييم والتعليقات مغلقة حتى صدور أول نسخة للتعريب.
+            </p>
+          </section>
+        </div>
+
+        <aside class="lg:col-span-4 space-y-4 lg:sticky lg:top-20">
+          <div class="surface-card rounded-2xl p-5 space-y-4 border-[var(--border-accent)]">
+            <button
+              type="button"
+              disabled
+              class="w-full py-3.5 px-5 rounded-xl text-base font-extrabold bg-[var(--bg-elevated)] text-slate-300 border border-[var(--border-subtle)] cursor-not-allowed"
+            >
+              🔒 التعريب قيد التجهيز — التحميل مغلق حالياً
+            </button>
+            <p class="text-xs sm:text-sm font-bold text-slate-300 text-center">
+              التحميل والتعليقات وفتح البلاغات غير متاحة قبل صدور الإصدار الأول.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  `;
+}
+
 async function init() {
   void initNavbarAuth();
   initFooter();
   await initSecurityWasm();
   const params = new URLSearchParams(window.location.search);
+  const upcomingId = params.get('upcoming');
+  if (upcomingId) {
+    try {
+      const { data, error } = await supabase
+        .from('upcoming_games')
+        .select('*')
+        .eq('steam_app_id', upcomingId.trim())
+        .maybeSingle();
+      if (error) throw error;
+      if (!data) {
+        renderNotFound(`لا توجد لعبة قادمة مسجلة بالمعرّف "${upcomingId}".`);
+        return;
+      }
+      renderUpcomingGamePage(data);
+    } catch (err) {
+      renderNotFound(`تعذر تحميل بيانات اللعبة القادمة: ${err.message}`);
+    }
+    return;
+  }
+
   const id = params.get('id');
   if (!id) {
     renderNotFound('لم يتم تحديد معرّف اللعبة في الرابط (?id=...).');

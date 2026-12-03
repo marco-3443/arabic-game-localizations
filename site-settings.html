@@ -87,6 +87,98 @@
         <span id="customSaveStatus" class="text-sm font-extrabold text-emerald-300"></span>
       </div>
     </section>
+
+    <!-- Upcoming Localizations Manager -->
+    <section class="surface-card rounded-2xl p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
+        <div>
+          <h2 class="text-xl font-black text-white">⏳ إدارة ألعاب قريباً للتعريب</h2>
+          <p class="text-sm text-slate-300 mt-0.5">
+            أضف الألعاب القادمة عبر رابط Steam أو Steam App ID لعرضها في الصفحة الرئيسية مع إغلاق التحميل والتعليقات والبلاغات حتى الإطلاق.
+          </p>
+        </div>
+        <span id="upcomingStatusMsg" class="text-sm font-extrabold text-emerald-300"></span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+        <div class="lg:col-span-5 space-y-1.5">
+          <label for="upcomingSteamUrl" class="block text-sm font-extrabold text-white">
+            رابط اللعبة في Steam
+          </label>
+          <input
+            id="upcomingSteamUrl"
+            type="url"
+            dir="ltr"
+            placeholder="https://store.steampowered.com/app/1245620/ELDEN_RING/"
+            class="ui-input text-sm"
+          />
+        </div>
+
+        <div class="lg:col-span-4 space-y-1.5">
+          <label for="upcomingAppId" class="block text-sm font-extrabold text-white">
+            Steam App ID
+          </label>
+          <input
+            id="upcomingAppId"
+            type="text"
+            dir="ltr"
+            inputmode="numeric"
+            placeholder="1245620"
+            class="ui-input text-sm font-mono"
+          />
+        </div>
+
+        <div class="lg:col-span-3">
+          <button id="fetchSteamUpcomingBtn" type="button" class="btn-sky w-full py-2.5 text-sm">
+            🔍 جلب بيانات اللعبة من Steam
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Steam Preview Before Saving -->
+      <div id="upcomingPreviewCard" class="hidden theme-elevated rounded-2xl p-4 space-y-4 border border-[var(--border-accent)]">
+        <div class="flex flex-wrap items-center gap-4">
+          <img id="upcomingPreviewCover" src="" alt="" class="w-40 h-24 object-cover rounded-xl border border-[var(--border-subtle)] shrink-0" />
+          <div class="flex-1 min-w-[200px] space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg text-xs font-black bg-[var(--bg-card)] text-[var(--accent-primary)] border border-[var(--border-accent)]">
+                ⏳ قريباً للتعريب
+              </span>
+              <span id="upcomingPreviewAppId" dir="ltr" class="text-xs font-bold text-[var(--accent-secondary)]"></span>
+            </div>
+            <h3 id="upcomingPreviewTitle" dir="ltr" class="text-xl font-black text-white text-start"></h3>
+            <a id="upcomingPreviewLink" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-300 hover:text-white underline inline-block" dir="ltr"></a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+          <div class="md:col-span-9 space-y-1.5">
+            <label for="upcomingDevNote" class="block text-sm font-extrabold text-white">
+              ملاحظة المطور (اختياري)
+            </label>
+            <input
+              id="upcomingDevNote"
+              type="text"
+              placeholder="مثال: جاري فك تشفير النصوص — أو قريباً ضمن القائمة القادمة"
+              class="ui-input text-sm"
+            />
+          </div>
+          <div class="md:col-span-3">
+            <button id="saveUpcomingGameBtn" type="button" class="btn-gold w-full py-2.5 text-sm">
+              ➕ إضافة للقائمة
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Existing Upcoming Games List -->
+      <div class="space-y-3 pt-2 border-t border-[var(--border-subtle)]">
+        <h3 class="text-base font-black text-white">📋 الألعاب القادمة المسجلة حالياً</h3>
+        <div id="upcomingGamesList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="theme-elevated rounded-xl p-4 text-sm font-bold text-slate-300">جاري تحميل القائمة...</div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer id="siteFooter"></footer>

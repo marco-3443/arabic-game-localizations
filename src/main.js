@@ -2,6 +2,7 @@ import './style.css';
 import { initNavbarAuth, escapeHtml } from './authNav.js';
 import { initFooter } from './footer.js';
 import { verifyGamesJsonOrBlock } from './security/shield.js';
+import { supabase } from './supabaseClient.js';
 
 const BASE = import.meta.env.BASE_URL;
 const CACHE_BUSTER = Date.now();
@@ -13,6 +14,7 @@ const typeFilterPills = document.getElementById('typeFilterPills');
 const statTotal = document.getElementById('statTotal');
 const statCompleted = document.getElementById('statCompleted');
 const statInProgress = document.getElementById('statInProgress');
+const statUpcoming = document.getElementById('statUpcoming');
 
 let allGames = [];
 let activeFilter = 'all';
@@ -33,6 +35,9 @@ function updateStats(games) {
   statTotal.textContent = String(games.length);
   statCompleted.textContent = String(games.filter((g) => g.status === 'مكتمل').length);
   statInProgress.textContent = String(games.filter((g) => g.status === 'قيد التطوير').length);
+  if (statUpcoming) {
+    statUpcoming.textContent = String(games.filter((g) => g.isUpcoming).length);
+  }
 }
 
 function renderGames() {
@@ -56,6 +61,51 @@ function renderGames() {
 
   gamesGrid.innerHTML = filtered
     .map((game) => {
+      if (game.isUpcoming) {
+        const upcomingHref = `${BASE}game.html?upcoming=${encodeURIComponent(game.steam_app_id)}`;
+        return `
+          <a
+            href="${escapeHtml(upcomingHref)}"
+            class="group surface-card-hover rounded-2xl overflow-hidden flex flex-col"
+          >
+            <div class="relative aspect-video w-full bg-[var(--bg-elevated)] overflow-hidden border-b border-[var(--border-subtle)]">
+              <img src="${escapeHtml(game.cover)}" alt="${escapeHtml(game.title_en)}" class="w-full h-full object-cover object-center transition duration-300 group-hover:scale-105 opacity-90" loading="lazy" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-lg text-xs sm:text-sm font-black bg-[var(--bg-main)]/95 text-[var(--accent-primary)] border border-[var(--border-accent)]">
+                ⏳ ${escapeHtml(game.status)}
+              </span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[var(--bg-main)]/90 text-white border border-[var(--border-subtle)]">
+                🎮 لعبة
+              </span>
+            </div>
+
+            <div class="p-5 flex flex-col gap-3 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 dir="ltr" class="text-xl font-black text-white truncate text-start group-hover:text-[var(--accent-primary)] transition">
+                    ${escapeHtml(game.title_en)}
+                  </h2>
+                  <div class="text-sm text-[var(--accent-secondary)] font-bold mt-0.5">Steam #${escapeHtml(game.steam_app_id)}</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[var(--bg-elevated)] text-slate-300 border border-[var(--border-subtle)] shrink-0">
+                  قيد التحضير
+                </span>
+              </div>
+
+              <div class="rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] px-3.5 py-2.5 text-sm font-bold text-slate-200">
+                ${escapeHtml(game.developer_note || 'هذه اللعبة مدرجة ضمن قائمة التعريبات القادمة — ترقّبوا الإطلاق قريباً.')}
+              </div>
+
+              <div class="mt-auto pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
+                <span class="text-xs sm:text-sm text-slate-400 font-semibold">${escapeHtml(game.updated_at)}</span>
+                <span class="px-4 py-2 rounded-xl text-sm font-extrabold bg-[var(--bg-elevated)] text-slate-300 border border-[var(--border-subtle)]">
+                  🔒 التحميل مغلق • قريباً
+                </span>
+              </div>
+            </div>
+          </a>
+        `;
+      }
+
       const isDone = game.status === 'مكتمل' || Number(game.progress) === 100;
       const workDurationLabel =
         Number(game.progress) === 100
@@ -169,7 +219,35 @@ async function init() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const rawText = await res.text();
     const data = await verifyGamesJsonOrBlock(rawText);
-    allGames = Array.isArray(data.games) ? data.games : [];
+    const publishedGames = Array.isArray(data.games) ? data.games : [];
+
+    let upcomingList = [];
+    try {
+      const { data: upData } = await supabase
+        .from('upcoming_games')
+        .select('*')
+        .order('created_at', { ascending: false });
+      if (Array.isArray(upData)) {
+        upcomingList = upData.map((u) => ({
+          id: `upcoming-${u.steam_app_id}`,
+          steam_app_id: u.steam_app_id,
+          steam_url: u.steam_url,
+          title_en: u.title,
+          type: 'لعبة',
+          genre: 'قريباً للتعريب',
+          engine: 'Steam',
+          status: u.status_badge || 'قريباً للتعريب',
+          cover: u.cover_url,
+          developer_note: u.developer_note || '',
+          updated_at: u.created_at ? new Date(u.created_at).toISOString().slice(0, 10) : '',
+          isUpcoming: true,
+        }));
+      }
+    } catch {
+      // Keep published games if upcoming fetch fails
+    }
+
+    allGames = [...publishedGames, ...upcomingList];
     updateStats(allGames);
     renderGames();
   } catch (err) {

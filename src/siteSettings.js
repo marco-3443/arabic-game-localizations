@@ -13,7 +13,7 @@ import {
   saveSiteTheme,
 } from './themeManager.js';
 import { getThemeById } from './themes.js';
-import { guardAdminEnvironment } from './security/shield.js';
+import { guardAdminEnvironment, shieldSanitizeText } from './security/shield.js';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -35,7 +35,21 @@ const saveCustomThemeBtn = document.getElementById('saveCustomThemeBtn');
 const previewResetBtn = document.getElementById('previewResetBtn');
 const customSaveStatus = document.getElementById('customSaveStatus');
 
+const upcomingSteamUrl = document.getElementById('upcomingSteamUrl');
+const upcomingAppId = document.getElementById('upcomingAppId');
+const fetchSteamUpcomingBtn = document.getElementById('fetchSteamUpcomingBtn');
+const upcomingPreviewCard = document.getElementById('upcomingPreviewCard');
+const upcomingPreviewCover = document.getElementById('upcomingPreviewCover');
+const upcomingPreviewTitle = document.getElementById('upcomingPreviewTitle');
+const upcomingPreviewAppId = document.getElementById('upcomingPreviewAppId');
+const upcomingPreviewLink = document.getElementById('upcomingPreviewLink');
+const upcomingDevNote = document.getElementById('upcomingDevNote');
+const saveUpcomingGameBtn = document.getElementById('saveUpcomingGameBtn');
+const upcomingGamesList = document.getElementById('upcomingGamesList');
+const upcomingStatusMsg = document.getElementById('upcomingStatusMsg');
+
 let currentAdmin = null;
+let fetchedUpcomingGame = null;
 
 function setStatus(el, msg, ok = true) {
   if (!el) return;
@@ -186,6 +200,235 @@ resetDefaultThemeBtn?.addEventListener('click', async () => {
   }
 });
 
+async function fetchSteamJsonWithFallback(targetUrl) {
+  const candidates = [
+    targetUrl,
+    `https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`,
+    `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+  ];
+  for (const url of candidates) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      const res = await fetch(url, { signal: controller.signal });
+      clearTimeout(timer);
+      if (!res.ok) continue;
+      return await res.json();
+    } catch {
+      // Try next fallback
+    }
+  }
+  throw new Error('تعذر الاتصال بمتجر Steam حالياً. تحقق من الاتصال وحاول مجدداً.');
+}
+
+function extractSteamAppIdFromUrl(urlStr) {
+  const match = String(urlStr || '').match(/store\.steampowered\.com\/app\/(\d+)/i);
+  return match ? match[1] : '';
+}
+
+upcomingSteamUrl?.addEventListener('input', () => {
+  const extracted = extractSteamAppIdFromUrl(upcomingSteamUrl.value.trim());
+  if (extracted && upcomingAppId) {
+    upcomingAppId.value = extracted;
+  }
+});
+
+upcomingAppId?.addEventListener('input', () => {
+  const cleanId = upcomingAppId.value.replace(/\D/g, '');
+  if (upcomingAppId.value !== cleanId) {
+    upcomingAppId.value = cleanId;
+  }
+  if (cleanId && upcomingSteamUrl) {
+    upcomingSteamUrl.value = `https://store.steampowered.com/app/${cleanId}/`;
+  }
+});
+
+fetchSteamUpcomingBtn?.addEventListener('click', async () => {
+  if (!isAdminUser(currentAdmin)) return;
+  let appId = upcomingAppId?.value.replace(/\D/g, '') || '';
+  if (!appId && upcomingSteamUrl?.value) {
+    appId = extractSteamAppIdFromUrl(upcomingSteamUrl.value.trim());
+    if (appId && upcomingAppId) upcomingAppId.value = appId;
+  }
+  if (!appId) {
+    setStatus(upcomingStatusMsg, 'يرجى إدخال رابط Steam صحيح أو رقم App ID أولاً.', false);
+    return;
+  }
+
+  fetchSteamUpcomingBtn.disabled = true;
+  fetchSteamUpcomingBtn.textContent = 'جاري الجلب...';
+  setStatus(upcomingStatusMsg, 'جاري جلب بيانات اللعبة من Steam...', true);
+
+  try {
+    const detailsUrl = `https://store.steampowered.com/api/appdetails?appids=${appId}&l=english`;
+    const json = await fetchSteamJsonWithFallback(detailsUrl);
+    const entry = json?.[appId];
+    if (!entry?.success || !entry?.data?.name) {
+      throw new Error(`لم يتم العثور على لعبة بالمعرّف ${appId} في Steam.`);
+    }
+
+    const title = String(entry.data.name).trim();
+    const coverUrl =
+      entry.data.header_image ||
+      `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${appId}/header.jpg`;
+    const libraryCoverUrl = `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${appId}/library_600x900.jpg`;
+    const steamUrl = `https://store.steampowered.com/app/${appId}/`;
+
+    if (upcomingSteamUrl) upcomingSteamUrl.value = steamUrl;
+    fetchedUpcomingGame = {
+      steam_app_id: appId,
+      steam_url: steamUrl,
+      title,
+      cover_url: coverUrl,
+      library_cover_url: libraryCoverUrl,
+    };
+
+    if (upcomingPreviewCover) {
+      upcomingPreviewCover.src = coverUrl;
+      upcomingPreviewCover.alt = title;
+    }
+    if (upcomingPreviewTitle) upcomingPreviewTitle.textContent = title;
+    if (upcomingPreviewAppId) upcomingPreviewAppId.textContent = `App ID: ${appId}`;
+    if (upcomingPreviewLink) {
+      upcomingPreviewLink.href = steamUrl;
+      upcomingPreviewLink.textContent = steamUrl;
+    }
+    upcomingPreviewCard?.classList.remove('hidden');
+    setStatus(upcomingStatusMsg, `✓ تم جلب بيانات "${title}" بنجاح!`, true);
+  } catch (err) {
+    upcomingPreviewCard?.classList.add('hidden');
+    fetchedUpcomingGame = null;
+    setStatus(upcomingStatusMsg, err.message || 'تعذر جلب البيانات من Steam.', false);
+  } finally {
+    fetchSteamUpcomingBtn.disabled = false;
+    fetchSteamUpcomingBtn.textContent = '🔍 جلب بيانات اللعبة من Steam';
+  }
+});
+
+async function loadUpcomingGamesList() {
+  if (!upcomingGamesList || !isAdminUser(currentAdmin)) return;
+  const { data, error } = await supabase
+    .from('upcoming_games')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    upcomingGamesList.innerHTML = `<div class="col-span-full theme-elevated rounded-xl p-4 text-sm font-bold text-red-300">تعذر جلب القائمة: ${escapeHtml(error.message)}</div>`;
+    return;
+  }
+
+  const rows = data || [];
+  if (rows.length === 0) {
+    upcomingGamesList.innerHTML =
+      '<div class="col-span-full theme-elevated rounded-xl p-4 text-sm font-bold text-slate-300">لا توجد ألعاب قادمة مسجلة حالياً.</div>';
+    return;
+  }
+
+  upcomingGamesList.innerHTML = rows
+    .map(
+      (g) => `
+      <div class="theme-elevated rounded-xl p-4 space-y-3 border border-[var(--border-subtle)]">
+        <div class="flex items-start gap-3">
+          <img src="${escapeHtml(g.cover_url)}" alt="${escapeHtml(g.title)}" class="w-28 h-16 object-cover rounded-lg border border-[var(--border-subtle)] shrink-0" />
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <h4 dir="ltr" class="text-base font-black text-white truncate">${escapeHtml(g.title)}</h4>
+              <span class="px-2 py-0.5 rounded text-[11px] font-black bg-[var(--bg-card)] text-[var(--accent-primary)] border border-[var(--border-accent)] shrink-0">
+                ${escapeHtml(g.status_badge || 'قريباً للتعريب')}
+              </span>
+            </div>
+            <a href="${escapeHtml(g.steam_url)}" target="_blank" rel="noopener noreferrer" dir="ltr" class="text-xs font-bold text-[var(--accent-secondary)] hover:underline block mt-0.5">
+              Steam #${escapeHtml(g.steam_app_id)}
+            </a>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <input
+            type="text"
+            data-upcoming-note="${escapeHtml(g.id)}"
+            value="${escapeHtml(g.developer_note || '')}"
+            placeholder="ملاحظة المطور..."
+            class="ui-input py-1.5 text-xs flex-1 min-w-0"
+          />
+          <button type="button" data-save-upcoming="${escapeHtml(g.id)}" class="btn-sky py-1.5 px-3 text-xs shrink-0">
+            💾 حفظ
+          </button>
+          <button type="button" data-del-upcoming="${escapeHtml(g.id)}" class="px-3 py-1.5 rounded-xl bg-red-500/20 border border-red-400/40 text-red-200 text-xs font-extrabold hover:bg-red-500/30 cursor-pointer shrink-0">
+            حذف
+          </button>
+        </div>
+      </div>
+    `
+    )
+    .join('');
+
+  upcomingGamesList.querySelectorAll('button[data-save-upcoming]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      if (!isAdminUser(currentAdmin)) return;
+      const id = btn.getAttribute('data-save-upcoming');
+      const input = upcomingGamesList.querySelector(`input[data-upcoming-note="${CSS.escape(id)}"]`);
+      const note = shieldSanitizeText(input?.value?.trim() || '');
+      const { error: upErr } = await supabase
+        .from('upcoming_games')
+        .update({ developer_note: note || null })
+        .eq('id', id);
+      if (upErr) {
+        setStatus(upcomingStatusMsg, `تعذر التحديث: ${upErr.message}`, false);
+      } else {
+        setStatus(upcomingStatusMsg, '✓ تم تحديث ملاحظة المطور.', true);
+      }
+    });
+  });
+
+  upcomingGamesList.querySelectorAll('button[data-del-upcoming]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      if (!isAdminUser(currentAdmin)) return;
+      const id = btn.getAttribute('data-del-upcoming');
+      const { error: delErr } = await supabase.from('upcoming_games').delete().eq('id', id);
+      if (delErr) {
+        setStatus(upcomingStatusMsg, `تعذر الحذف: ${delErr.message}`, false);
+      } else {
+        setStatus(upcomingStatusMsg, '✓ تم حذف اللعبة من قائمة قريباً.', true);
+        await loadUpcomingGamesList();
+      }
+    });
+  });
+}
+
+saveUpcomingGameBtn?.addEventListener('click', async () => {
+  if (!isAdminUser(currentAdmin) || !fetchedUpcomingGame) return;
+  saveUpcomingGameBtn.disabled = true;
+  const note = shieldSanitizeText(upcomingDevNote?.value?.trim() || '');
+
+  try {
+    const { error } = await supabase.from('upcoming_games').upsert(
+      {
+        steam_app_id: fetchedUpcomingGame.steam_app_id,
+        steam_url: fetchedUpcomingGame.steam_url,
+        title: fetchedUpcomingGame.title,
+        cover_url: fetchedUpcomingGame.cover_url,
+        library_cover_url: fetchedUpcomingGame.library_cover_url,
+        status_badge: 'قريباً للتعريب',
+        developer_note: note || null,
+      },
+      { onConflict: 'steam_app_id' }
+    );
+    if (error) throw error;
+
+    setStatus(upcomingStatusMsg, `✓ تمت إضافة "${fetchedUpcomingGame.title}" إلى قائمة قريباً للتعريب!`, true);
+    fetchedUpcomingGame = null;
+    if (upcomingSteamUrl) upcomingSteamUrl.value = '';
+    if (upcomingAppId) upcomingAppId.value = '';
+    if (upcomingDevNote) upcomingDevNote.value = '';
+    upcomingPreviewCard?.classList.add('hidden');
+    await loadUpcomingGamesList();
+  } catch (err) {
+    setStatus(upcomingStatusMsg, `تعذر الحفظ: ${err.message}`, false);
+  } finally {
+    saveUpcomingGameBtn.disabled = false;
+  }
+});
+
 async function init() {
   initFooter();
   const { data } = await supabase.auth.getUser();
@@ -207,6 +450,7 @@ async function init() {
   });
   renderThemesGrid();
   syncPickersFromTheme(getActiveThemeId(), getStoredCustomColors());
+  await loadUpcomingGamesList();
 }
 
 init();

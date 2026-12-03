@@ -85,6 +85,22 @@ fn validate_csp(file_label: &str, html: &str, errors: &mut Vec<String>) {
             ));
         }
     }
+
+    // Verify img-src allows Steam cover CDNs (shared.akamai.steamstatic.com / cdn.akamai.steamstatic.com or https:)
+    if let Some(img_pos) = csp_lower.find("img-src") {
+        let img_slice = &csp_lower[img_pos..];
+        let img_end = img_slice.find(';').unwrap_or(img_slice.len());
+        let img_directive = &img_slice[..img_end];
+        let allows_steam_imgs = img_directive.contains("https:")
+            || (img_directive.contains("shared.akamai.steamstatic.com")
+                && img_directive.contains("cdn.akamai.steamstatic.com"));
+        if !allows_steam_imgs {
+            errors.push(format!(
+                "{}: CSP img-src must allow Steam cover CDNs (shared.akamai.steamstatic.com / cdn.akamai.steamstatic.com or https:)",
+                file_label
+            ));
+        }
+    }
 }
 
 pub fn run_csp_audit(base_dir: &Path) -> Result<usize, Vec<String>> {

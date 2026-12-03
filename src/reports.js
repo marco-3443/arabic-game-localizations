@@ -297,6 +297,13 @@ async function init() {
   initFooter();
   await initSecurityWasm();
   currentUser = await initNavbarAuth();
+  const params = new URLSearchParams(window.location.search);
+  if (params.has('upcoming') || String(params.get('game') || '').startsWith('upcoming-')) {
+    loginRequiredBox.classList.remove('hidden');
+    loginRequiredBox.innerHTML =
+      '<p class="text-lg text-white font-extrabold">🔒 الإبلاغ عن المشاكل مغلق للألعاب القادمة حتى صدور أول نسخة للتعريب.</p><a href="./" class="btn-sky">← العودة للرئيسية</a>';
+    return;
+  }
   await loadGames();
 
   if (!currentUser) {
