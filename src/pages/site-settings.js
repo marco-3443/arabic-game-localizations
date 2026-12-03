@@ -1,6 +1,6 @@
-import '../styles/main.css';
-import { isAdminUser, supabase } from '../lib/supabase.js';
-import { escapeHtml, initFooter, initNavbarAuth } from '../lib/layout.js';
+import '../styles/theme.css';
+import { isAdminUser, supabase } from '../core/supabase.js';
+import { escapeHtml, initFooter, initShell } from '../ui/shell.js';
 import {
   DARK_THEMES,
   DEFAULT_THEME_ID,
@@ -11,7 +11,7 @@ import {
   previewCustomColors,
   saveCustomSiteTheme,
   saveSiteTheme,
-} from '../lib/theme-loader.js';
+} from '../core/theme-engine.js';
 import { guardAdminEnvironment, shieldSanitizeText } from '../security/shield.js';
 
 const BASE = import.meta.env.BASE_URL;
@@ -114,7 +114,7 @@ function renderThemesGrid() {
         class="text-start p-3.5 rounded-xl border transition cursor-pointer flex flex-col gap-2.5 ${
           active
             ? 'border-[var(--accent-primary)] ring-2 ring-[var(--accent-primary)]/40'
-            : 'border-[var(--border-subtle)] hover:border-[var(--accent-secondary)]'
+            : 'border-white/10 hover:border-[var(--accent-secondary)]'
         }"
         style="background-color: ${t.bgCard};"
       >
@@ -326,9 +326,9 @@ async function loadUpcomingGamesList() {
   upcomingGamesList.innerHTML = rows
     .map(
       (g) => `
-      <div class="theme-elevated rounded-xl p-4 space-y-3 border border-[var(--border-subtle)]">
+      <div class="theme-elevated rounded-xl p-4 space-y-3 border border-white/10">
         <div class="flex items-start gap-3">
-          <img src="${escapeHtml(g.cover_url)}" alt="${escapeHtml(g.title)}" class="w-28 h-16 object-cover rounded-lg border border-[var(--border-subtle)] shrink-0" />
+          <img src="${escapeHtml(g.cover_url)}" alt="${escapeHtml(g.title)}" class="w-28 h-16 object-cover rounded-lg border border-white/10 shrink-0" />
           <div class="min-w-0 flex-1">
             <div class="flex items-center justify-between gap-2">
               <h4 dir="ltr" class="text-base font-black text-white truncate">${escapeHtml(g.title)}</h4>
@@ -442,7 +442,7 @@ async function init() {
 
   currentAdmin = user;
   root.classList.remove('hidden');
-  void initNavbarAuth();
+  void initShell();
   await initSiteTheme((id, customColors) => {
     renderThemesGrid();
     syncPickersFromTheme(id, customColors);

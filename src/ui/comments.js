@@ -1,5 +1,5 @@
-import { supabase, isAdminUser } from './supabase.js';
-import { escapeHtml } from './layout.js';
+import { isAdminUser, supabase } from '../core/supabase.js';
+import { escapeHtml } from './shell.js';
 import {
   shieldCheckRateLimit,
   shieldSanitizeText,
@@ -21,7 +21,7 @@ function renderCircles(score, interactive = false) {
           class="w-7 h-7 rounded-full border-2 transition cursor-pointer ${
             filled
               ? 'bg-[var(--accent-primary)] border-[var(--accent-primary)] scale-105'
-              : 'bg-[var(--bg-elevated)] border-[var(--border-subtle)] hover:border-[var(--accent-primary)]'
+              : 'bg-[var(--bg-elevated)] border-white/15 hover:border-[var(--accent-primary)]'
           }"
         ></button>
       `;
@@ -29,7 +29,7 @@ function renderCircles(score, interactive = false) {
       html += `<span class="inline-block w-4 h-4 rounded-full border ${
         filled
           ? 'bg-[var(--accent-primary)] border-[var(--accent-primary)]'
-          : 'bg-[var(--bg-elevated)] border-[var(--border-subtle)]'
+          : 'bg-[var(--bg-elevated)] border-white/15'
       }"></span>`;
     }
   }
@@ -45,7 +45,7 @@ export async function mountGameComments({ container, gameId }) {
 
   container.innerHTML = `
     <div class="surface-card rounded-2xl p-5 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
         <div>
           <h3 class="text-xl font-black text-white">💬 التقييمات والتعليقات</h3>
           <p class="text-sm text-slate-300 mt-0.5">شارك رأيك حول جودة التعريب (التقييم من 5 دوائر).</p>
@@ -225,7 +225,7 @@ export async function mountGameComments({ container, gameId }) {
           : '';
 
         return `
-          <article class="theme-elevated rounded-xl p-4 space-y-2 border border-[var(--border-subtle)]">
+          <article class="theme-elevated rounded-xl p-4 space-y-2 border border-white/10">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <strong class="text-sm font-black text-white">${escapeHtml(c.user_name || 'لاعب')}</strong>

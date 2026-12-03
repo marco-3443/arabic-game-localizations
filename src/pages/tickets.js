@@ -1,11 +1,12 @@
-import '../styles/main.css';
-import { supabase } from '../lib/supabase.js';
-import { escapeHtml, initFooter, initNavbarAuth } from '../lib/layout.js';
+import '../styles/theme.css';
+import { supabase } from '../core/supabase.js';
+import { escapeHtml, initFooter, initShell } from '../ui/shell.js';
 import {
   fetchMessagesGrouped,
   mountTicketChat,
   subscribeReportMessages,
-} from '../lib/report-chat.js';
+} from '../ui/ticket-chat.js';
+import { initShield } from '../security/shield.js';
 
 const ticketsLoginBox = document.getElementById('ticketsLoginBox');
 const ticketsSection = document.getElementById('ticketsSection');
@@ -64,7 +65,7 @@ async function loadTickets() {
             <span class="text-xs font-black text-[var(--accent-secondary)]" dir="ltr">${escapeHtml(r.game_title || r.game_id)}</span>
             <h2 class="text-xl font-black text-white">${escapeHtml(r.title)}</h2>
           </div>
-          <span class="px-3 py-1 rounded-lg text-xs font-black bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--accent-primary)]">
+          <span class="px-3 py-1 rounded-lg text-xs font-black bg-[var(--bg-elevated)] border border-white/10 text-[var(--accent-primary)]">
             ${escapeHtml(r.status)}
           </span>
         </div>
@@ -93,7 +94,8 @@ async function loadTickets() {
 
 async function init() {
   initFooter();
-  currentUser = await initNavbarAuth();
+  await initShield();
+  currentUser = await initShell();
   if (!currentUser) {
     ticketsLoginBox.classList.remove('hidden');
     return;

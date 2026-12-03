@@ -1,7 +1,7 @@
-import '../styles/main.css';
-import { supabase } from '../lib/supabase.js';
-import { escapeHtml, initFooter, initNavbarAuth } from '../lib/layout.js';
-import { fetchMessagesGrouped } from '../lib/report-chat.js';
+import '../styles/theme.css';
+import { supabase } from '../core/supabase.js';
+import { escapeHtml, initFooter, initShell } from '../ui/shell.js';
+import { fetchMessagesGrouped } from '../ui/ticket-chat.js';
 import {
   getRequestShieldToken,
   initShield,
@@ -50,7 +50,7 @@ function renderPreviews() {
   imagePreviews.innerHTML = queuedFiles
     .map(
       (f, idx) => `
-      <div class="relative rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-elevated)] aspect-video">
+      <div class="relative rounded-xl overflow-hidden border border-white/10 bg-[var(--bg-elevated)] aspect-video">
         <img src="${URL.createObjectURL(f)}" class="w-full h-full object-cover" />
         <button type="button" data-rm-idx="${idx}" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/80 text-white text-xs font-black cursor-pointer">✕</button>
       </div>
@@ -164,7 +164,7 @@ async function loadMyReports() {
               <span class="text-xs font-black text-[var(--accent-secondary)]" dir="ltr">${escapeHtml(r.game_title || r.game_id)}</span>
               <h3 class="text-lg font-black text-white">${escapeHtml(r.title)}</h3>
             </div>
-            <span class="px-3 py-1 rounded-lg text-xs font-black bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--accent-primary)]">
+            <span class="px-3 py-1 rounded-lg text-xs font-black bg-[var(--bg-elevated)] border border-white/10 text-[var(--accent-primary)]">
               ${escapeHtml(r.status)}
             </span>
           </div>
@@ -172,11 +172,11 @@ async function loadMyReports() {
           ${
             imgs.length
               ? `<div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-                  ${imgs.map((u) => `<img src="${escapeHtml(u)}" data-lb="${escapeHtml(u)}" class="rounded-lg border border-[var(--border-subtle)] aspect-video object-cover cursor-pointer" />`).join('')}
+                  ${imgs.map((u) => `<img src="${escapeHtml(u)}" data-lb="${escapeHtml(u)}" class="rounded-lg border border-white/10 aspect-video object-cover cursor-pointer" />`).join('')}
                 </div>`
               : ''
           }
-          <div class="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-[var(--border-subtle)]">
+          <div class="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-white/10">
             <span>${new Date(r.created_at).toLocaleString('ar-SA')}</span>
             <a href="./tickets.html" class="text-[var(--accent-secondary)] font-extrabold hover:underline">💬 متابعة التذكرة (${msgCount})</a>
           </div>
@@ -259,7 +259,7 @@ reportForm.addEventListener('submit', async (e) => {
 async function init() {
   initFooter();
   await initShield();
-  currentUser = await initNavbarAuth();
+  currentUser = await initShell();
   const params = new URLSearchParams(window.location.search);
   if (params.has('upcoming') || String(params.get('game') || '').startsWith('upcoming-')) {
     loginRequiredBox.classList.remove('hidden');

@@ -1,11 +1,11 @@
-import '../styles/main.css';
-import { isAdminUser, supabase } from '../lib/supabase.js';
-import { escapeHtml, initFooter, initNavbarAuth } from '../lib/layout.js';
+import '../styles/theme.css';
+import { isAdminUser, supabase } from '../core/supabase.js';
+import { escapeHtml, initFooter, initShell } from '../ui/shell.js';
 import {
   fetchMessagesGrouped,
   mountTicketChat,
   subscribeReportMessages,
-} from '../lib/report-chat.js';
+} from '../ui/ticket-chat.js';
 import { guardAdminEnvironment } from '../security/shield.js';
 
 const BASE = import.meta.env.BASE_URL;
@@ -72,7 +72,7 @@ function renderReports() {
             ${imgs
               .map(
                 (u) =>
-                  `<img src="${escapeHtml(u)}" data-lightbox="${escapeHtml(u)}" class="rounded-xl border border-[var(--border-subtle)] aspect-video object-cover cursor-pointer hover:opacity-90" />`
+                  `<img src="${escapeHtml(u)}" data-lightbox="${escapeHtml(u)}" class="rounded-xl border border-white/10 aspect-video object-cover cursor-pointer hover:opacity-90" />`
               )
               .join('')}
           </div>`
@@ -216,7 +216,7 @@ async function init() {
 
   currentAdmin = user;
   adminRoot.classList.remove('hidden');
-  void initNavbarAuth();
+  void initShell();
   await loadGamesFilter();
   await fetchReports();
 

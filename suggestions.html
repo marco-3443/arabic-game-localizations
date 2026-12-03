@@ -4,21 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://zggsutzcdmaixthxgpih.supabase.co wss://zggsutzcdmaixthxgpih.supabase.co https://store.steampowered.com https://corsproxy.io https://api.allorigins.win https://github.com https://*.githubusercontent.com; object-src 'none'; base-uri 'self';" />
-  <title>اقتراح لعبة أو برنامج للتعريب — تعريب | wessam alghamdy63</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <title>اقتراح لعبة أو برنامج — تعريب | wessam alghamdy63</title>
   <meta name="description" content="اقترح ألعاب Steam أو برامج وأدوات للتعريب وصوّت للمشاريع الأكثر طلباً على منصة تعريب" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet" />
 </head>
 <body class="min-h-screen flex flex-col">
   <header id="siteHeader"></header>
 
-  <main class="site-container py-5 space-y-5 flex-1">
+  <main class="site-container py-6 space-y-5 flex-1">
     <section class="surface-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
       <div class="space-y-1">
         <h1 class="text-2xl sm:text-3xl font-black text-white">💡 اقتراح لعبة أو برنامج للتعريب</h1>
         <p class="text-base text-slate-200">
-          ابحث عن اللعبة في متجر <strong class="text-[var(--accent-secondary)]">Steam</strong> الرسمي، أو اقترح برنامجاً/أداة عبر رابطه الرسمي، وصوّت للمشاريع الأكثر طلباً.
+          ابحث عن اللعبة في متجر <strong class="text-[var(--accent-secondary)]">Steam</strong> الرسمي، أو اقترح برنامجاً عبر رابطه الرسمي، وصوّت للمشاريع الأكثر طلباً.
         </p>
       </div>
       <div class="px-4 py-2 rounded-xl theme-elevated flex items-center gap-2">
@@ -37,10 +35,12 @@
     </div>
 
     <form id="suggestionForm" class="hidden surface-card rounded-2xl p-5 space-y-4">
-      <div class="flex flex-wrap items-center gap-2 border-b border-[var(--border-subtle)] pb-3">
+      <div class="flex flex-wrap items-center gap-2 border-b border-white/10 pb-3">
         <span class="text-sm font-extrabold text-slate-300">نوع المشروع المقترح:</span>
-        <button id="modeGameBtn" type="button" class="filter-btn active">🎮 لعبة (تحقق عبر Steam)</button>
-        <button id="modeAppBtn" type="button" class="filter-btn">💻 برنامج / أداة (رابط رسمي)</button>
+        <div class="inline-flex items-center gap-1.5 p-1 rounded-xl bg-black/35 border border-white/10">
+          <button id="modeGameBtn" type="button" class="filter-btn active">🎮 لعبة (تحقق عبر Steam)</button>
+          <button id="modeAppBtn" type="button" class="filter-btn">💻 برنامج / أداة (رابط رسمي)</button>
+        </div>
       </div>
 
       <div id="steamLookupBox" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -115,7 +115,7 @@
 
       <div id="confirmedGameCard" class="hidden rounded-xl bg-emerald-500/15 border border-emerald-400/50 p-4 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3.5 min-w-0">
-          <img id="confirmedCover" src="" alt="" class="w-28 h-14 object-cover rounded-lg border border-[var(--border-subtle)] shrink-0" />
+          <img id="confirmedCover" src="" alt="" class="w-28 h-14 object-cover rounded-lg border border-white/10 shrink-0" />
           <div class="min-w-0">
             <div class="text-xs font-black text-emerald-300">✓ تم التحقق والتأكيد</div>
             <div id="confirmedTitle" dir="ltr" class="text-lg font-black text-white truncate"></div>
@@ -144,7 +144,7 @@
     </form>
 
     <section class="space-y-4">
-      <div id="suggestionFilterPills" class="flex flex-wrap gap-2">
+      <div id="suggestionFilterPills" class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-xl bg-black/35 border border-white/10">
         <button type="button" data-status-filter="all" class="filter-btn active">الكل (<span data-count="all">0</span>)</button>
         <button type="button" data-status-filter="قيد المراجعة" class="filter-btn">⏳ قيد المراجعة (<span data-count="قيد المراجعة">0</span>)</button>
         <button type="button" data-status-filter="مقبول / قيد التخطيط" class="filter-btn">✅ مقبول (<span data-count="مقبول / قيد التخطيط">0</span>)</button>

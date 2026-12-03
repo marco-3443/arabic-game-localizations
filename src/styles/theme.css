@@ -1,23 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --bg-main: #0a0a0c;
+  --bg-main: #09090b;
   --bg-card: #121215;
-  --bg-elevated: #1c1c20;
-  --border-subtle: #2b2b30;
+  --bg-elevated: #1b1b20;
+  --border-subtle: rgba(255, 255, 255, 0.10);
   --border-accent: rgba(234, 179, 8, 0.42);
   --accent-primary: #eab308;
-  --accent-primary-hover: #edbe2a;
+  --accent-primary-hover: #f59e0b;
   --accent-contrast: #09090b;
   --accent-secondary: #fde047;
-  --glow-shadow: rgba(234, 179, 8, 0.10);
+  --glow-shadow: rgba(234, 179, 8, 0.08);
 }
 
 @layer base {
   html {
-    font-size: clamp(15px, 0.78vw + 5px, 20px);
+    font-size: clamp(15px, 0.78vw + 5px, 19px);
     font-family: 'Cairo', sans-serif;
     scroll-behavior: smooth;
     overflow-x: hidden;
@@ -46,7 +48,7 @@
   li,
   dd,
   label {
-    color: #f1f5f9;
+    color: #e2e8f0;
     font-weight: 700;
     line-height: 1.65;
   }
@@ -54,13 +56,13 @@
 
 @layer components {
   .site-container {
-    @apply w-[94%] max-w-[1760px] mx-auto;
+    @apply w-[94%] max-w-[1720px] mx-auto;
   }
 
   .surface-card {
     background-color: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    box-shadow: 0 12px 32px rgba(2, 6, 23, 0.52);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
     transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
   }
 
@@ -70,7 +72,7 @@
 
   .surface-card-hover:hover {
     border-color: var(--border-accent);
-    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
   }
 
   .theme-elevated {
@@ -129,7 +131,7 @@
     @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-base font-extrabold transition cursor-pointer;
     background-color: var(--accent-primary);
     color: var(--accent-contrast);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
   }
 
   .btn-gold:hover {
@@ -160,13 +162,13 @@
   }
 
   .filter-btn {
-    @apply px-4 py-2 rounded-xl text-sm font-bold text-slate-200 transition cursor-pointer;
-    background-color: var(--bg-elevated);
-    border: 1px solid var(--border-subtle);
+    @apply px-3.5 py-2 rounded-lg text-sm font-bold text-slate-200 transition cursor-pointer;
+    background-color: transparent;
+    border: 1px solid transparent;
   }
 
   .filter-btn:hover {
-    border-color: var(--accent-secondary);
+    background-color: rgba(255, 255, 255, 0.06);
     color: #ffffff;
   }
 

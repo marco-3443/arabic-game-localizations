@@ -1,5 +1,5 @@
-import { supabase } from './supabase.js';
-import { escapeHtml } from './layout.js';
+import { supabase } from '../core/supabase.js';
+import { escapeHtml } from './shell.js';
 import {
   shieldSanitizeFilename,
   shieldSanitizeText,
@@ -76,7 +76,7 @@ export function mountTicketChat({
               ${imgs
                 .map(
                   (u) =>
-                    `<img src="${escapeHtml(u)}" data-chat-lightbox="${escapeHtml(u)}" class="rounded-lg border border-[var(--border-subtle)] aspect-video object-cover cursor-pointer hover:opacity-90" />`
+                    `<img src="${escapeHtml(u)}" data-chat-lightbox="${escapeHtml(u)}" class="rounded-lg border border-white/10 aspect-video object-cover cursor-pointer hover:opacity-90" />`
                 )
                 .join('')}
             </div>`
@@ -86,7 +86,7 @@ export function mountTicketChat({
           <div class="rounded-xl p-3 space-y-1 border ${
             m.is_admin
               ? 'bg-[var(--bg-card)] border-[var(--border-accent)]'
-              : 'bg-[var(--bg-elevated)] border-[var(--border-subtle)]'
+              : 'bg-[var(--bg-elevated)] border-white/10'
           }">
             <div class="flex items-center justify-between gap-2 text-xs">
               <span class="font-black ${m.is_admin ? 'text-[var(--accent-primary)]' : 'text-[var(--accent-secondary)]'}">
@@ -105,7 +105,7 @@ export function mountTicketChat({
   const isClosed = report.status === 'مغلق';
 
   container.innerHTML = `
-    <div class="rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] p-4 space-y-3">
+    <div class="rounded-xl bg-[var(--bg-main)] border border-white/10 p-4 space-y-3">
       <div class="text-sm font-black text-white">💬 محادثة التذكرة</div>
       <div data-chat-list class="space-y-2 max-h-80 overflow-y-auto pr-1">
         ${renderMessages(initialMessages)}
@@ -113,7 +113,7 @@ export function mountTicketChat({
       ${
         isClosed
           ? '<div class="text-xs font-extrabold text-slate-400">تم إغلاق هذه التذكرة.</div>'
-          : `<form data-chat-form class="space-y-2 pt-2 border-t border-[var(--border-subtle)]">
+          : `<form data-chat-form class="space-y-2 pt-2 border-t border-white/10">
               <div class="flex gap-2">
                 <input
                   type="text"
@@ -162,7 +162,7 @@ export function mountTicketChat({
     previews.innerHTML = queuedFiles
       .map(
         (f, i) => `
-          <div class="relative w-16 h-12 rounded-lg overflow-hidden border border-[var(--border-subtle)]">
+          <div class="relative w-16 h-12 rounded-lg overflow-hidden border border-white/10">
             <img src="${URL.createObjectURL(f)}" class="w-full h-full object-cover" />
             <button type="button" data-rm-chat-file="${i}" class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-black/80 text-white text-[10px] font-black">✕</button>
           </div>

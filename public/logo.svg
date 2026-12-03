@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="aglGold" x1="18" y1="12" x2="110" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="52%" stop-color="#eab308" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <linearGradient id="aglMetal" x1="64" y1="6" x2="64" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1b1c22" />
+      <stop offset="100%" stop-color="#0b0c10" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Dark Metallic Shield -->
+  <path
+    d="M64 8L112 25V62C112 91.5 91.2 111.6 64 120C36.8 111.6 16 91.5 16 62V25L64 8Z"
+    fill="url(#aglMetal)"
+    stroke="#2e313d"
+    stroke-width="3"
+  />
+  <!-- Inner Amber-Gold Bevel -->
+  <path
+    d="M64 15L105 29.5V61.5C105 86.5 87.2 104 64 112C40.8 104 23 86.5 23 61.5V29.5L64 15Z"
+    fill="none"
+    stroke="url(#aglGold)"
+    stroke-width="2"
+    stroke-opacity="0.72"
+  />
+
+  <!-- Left: Geometric D-Pad -->
+  <path
+    d="M36 53H43V46H51V53H58V61H51V68H43V61H36V53Z"
+    fill="url(#aglGold)"
+  />
+
+  <!-- Right: 4 Diamond Action Buttons -->
+  <path d="M84 44L89 49L84 54L79 49Z" fill="url(#aglGold)" />
+  <path d="M93 53L98 58L93 63L88 58Z" fill="url(#aglGold)" />
+  <path d="M84 62L89 67L84 72L79 67Z" fill="url(#aglGold)" />
+  <path d="M75 53L80 58L75 63L70 58Z" fill="url(#aglGold)" />
+
+  <!-- Bottom: Square Kufi Geometric "تعريب" Bar & Diacritics -->
+  <path
+    d="M37 83H91V89H72V97H65V89H53V97H46V89H37V83Z"
+    fill="#f8fafc"
+  />
+  <rect x="46" y="75" width="5" height="5" rx="1" fill="url(#aglGold)" />
+  <rect x="54" y="75" width="5" height="5" rx="1" fill="url(#aglGold)" />
+  <rect x="78" y="94" width="5" height="5" rx="1" fill="url(#aglGold)" />
+  <rect x="86" y="94" width="5" height="5" rx="1" fill="url(#aglGold)" />
+</svg>

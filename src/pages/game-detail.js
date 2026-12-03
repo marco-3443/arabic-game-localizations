@@ -1,7 +1,7 @@
-import '../styles/main.css';
-import { escapeHtml, initFooter, initNavbarAuth } from '../lib/layout.js';
-import { supabase } from '../lib/supabase.js';
-import { mountGameComments } from '../lib/game-comments.js';
+import '../styles/theme.css';
+import { escapeHtml, initFooter, initShell } from '../ui/shell.js';
+import { supabase } from '../core/supabase.js';
+import { mountGameComments } from '../ui/comments.js';
 import {
   initShield,
   shieldVerifyGameEntry,
@@ -33,7 +33,7 @@ function renderUpcomingGamePage(u) {
   document.title = `${u.title} — قريباً للتعريب — تعريب | wessam alghamdy63`;
   root.innerHTML = `
     <div class="space-y-5">
-      <section class="relative rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-card)] min-h-[220px] py-5 flex flex-col justify-between">
+      <section class="relative rounded-2xl overflow-hidden border border-white/10 bg-[var(--bg-card)] min-h-[220px] py-5 flex flex-col justify-between">
         <img src="${escapeHtml(u.cover_url)}" alt="${escapeHtml(u.title)}" class="absolute inset-0 w-full h-full object-cover object-center opacity-50" />
         <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg-main)] via-[var(--bg-main)]/75 to-[var(--bg-main)]/35"></div>
 
@@ -46,10 +46,10 @@ function renderUpcomingGamePage(u) {
 
         <div class="relative z-10 px-5 pt-4 space-y-2">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-3 py-0.5 rounded-lg text-sm font-extrabold bg-[var(--bg-main)]/90 text-white border border-[var(--border-subtle)]">
+            <span class="px-3 py-0.5 rounded-lg text-sm font-extrabold bg-[var(--bg-main)]/90 text-white border border-white/10">
               🎮 لعبة
             </span>
-            <span dir="ltr" class="px-3 py-0.5 rounded-lg text-sm font-extrabold bg-[var(--bg-main)]/90 text-[var(--accent-secondary)] border border-[var(--border-subtle)]">
+            <span dir="ltr" class="px-3 py-0.5 rounded-lg text-sm font-extrabold bg-[var(--bg-main)]/90 text-[var(--accent-secondary)] border border-white/10">
               Steam #${escapeHtml(u.steam_app_id)}
             </span>
           </div>
@@ -73,7 +73,7 @@ function renderUpcomingGamePage(u) {
             </div>
           </section>
 
-          <section class="surface-card rounded-2xl p-6 text-center space-y-2 border-[var(--border-subtle)]">
+          <section class="surface-card rounded-2xl p-6 text-center space-y-2">
             <div class="text-3xl">🔒</div>
             <h3 class="text-lg font-black text-white">التقييم والتعليقات مغلقة</h3>
             <p class="text-sm sm:text-base font-bold text-slate-300">
@@ -87,7 +87,7 @@ function renderUpcomingGamePage(u) {
             <button
               type="button"
               disabled
-              class="w-full py-3.5 px-5 rounded-xl text-base font-extrabold bg-[var(--bg-elevated)] text-slate-300 border border-[var(--border-subtle)] cursor-not-allowed"
+              class="w-full py-3.5 px-5 rounded-xl text-base font-extrabold bg-[var(--bg-elevated)] text-slate-300 border border-white/10 cursor-not-allowed"
             >
               🔒 التعريب قيد التجهيز — التحميل مغلق حالياً
             </button>
@@ -135,7 +135,7 @@ function renderGamePage(game) {
   const stepsHtml = (game.install_steps || [])
     .map(
       (s, i) => `<li class="flex items-start gap-3 text-base text-slate-100">
-        <span class="w-7 h-7 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--accent-primary)] font-black grid place-items-center shrink-0 text-sm">${i + 1}</span>
+        <span class="w-7 h-7 rounded-lg bg-[var(--bg-elevated)] border border-white/10 text-[var(--accent-primary)] font-black grid place-items-center shrink-0 text-sm">${i + 1}</span>
         <span class="pt-0.5">${escapeHtml(s)}</span>
       </li>`
     )
@@ -143,7 +143,7 @@ function renderGamePage(game) {
 
   const changelogHtml = (game.changelog || [])
     .map(
-      (c) => `<li class="rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] p-3.5 space-y-1">
+      (c) => `<li class="rounded-xl bg-[var(--bg-elevated)] border border-white/10 p-3.5 space-y-1">
         <div class="flex items-center justify-between gap-2">
           <strong class="text-sm font-black text-[var(--accent-secondary)]">${escapeHtml(c.version)}</strong>
           <span class="text-xs font-bold text-slate-400">${escapeHtml(c.date)}</span>
@@ -184,7 +184,7 @@ function renderGamePage(game) {
       : `<button
           type="button"
           disabled
-          class="w-full py-3.5 px-5 rounded-xl text-base font-extrabold bg-[var(--bg-elevated)] text-slate-300 border border-[var(--border-subtle)] cursor-not-allowed"
+          class="w-full py-3.5 px-5 rounded-xl text-base font-extrabold bg-[var(--bg-elevated)] text-slate-300 border border-white/10 cursor-not-allowed"
         >
           ${hasDownload ? '⚠ تم حجب الرابط لعدم اجتياز التحقق الأمني' : 'قريباً — بانتظار رفع الملف'}
         </button>`;
@@ -198,7 +198,7 @@ function renderGamePage(game) {
 
   root.innerHTML = `
     <div class="space-y-5">
-      <section class="relative rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-card)] min-h-[210px] py-5 flex flex-col justify-between">
+      <section class="relative rounded-2xl overflow-hidden border border-white/10 bg-[var(--bg-card)] min-h-[210px] py-5 flex flex-col justify-between">
         ${
           contain
             ? `<img src="${escapeHtml(coverUrl)}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-15 blur-xl scale-110" />
@@ -216,15 +216,15 @@ function renderGamePage(game) {
 
         <div class="relative z-10 px-5 pt-4 space-y-2">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-3 py-0.5 rounded-lg text-sm font-extrabold bg-[var(--bg-main)]/90 text-white border border-[var(--border-subtle)]">
-              ${game.type === 'برنامج' ? '💻 برنامج' : '🎮 لعبة'}
+            <span class="px-3 py-0.5 rounded-lg text-sm font-extrabold bg-[var(--bg-main)]/90 text-white border border-white/10">
+              ${game.type === 'برنامج' || game.type === 'أداة تعديل' ? '💻 برنامج' : '🎮 لعبة'}
             </span>
-            <span class="px-3 py-0.5 rounded-lg text-sm font-extrabold bg-[var(--bg-main)]/90 text-[var(--accent-secondary)] border border-[var(--border-subtle)]">
+            <span class="px-3 py-0.5 rounded-lg text-sm font-extrabold bg-[var(--bg-main)]/90 text-[var(--accent-secondary)] border border-white/10">
               ${escapeHtml(game.version)}
             </span>
             ${
               game.genre
-                ? `<span class="px-3 py-0.5 rounded-lg text-sm font-bold bg-[var(--bg-main)]/90 text-white border border-[var(--border-subtle)]">${escapeHtml(game.genre)}</span>`
+                ? `<span class="px-3 py-0.5 rounded-lg text-sm font-bold bg-[var(--bg-main)]/90 text-white border border-white/10">${escapeHtml(game.genre)}</span>`
                 : ''
             }
             ${
@@ -245,22 +245,22 @@ function renderGamePage(game) {
               <div class="surface-card rounded-2xl p-5 space-y-4 border-[#be123c]/40">
                 <div class="flex flex-col gap-2.5">
                   ${downloadCtaHtml}
-                  <a href="https://www.patreon.com/cw/wessam_alghamdy63" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl text-base font-extrabold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/50 transition">
+                  <a href="https://www.patreon.com/cw/wessam_alghamdy63" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl text-base font-extrabold bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/45 transition">
                     <span>❤️ ادعمنا على Patreon (اختياري)</span>
                   </a>
                 </div>
 
-                <div class="space-y-3 pt-2 border-t border-[var(--border-subtle)]">
+                <div class="space-y-3 pt-2 border-t border-white/10">
                   <div class="flex justify-between text-sm font-bold text-white gap-2">
                     <span class="text-slate-300">حالة المشروع</span>
                     <span class="font-black text-[#fda4af]">تم إنهاء التعريب</span>
                   </div>
                   <dl class="grid grid-cols-2 gap-2.5">
-                    <div class="bg-[var(--bg-elevated)] border border-[var(--border-subtle)] rounded-xl p-2.5">
+                    <div class="bg-[var(--bg-elevated)] border border-white/10 rounded-xl p-2.5">
                       <dt class="text-xs font-bold text-slate-300">المحرك</dt>
                       <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.engine || '-')}</dd>
                     </div>
-                    <div class="bg-[var(--bg-elevated)] border border-[var(--border-subtle)] rounded-xl p-2.5">
+                    <div class="bg-[var(--bg-elevated)] border border-white/10 rounded-xl p-2.5">
                       <dt class="text-xs font-bold text-slate-300">آخر تحديث</dt>
                       <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.updated_at || '-')}</dd>
                     </div>
@@ -279,7 +279,7 @@ function renderGamePage(game) {
                 <section class="surface-card rounded-2xl p-5 space-y-3">
                   <h2 class="text-xl font-black text-white">📖 وصف المشروع والتعريب</h2>
                   <p class="text-base text-white">${escapeHtml(game.description || '')}</p>
-                  <div class="rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] px-4 py-2.5 text-sm sm:text-base font-extrabold text-[var(--accent-secondary)]">
+                  <div class="rounded-xl bg-[var(--bg-elevated)] border border-white/10 px-4 py-2.5 text-sm sm:text-base font-extrabold text-[var(--accent-secondary)]">
                     ✨ مُعرَّب باحترافية باستخدام الذكاء الاصطناعي مع التدقيق الشامل وضبط الخطوط
                   </div>
                 </section>
@@ -299,13 +299,13 @@ function renderGamePage(game) {
                   <ul class="space-y-2.5">${changelogHtml}</ul>
                   ${
                     game.sha256
-                      ? `<details class="pt-2 border-t border-[var(--border-subtle)]">
+                      ? `<details class="pt-2 border-t border-white/10">
                           <summary class="text-xs font-bold text-slate-400 hover:text-slate-200 cursor-pointer select-none">
                             بيانات التحقق (SHA-256)
                           </summary>
-                          <div class="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-subtle)] p-2.5">
+                          <div class="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[var(--bg-elevated)] border border-white/10 p-2.5">
                             <code dir="ltr" class="text-xs font-bold text-slate-300 break-all select-all">${escapeHtml(game.sha256)}</code>
-                            <button id="copyShaBtn" type="button" class="px-2.5 py-1 rounded bg-[var(--bg-card)] text-xs font-bold text-white border border-[var(--border-subtle)] cursor-pointer shrink-0">
+                            <button id="copyShaBtn" type="button" class="px-2.5 py-1 rounded bg-[var(--bg-card)] text-xs font-bold text-white border border-white/10 cursor-pointer shrink-0">
                               📋 نسخ
                             </button>
                           </div>
@@ -323,36 +323,36 @@ function renderGamePage(game) {
                     ${downloadCtaHtml}
                     ${shaBoxHtml}
                     ${reportBtnHtml}
-                    <a href="https://www.patreon.com/cw/wessam_alghamdy63" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl text-base font-extrabold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/50 transition">
+                    <a href="https://www.patreon.com/cw/wessam_alghamdy63" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl text-base font-extrabold bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/45 transition">
                       <span>❤️ ادعمنا على Patreon (اختياري)</span>
                     </a>
                   </div>
 
-                  <div class="space-y-3 pt-2 border-t border-[var(--border-subtle)]">
+                  <div class="space-y-3 pt-2 border-t border-white/10">
                     <div>
                       <div class="flex justify-between text-sm font-bold text-white mb-1.5 gap-2">
                         <span class="truncate text-slate-200">${escapeHtml(game.stage_note || game.status)}</span>
                         <strong class="text-[var(--accent-primary)] font-black shrink-0">${Number(game.progress)}%</strong>
                       </div>
-                      <div class="h-2.5 rounded-full bg-[var(--bg-elevated)] overflow-hidden border border-[var(--border-subtle)]">
+                      <div class="h-2.5 rounded-full bg-[var(--bg-elevated)] overflow-hidden border border-white/10">
                         <div class="h-full rounded-full theme-progress-fill" style="width: ${Number(game.progress)}%"></div>
                       </div>
                     </div>
 
                     <dl class="grid grid-cols-2 gap-2.5">
-                      <div class="bg-[var(--bg-elevated)] border border-[var(--border-subtle)] rounded-xl p-2.5">
+                      <div class="bg-[var(--bg-elevated)] border border-white/10 rounded-xl p-2.5">
                         <dt class="text-xs font-bold text-slate-300">رقم الإصدار</dt>
                         <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.version)}</dd>
                       </div>
-                      <div class="bg-[var(--bg-elevated)] border border-[var(--border-subtle)] rounded-xl p-2.5">
+                      <div class="bg-[var(--bg-elevated)] border border-white/10 rounded-xl p-2.5">
                         <dt class="text-xs font-bold text-slate-300">حجم الملف</dt>
                         <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.file_size || 'غير محدد')}</dd>
                       </div>
-                      <div class="bg-[var(--bg-elevated)] border border-[var(--border-subtle)] rounded-xl p-2.5">
+                      <div class="bg-[var(--bg-elevated)] border border-white/10 rounded-xl p-2.5">
                         <dt class="text-xs font-bold text-slate-300">المحرك</dt>
                         <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.engine || '-')}</dd>
                       </div>
-                      <div class="bg-[var(--bg-elevated)] border border-[var(--border-subtle)] rounded-xl p-2.5">
+                      <div class="bg-[var(--bg-elevated)] border border-white/10 rounded-xl p-2.5">
                         <dt class="text-xs font-bold text-slate-300">آخر تحديث</dt>
                         <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.updated_at || '-')}</dd>
                       </div>
@@ -367,10 +367,10 @@ function renderGamePage(game) {
                     </dl>
                   </div>
 
-                  <div class="rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] p-3.5 space-y-2">
+                  <div class="rounded-xl bg-[var(--bg-elevated)] border border-white/10 p-3.5 space-y-2">
                     <div class="flex items-center justify-between gap-2">
                       <h4 class="text-sm font-black text-[var(--accent-secondary)]">🔄 تحديثات مستمرة ودعم فني</h4>
-                      <button id="copyGameLinkBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[var(--bg-card)] text-xs font-bold text-white border border-[var(--border-subtle)] cursor-pointer shrink-0">
+                      <button id="copyGameLinkBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[var(--bg-card)] text-xs font-bold text-white border border-white/10 cursor-pointer shrink-0">
                         📋 نسخ الرابط
                       </button>
                     </div>
@@ -421,7 +421,7 @@ function renderGamePage(game) {
   if (commentsSlot) {
     if (isLocked) {
       commentsSlot.innerHTML = `
-        <div class="surface-card rounded-2xl p-6 text-center space-y-2 border-[var(--border-subtle)]">
+        <div class="surface-card rounded-2xl p-6 text-center space-y-2">
           <div class="text-2xl">🔒</div>
           <h3 class="text-lg font-black text-white">التعليقات والتقييم مغلقة</h3>
           <p class="text-sm sm:text-base font-bold text-slate-300">
@@ -436,7 +436,7 @@ function renderGamePage(game) {
 }
 
 async function init() {
-  void initNavbarAuth();
+  void initShell();
   initFooter();
   await initShield();
   const params = new URLSearchParams(window.location.search);

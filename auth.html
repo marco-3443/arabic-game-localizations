@@ -4,26 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://zggsutzcdmaixthxgpih.supabase.co wss://zggsutzcdmaixthxgpih.supabase.co https://store.steampowered.com https://corsproxy.io https://api.allorigins.win https://github.com https://*.githubusercontent.com; object-src 'none'; base-uri 'self';" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <title>تسجيل الدخول وحسابي — تعريب | wessam alghamdy63</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet" />
 </head>
 <body class="min-h-screen flex flex-col">
   <header id="siteHeader"></header>
 
   <main class="site-container py-10 flex-1">
     <div id="authCard" class="max-w-xl mx-auto surface-card rounded-2xl p-6 space-y-5">
+      <div class="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
+        <div id="authBrandSlot"></div>
+        <span class="px-3 py-1 rounded-lg text-xs font-black bg-[var(--bg-elevated)] border border-white/10 text-[var(--accent-secondary)]">حساب آمن</span>
+      </div>
+
       <div class="space-y-1">
         <h1 class="text-2xl font-black text-white">🔐 حساب المستخدم</h1>
-        <p class="text-sm sm:text-base text-slate-200">سجّل دخولك أو أنشئ حساباً جديداً لإرسال البلاغات والاقتراحات والتقييمات.</p>
+        <p class="text-sm sm:text-base text-slate-300">سجّل دخولك أو أنشئ حساباً جديداً لإرسال البلاغات والاقتراحات والتقييمات.</p>
       </div>
 
       <div id="authUserBox" class="hidden theme-elevated rounded-xl p-4 space-y-3 border-[var(--border-accent)]">
         <div class="text-sm font-bold text-slate-300">مسجل الدخول حالياً باسم:</div>
         <div id="authUserEmail" dir="ltr" class="text-lg font-black text-white"></div>
         <div class="flex flex-wrap gap-2.5 pt-1">
-          <a href="./" class="btn-sky text-sm">🏠 الرئيسية</a>
+          <a href="./" class="btn-sky text-sm">🏠 المكتبة</a>
           <a id="authAdminLink" href="./admin.html" class="hidden btn-gold text-sm">🛠️ إدارة البلاغات</a>
           <a id="authSettingsLink" href="./site-settings.html" class="hidden btn-ghost text-sm">⚙️ إدارة الموقع</a>
           <button id="authSignOutBtn" type="button" class="px-4 py-2 rounded-xl bg-red-500/20 border border-red-400/50 text-red-200 text-sm font-extrabold cursor-pointer">خروج</button>
@@ -31,7 +34,7 @@
       </div>
 
       <form id="authForm" class="space-y-4">
-        <div class="flex gap-2">
+        <div class="flex gap-2 p-1 rounded-xl bg-black/35 border border-white/10">
           <button id="tabSignIn" type="button" class="filter-btn active flex-1">تسجيل الدخول</button>
           <button id="tabSignUp" type="button" class="filter-btn flex-1">إنشاء حساب جديد</button>
         </div>

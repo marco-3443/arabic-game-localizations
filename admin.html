@@ -4,22 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://zggsutzcdmaixthxgpih.supabase.co wss://zggsutzcdmaixthxgpih.supabase.co https://store.steampowered.com https://corsproxy.io https://api.allorigins.win https://github.com https://*.githubusercontent.com; object-src 'none'; base-uri 'self';" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <title>لوحة إدارة البلاغات — تعريب | wessam alghamdy63</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet" />
 </head>
 <body class="min-h-screen flex flex-col">
   <header id="siteHeader"></header>
 
-  <main id="adminRoot" class="hidden site-container py-5 space-y-5 flex-1">
+  <main id="adminRoot" class="hidden site-container py-6 space-y-5 flex-1">
     <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
       <div class="surface-card rounded-2xl p-4 flex items-center justify-between">
         <div>
           <span class="text-sm font-bold text-slate-300 block">إجمالي البلاغات</span>
           <strong id="adminStatTotal" class="text-3xl font-black text-white mt-0.5 block">0</strong>
         </div>
-        <span class="w-11 h-11 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] grid place-items-center text-xl">📋</span>
+        <span class="w-11 h-11 rounded-xl bg-[var(--bg-elevated)] border border-white/10 grid place-items-center text-xl">📋</span>
       </div>
       <div class="surface-card rounded-2xl p-4 flex items-center justify-between border-[var(--border-accent)]">
         <div>
@@ -67,7 +65,7 @@
   <footer id="siteFooter"></footer>
 
   <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4">
-    <button id="lightboxClose" type="button" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] text-white font-black cursor-pointer">✕</button>
+    <button id="lightboxClose" type="button" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-[var(--bg-card)] border border-white/10 text-white font-black cursor-pointer">✕</button>
     <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain" />
   </div>
 

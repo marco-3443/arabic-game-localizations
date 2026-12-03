@@ -63,7 +63,6 @@ export function getActiveThemeId() {
   }
 }
 
-// Zero-Flash Theme Loader
 applyThemeById(getActiveThemeId(), getStoredCustomColors());
 
 let themeSubscribed = false;

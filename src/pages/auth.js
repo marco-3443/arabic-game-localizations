@@ -1,9 +1,12 @@
-import '../styles/main.css';
-import { isAdminUser, supabase } from '../lib/supabase.js';
-import { initFooter, initNavbarAuth } from '../lib/layout.js';
+import '../styles/theme.css';
+import { isAdminUser, supabase } from '../core/supabase.js';
+import { initFooter, initShell } from '../ui/shell.js';
+import { renderBrandLogo } from '../ui/brand-logo.js';
+import { initShield } from '../security/shield.js';
 
 const BASE = import.meta.env.BASE_URL;
 
+const authBrandSlot = document.getElementById('authBrandSlot');
 const authUserBox = document.getElementById('authUserBox');
 const authUserEmail = document.getElementById('authUserEmail');
 const authAdminLink = document.getElementById('authAdminLink');
@@ -73,8 +76,12 @@ authForm.addEventListener('submit', async (e) => {
 });
 
 async function init() {
+  if (authBrandSlot) {
+    authBrandSlot.innerHTML = renderBrandLogo({ href: BASE, compact: false });
+  }
+  await initShield();
   initFooter();
-  const user = await initNavbarAuth();
+  const user = await initShell();
   if (user) {
     authForm.classList.add('hidden');
     authUserBox.classList.remove('hidden');

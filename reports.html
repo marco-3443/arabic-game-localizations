@@ -4,18 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://zggsutzcdmaixthxgpih.supabase.co wss://zggsutzcdmaixthxgpih.supabase.co https://store.steampowered.com https://corsproxy.io https://api.allorigins.win https://github.com https://*.githubusercontent.com; object-src 'none'; base-uri 'self';" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <title>الإبلاغ عن مشكلة — تعريب | wessam alghamdy63</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet" />
 </head>
 <body class="min-h-screen flex flex-col">
   <header id="siteHeader"></header>
 
-  <main class="site-container py-5 space-y-5 flex-1">
+  <main class="site-container py-6 space-y-5 flex-1">
     <div class="surface-card rounded-2xl p-5 space-y-1.5">
       <h1 class="text-2xl sm:text-3xl font-black text-white">🛠️ الإبلاغ عن مشكلة في تعريب لعبة أو برنامج</h1>
-      <p class="text-base text-slate-200">أرسل تفاصيل المشكلة مع إرفاق صورة توضيحية أو لصقها مباشرة بـ <kbd class="px-2 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--accent-primary)] text-sm font-extrabold">Ctrl + V</kbd>.</p>
+      <p class="text-base text-slate-200">أرسل تفاصيل المشكلة مع إرفاق صورة توضيحية أو لصقها مباشرة بـ <kbd class="px-2 py-0.5 rounded bg-[var(--bg-elevated)] border border-white/10 text-[var(--accent-primary)] text-sm font-extrabold">Ctrl + V</kbd>.</p>
     </div>
 
     <div id="loginRequiredBox" class="hidden surface-card rounded-2xl p-6 text-center space-y-4 border-[var(--border-accent)] max-w-2xl mx-auto">
@@ -51,7 +49,7 @@
         <label class="block text-sm sm:text-base font-extrabold text-white mb-1.5">
           إرفاق صور المشكلة (PNG, JPG, WEBP, GIF, BMP) <span class="text-red-400">*</span>
         </label>
-        <div id="dropZone" class="border-2 border-dashed border-[var(--border-subtle)] hover:border-[var(--accent-secondary)] rounded-xl p-5 text-center bg-[var(--bg-elevated)] transition cursor-pointer">
+        <div id="dropZone" class="border-2 border-dashed border-white/15 hover:border-[var(--accent-secondary)] rounded-xl p-5 text-center bg-[var(--bg-elevated)] transition cursor-pointer">
           <input id="imageInput" type="file" accept="image/*" multiple class="hidden" />
           <p class="text-base font-extrabold text-white">اسحب الصور هنا أو انقر للاختيار — أو الصق الصورة بـ Ctrl + V</p>
           <p class="text-sm text-slate-300 mt-1">الحد الأقصى 5 صور</p>
@@ -74,7 +72,7 @@
   <footer id="siteFooter"></footer>
 
   <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4">
-    <button id="lightboxClose" type="button" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] text-white font-black cursor-pointer">✕</button>
+    <button id="lightboxClose" type="button" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-[var(--bg-card)] border border-white/10 text-white font-black cursor-pointer">✕</button>
     <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain" />
   </div>
 

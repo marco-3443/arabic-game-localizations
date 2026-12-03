@@ -1,6 +1,6 @@
-import '../styles/main.css';
-import { isAdminUser, supabase } from '../lib/supabase.js';
-import { escapeHtml, initFooter, initNavbarAuth } from '../lib/layout.js';
+import '../styles/theme.css';
+import { isAdminUser, supabase } from '../core/supabase.js';
+import { escapeHtml, initFooter, initShell } from '../ui/shell.js';
 import {
   getRequestShieldToken,
   initShield,
@@ -183,7 +183,7 @@ async function searchSteamGames(query) {
           <button
             type="button"
             data-steam-pick='${escapeHtml(JSON.stringify({ app_id: appId, title, header_image: img }))}'
-            class="flex items-center gap-3 p-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] hover:border-[var(--accent-secondary)] text-start transition cursor-pointer"
+            class="flex items-center gap-3 p-2.5 rounded-xl bg-[var(--bg-elevated)] border border-white/10 hover:border-[var(--accent-secondary)] text-start transition cursor-pointer"
           >
             <img src="${escapeHtml(img)}" alt="${escapeHtml(title)}" class="w-20 h-11 object-cover rounded-lg shrink-0" />
             <div class="min-w-0">
@@ -312,7 +312,7 @@ function renderSuggestions() {
         : '';
 
       const adminControlsHtml = isAdmin
-        ? `<div class="pt-3 border-t border-[var(--border-subtle)] space-y-2">
+        ? `<div class="pt-3 border-t border-white/10 space-y-2">
             <div class="flex items-center gap-2">
               <select data-admin-status="${escapeHtml(s.id)}" class="ui-select py-1.5 text-sm flex-1 min-w-0">
                 ${STATUS_OPTIONS.map(
@@ -346,7 +346,7 @@ function renderSuggestions() {
 
       return `
         <article class="surface-card-hover rounded-2xl overflow-hidden flex flex-col">
-          <div class="relative aspect-video w-full bg-[var(--bg-elevated)] border-b border-[var(--border-subtle)] overflow-hidden">
+          <div class="relative aspect-video w-full bg-[var(--bg-elevated)] border-b border-white/10 overflow-hidden">
             ${
               s.header_image
                 ? `<img src="${escapeHtml(s.header_image)}" alt="${escapeHtml(s.game_title)}" class="w-full h-full object-cover" loading="lazy" />`
@@ -392,7 +392,7 @@ function renderSuggestions() {
             ${s.notes ? `<p class="text-sm text-slate-200 whitespace-pre-wrap">${escapeHtml(s.notes)}</p>` : ''}
             ${adminNoteHtml}
 
-            <div class="mt-auto pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-3">
+            <div class="mt-auto pt-3 border-t border-white/10 flex items-center justify-between gap-3">
               <div class="flex items-center gap-1.5">
                 <span class="text-xl font-black text-[var(--accent-primary)]">${Number(s.votes_count) || 0}</span>
                 <span class="text-sm font-bold text-slate-300">صوت</span>
@@ -403,7 +403,7 @@ function renderSuggestions() {
                 class="px-4 py-2 rounded-xl text-sm font-extrabold transition cursor-pointer ${
                   voted
                     ? 'bg-emerald-500 text-[#09090b] hover:bg-emerald-400'
-                    : 'bg-[var(--bg-elevated)] text-white border border-[var(--border-subtle)] hover:border-[var(--accent-primary)]'
+                    : 'bg-[var(--bg-elevated)] text-white border border-white/10 hover:border-[var(--accent-primary)]'
                 }"
               >
                 ${voted ? '✓ تم التصويت' : '👍 صوّت للتعريب'}
@@ -613,7 +613,7 @@ suggestionForm.addEventListener('submit', async (e) => {
 async function init() {
   initFooter();
   await initShield();
-  currentUser = await initNavbarAuth();
+  currentUser = await initShell();
   isAdmin = isAdminUser(currentUser);
 
   if (!currentUser) {

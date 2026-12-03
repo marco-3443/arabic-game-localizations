@@ -4,21 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://zggsutzcdmaixthxgpih.supabase.co wss://zggsutzcdmaixthxgpih.supabase.co https://store.steampowered.com https://corsproxy.io https://api.allorigins.win https://github.com https://*.githubusercontent.com; object-src 'none'; base-uri 'self';" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <title>تعريب | wessam alghamdy63</title>
   <meta name="description" content="منصة تعريب لنشر وتحديث تعريبات الألعاب والبرامج العربية بإشراف wessam alghamdy63" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet" />
 </head>
 <body class="min-h-screen flex flex-col">
   <header id="siteHeader"></header>
 
-  <main class="site-container py-5 space-y-5 flex-1">
-    <section class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+  <main class="site-container py-6 space-y-6 flex-1">
+    <section class="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-4">
-        <div class="space-y-0.5">
+        <div class="space-y-1">
           <h1 class="text-2xl sm:text-3xl font-black text-white">مكتبة التعريبات العربية</h1>
-          <p class="text-sm sm:text-base text-slate-200 font-bold">تعريبات احترافية عالية الجودة للألعاب والبرامج بالذكاء الاصطناعي والهندسة العكسية</p>
+          <p class="text-sm sm:text-base text-slate-300 font-bold">تعريبات احترافية عالية الجودة للألعاب والبرامج بالذكاء الاصطناعي والهندسة العكسية</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
@@ -34,14 +32,14 @@
             <span class="text-xs sm:text-sm theme-accent-text font-bold">قيد التطوير:</span>
             <strong id="statInProgress" class="text-lg font-black theme-accent-text">0</strong>
           </div>
-          <div class="px-3.5 py-2 rounded-xl theme-elevated border-[var(--border-subtle)] flex items-center gap-2">
+          <div class="px-3.5 py-2 rounded-xl theme-elevated flex items-center gap-2">
             <span class="text-xs sm:text-sm text-slate-300 font-bold">قريباً:</span>
             <strong id="statUpcoming" class="text-lg font-black text-white">0</strong>
           </div>
         </div>
       </div>
 
-      <div id="gamesCatalog" class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pt-2 border-t border-[var(--border-subtle)]" aria-label="البحث والتصفية">
+      <div id="gamesCatalog" class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pt-3 border-t border-white/10" aria-label="البحث والتصفية">
         <div class="flex-1 min-w-[260px] flex items-center gap-3 rounded-xl theme-elevated px-4 py-2.5 focus-within:border-[var(--accent-primary)] transition">
           <svg class="theme-secondary-text shrink-0" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
@@ -93,6 +91,6 @@
 
   <footer id="siteFooter"></footer>
 
-  <script type="module" src="/src/pages/index.js"></script>
+  <script type="module" src="/src/pages/home.js"></script>
 </body>
 </html>

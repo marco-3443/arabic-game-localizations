@@ -4,10 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://zggsutzcdmaixthxgpih.supabase.co wss://zggsutzcdmaixthxgpih.supabase.co https://store.steampowered.com https://corsproxy.io https://api.allorigins.win https://github.com https://*.githubusercontent.com; object-src 'none'; base-uri 'self';" />
-  <title>إدارة مظهر الموقع — تعريب | wessam alghamdy63</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <title>إدارة الموقع — تعريب | wessam alghamdy63</title>
 </head>
 <body class="min-h-screen flex flex-col">
   <header id="siteHeader"></header>
@@ -27,7 +25,7 @@
     </section>
 
     <section class="surface-card rounded-2xl p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
         <h2 class="text-xl font-black text-white">🎨 القوالب الداكنة الفاخرة (25 ثيماً)</h2>
         <span class="text-xs font-bold text-slate-300">انقر على أي قالب لتفعيله وحفظه للجميع فوراً</span>
       </div>
@@ -35,7 +33,7 @@
     </section>
 
     <section class="surface-card rounded-2xl p-6 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
         <div>
           <h2 class="text-xl font-black text-white">🎛️ تخصيص الألوان يدوياً</h2>
           <p class="text-sm text-slate-300 mt-0.5">جرّب الألوان مباشرة ثم احفظها في قاعدة البيانات لتطبيقها على كامل الموقع.</p>
@@ -49,8 +47,8 @@
         <label class="theme-elevated rounded-xl p-4 flex flex-col gap-2.5">
           <span class="text-sm font-extrabold text-white">1. لون الخلفية الرئيسية</span>
           <div class="flex items-center gap-3">
-            <input id="pickBgMain" type="color" value="#0a0a0c" class="w-12 h-10 rounded-lg bg-transparent border border-white/20 cursor-pointer shrink-0" />
-            <input id="hexBgMain" type="text" dir="ltr" value="#0a0a0c" class="ui-input text-sm font-mono" maxlength="7" />
+            <input id="pickBgMain" type="color" value="#09090b" class="w-12 h-10 rounded-lg bg-transparent border border-white/20 cursor-pointer shrink-0" />
+            <input id="hexBgMain" type="text" dir="ltr" value="#09090b" class="ui-input text-sm font-mono" maxlength="7" />
           </div>
         </label>
 
@@ -89,7 +87,7 @@
     </section>
 
     <section class="surface-card rounded-2xl p-6 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
         <div>
           <h2 class="text-xl font-black text-white">⏳ إدارة ألعاب قريباً للتعريب</h2>
           <p class="text-sm text-slate-300 mt-0.5">
@@ -134,9 +132,9 @@
         </div>
       </div>
 
-      <div id="upcomingPreviewCard" class="hidden theme-elevated rounded-2xl p-4 space-y-4 border border-[var(--border-accent)]">
+      <div id="upcomingPreviewCard" class="hidden theme-elevated rounded-2xl p-4 space-y-4 border-[var(--border-accent)]">
         <div class="flex flex-wrap items-center gap-4">
-          <img id="upcomingPreviewCover" src="" alt="" class="w-40 h-24 object-cover rounded-xl border border-[var(--border-subtle)] shrink-0" />
+          <img id="upcomingPreviewCover" src="" alt="" class="w-40 h-24 object-cover rounded-xl border border-white/10 shrink-0" />
           <div class="flex-1 min-w-[200px] space-y-1">
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-lg text-xs font-black bg-[var(--bg-card)] text-[var(--accent-primary)] border border-[var(--border-accent)]">
@@ -169,7 +167,7 @@
         </div>
       </div>
 
-      <div class="space-y-3 pt-2 border-t border-[var(--border-subtle)]">
+      <div class="space-y-3 pt-2 border-t border-white/10">
         <h3 class="text-base font-black text-white">📋 الألعاب القادمة المسجلة حالياً</h3>
         <div id="upcomingGamesList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="theme-elevated rounded-xl p-4 text-sm font-bold text-slate-300">جاري تحميل القائمة...</div>

@@ -1,5 +1,7 @@
-import '../styles/main.css';
-import { initFooter, initNavbarAuth } from '../lib/layout.js';
+import '../styles/theme.css';
+import { initFooter, initShell } from '../ui/shell.js';
+import { initShield } from '../security/shield.js';
 
-void initNavbarAuth();
+void initShield();
+void initShell();
 initFooter();
