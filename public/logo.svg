@@ -1,78 +1,157 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
   <defs>
-    <linearGradient id="aglGold" x1="28" y1="18" x2="212" y2="242" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#fbbf24" />
-      <stop offset="55%" stop-color="#eab308" />
-      <stop offset="100%" stop-color="#d97706" />
+    <linearGradient id="aglGoldBright" x1="60" y1="20" x2="260" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="45%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#b45309" />
     </linearGradient>
-    <linearGradient id="aglMetal" x1="120" y1="10" x2="120" y2="250" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1b1c22" />
-      <stop offset="100%" stop-color="#09090b" />
+    <linearGradient id="aglGoldRim" x1="160" y1="14" x2="160" y2="286" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="60%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#92400e" />
+    </linearGradient>
+    <linearGradient id="aglShieldLeft" x1="70" y1="30" x2="160" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#222021" />
+      <stop offset="100%" stop-color="#111216" />
+    </linearGradient>
+    <linearGradient id="aglShieldRight" x1="160" y1="30" x2="250" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14151a" />
+      <stop offset="100%" stop-color="#0a0b0e" />
+    </linearGradient>
+    <linearGradient id="aglDotGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#d97706" />
     </linearGradient>
   </defs>
 
-  <!-- Outer Dark Metallic Shield -->
+  <!-- Outer Dark Shield Silhouette + Protruding Word Plate with Thin Gold Rim -->
   <path
-    d="M120 12L216 44V128C216 186 175 227 120 246C65 227 24 186 24 128V44L120 12Z"
-    fill="url(#aglMetal)"
-    stroke="#2e313d"
-    stroke-width="5"
+    d="M160 14
+       C192 34 228 42 256 46
+       V152
+       H282
+       V224
+       H248
+       C230 250 198 272 160 286
+       C122 272 90 250 72 224
+       C58 228 44 224 38 224
+       V170
+       H64
+       V46
+       C92 42 128 34 160 14Z"
+    fill="#0d0e12"
+    stroke="url(#aglGoldRim)"
+    stroke-width="2.5"
+    stroke-linejoin="round"
   />
 
-  <!-- Inner Amber-Gold Bevel -->
+  <!-- Inner Thick Beveled Gold Shield Frame -->
   <path
-    d="M120 24L204 52V127C204 178 168 214 120 232C72 214 36 178 36 127V52L120 24Z"
-    fill="none"
-    stroke="url(#aglGold)"
-    stroke-width="3"
-    stroke-opacity="0.82"
+    d="M160 28
+       C189 45 220 53 245 56
+       V158
+       C245 210 209 248 160 268
+       C111 248 75 210 75 158
+       V56
+       C100 53 131 45 160 28Z"
+    fill="#0b0c10"
+    stroke="url(#aglGoldBright)"
+    stroke-width="7"
+    stroke-linejoin="round"
   />
 
-  <!-- Upper Controls: D-Pad (Left) -->
+  <!-- Metallic Shield Interior Split Shading (Left Warm / Right Deep) -->
   <path
-    d="M62 84H75V71H89V84H102V98H89V111H75V98H62V84Z"
-    fill="url(#aglGold)"
+    d="M160 35
+       C133 50 105 58 82 61
+       V158
+       C82 204 114 239 160 258
+       V35Z"
+    fill="url(#aglShieldLeft)"
+  />
+  <path
+    d="M160 35
+       V258
+       C206 239 238 204 238 158
+       V61
+       C215 58 187 50 160 35Z"
+    fill="url(#aglShieldRight)"
   />
 
-  <!-- Upper Controls: Diamond Buttons (Right) -->
-  <path d="M156 68L165 77L156 86L147 77Z" fill="url(#aglGold)" />
-  <path d="M172 84L181 93L172 102L163 93Z" fill="url(#aglGold)" />
-  <path d="M156 100L165 109L156 118L147 109Z" fill="url(#aglGold)" />
-  <path d="M140 84L149 93L140 102L131 93Z" fill="url(#aglGold)" />
+  <!-- Upper Left: 4 Separate Rounded-Square D-Pad Buttons with Directional Triangles -->
+  <!-- Top D-Pad -->
+  <rect x="100" y="68" width="18" height="20" rx="4" fill="url(#aglGoldBright)" />
+  <polygon points="109,73 104,82 114,82" fill="#111216" />
+  <!-- Bottom D-Pad -->
+  <rect x="100" y="114" width="18" height="20" rx="4" fill="url(#aglGoldBright)" />
+  <polygon points="109,129 104,120 114,120" fill="#111216" />
+  <!-- Left D-Pad -->
+  <rect x="76" y="92" width="20" height="18" rx="4" fill="url(#aglGoldBright)" />
+  <polygon points="81,101 90,96 90,106" fill="#111216" />
+  <!-- Right D-Pad -->
+  <rect x="122" y="92" width="20" height="18" rx="4" fill="url(#aglGoldBright)" />
+  <polygon points="137,101 128,96 128,106" fill="#111216" />
 
-  <!-- Lower Half: Geometric Square Kufi "تعريب" (Right-to-Left, 8px uniform thickness, baseline y=176..184) -->
-  <!-- Right connected group: تـعـر -->
-  <!-- تـ vertical tooth (x=184..192, y=156..184) -->
-  <rect x="184" y="156" width="8" height="28" fill="#ffffff" />
-  <!-- ـعـ open-top geometric V-crown (x=144..166, y=154..176) -->
+  <!-- Upper Right: 4 Golden Diamond Buttons -->
+  <rect x="204" y="70" width="16" height="16" rx="3" transform="rotate(45 212 78)" fill="url(#aglGoldBright)" />
+  <rect x="204" y="116" width="16" height="16" rx="3" transform="rotate(45 212 124)" fill="url(#aglGoldBright)" />
+  <rect x="181" y="93" width="16" height="16" rx="3" transform="rotate(45 189 101)" fill="url(#aglGoldBright)" />
+  <rect x="227" y="93" width="16" height="16" rx="3" transform="rotate(45 235 101)" fill="url(#aglGoldBright)" />
+
+  <!-- Center 3-Pointed Golden Crown Above Ain -->
   <path
-    d="M144 154L155 175L166 154"
+    d="M144 162 L140 144 L152 153 L160 139 L168 153 L180 144 L176 162 Z"
+    fill="url(#aglGoldBright)"
+    stroke="#111216"
+    stroke-width="1.5"
+    stroke-linejoin="round"
+  />
+  <rect x="144" y="164" width="32" height="3.5" rx="1.5" fill="url(#aglGoldBright)" />
+
+  <!-- Dark Recessed Backing Plate Behind "تعريب" to Separate Word Cleanly from Shield Frame -->
+  <path
+    d="M44 176 H234 V156 H276 V218 H194 C185 238 168 244 144 242 V224 H94 C88 232 76 232 70 220 H44 Z"
+    fill="#0c0d11"
+  />
+
+  <!-- Lower Half: Bold White Geometric "تعريب" (Right-to-Left) -->
+  <!-- تـعـر Connected Group -->
+  <!-- تـ vertical stem (x=250..265, y=176..212) -->
+  <rect x="250" y="176" width="15" height="36" rx="2" fill="#ffffff" />
+  <!-- Connected baseline for تـعـر (x=176..265, y=197..212) -->
+  <rect x="176" y="197" width="89" height="15" rx="2" fill="#ffffff" />
+  <!-- ـعـ open-top geometric V-crown (clearly open upward under the crown) -->
+  <path
+    d="M196 177 L209 200 L222 177"
     stroke="#ffffff"
-    stroke-width="8"
-    stroke-linecap="butt"
-    stroke-linejoin="miter"
+    stroke-width="13"
+    stroke-linecap="round"
+    stroke-linejoin="round"
   />
-  <!-- Connected baseline for تـعـر (x=118..192, y=176..184) -->
-  <rect x="118" y="176" width="74" height="8" fill="#ffffff" />
-  <!-- ـر descending tail (x=118..126 down to y=204, then left to x=108) -->
-  <rect x="118" y="176" width="8" height="28" fill="#ffffff" />
-  <rect x="108" y="196" width="18" height="8" fill="#ffffff" />
+  <!-- ـر smooth descending tail below baseline -->
+  <path
+    d="M182 204 V212 C182 226 171 233 156 233 H151"
+    stroke="#ffffff"
+    stroke-width="14"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
 
-  <!-- Left connected group: يـب (14px gap after ر at x=108 -> starts at x=94) -->
-  <!-- يـ initial tooth (x=86..94, y=158..184) -->
-  <rect x="86" y="158" width="8" height="26" fill="#ffffff" />
-  <!-- يـب connected baseline (x=52..94, y=176..184) -->
-  <rect x="52" y="176" width="42" height="8" fill="#ffffff" />
-  <!-- ـب final tooth (x=52..60, y=158..184) -->
-  <rect x="52" y="158" width="8" height="26" fill="#ffffff" />
+  <!-- يـب Connected Bowl Group (clear gap after ر) -->
+  <!-- يـ initial tooth -->
+  <rect x="122" y="180" width="14" height="32" rx="2" fill="#ffffff" />
+  <!-- يـب connected baseline -->
+  <rect x="54" y="197" width="82" height="15" rx="2" fill="#ffffff" />
+  <!-- ـب final tooth -->
+  <rect x="54" y="180" width="14" height="32" rx="2" fill="#ffffff" />
 
-  <!-- Golden Square Dots (6x6) -->
-  <!-- تـ (2 dots above at y=144, x=179 & x=189) -->
-  <rect x="179" y="144" width="6" height="6" fill="#f59e0b" />
-  <rect x="189" y="144" width="6" height="6" fill="#f59e0b" />
-  <!-- يـ (2 dots below at y=192, x=81 & x=91) -->
-  <rect x="81" y="192" width="6" height="6" fill="#f59e0b" />
-  <rect x="91" y="192" width="6" height="6" fill="#f59e0b" />
-  <!-- ـب (1 dot below at y=192, x=66) -->
-  <rect x="66" y="192" width="6" height="6" fill="#f59e0b" />
+  <!-- Golden Circular Dots -->
+  <!-- تـ (2 circular dots above) -->
+  <circle cx="249" cy="166" r="5" fill="url(#aglDotGold)" />
+  <circle cx="263" cy="166" r="5" fill="url(#aglDotGold)" />
+  <!-- يـ (2 circular dots below) -->
+  <circle cx="121" cy="222" r="5" fill="url(#aglDotGold)" />
+  <circle cx="135" cy="222" r="5" fill="url(#aglDotGold)" />
+  <!-- ـب (1 circular dot below) -->
+  <circle cx="84" cy="222" r="5" fill="url(#aglDotGold)" />
 </svg>
