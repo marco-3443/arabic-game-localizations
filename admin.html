@@ -7,7 +7,7 @@
   <title>لوحة إدارة البلاغات — تعريب | wessam alghamdy63</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet" />
 </head>
 <body class="min-h-screen flex flex-col">
   <header id="siteHeader"></header>
@@ -19,33 +19,33 @@
           <span class="text-sm font-bold text-slate-300 block">إجمالي البلاغات</span>
           <strong id="adminStatTotal" class="text-3xl font-black text-white mt-0.5 block">0</strong>
         </div>
-        <span class="w-11 h-11 rounded-xl bg-[#060911] border border-[#1e293b] grid place-items-center text-xl">📋</span>
+        <span class="w-11 h-11 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] grid place-items-center text-xl">📋</span>
       </div>
-      <div class="surface-card rounded-2xl p-4 flex items-center justify-between border-[#fbbf24]/40">
+      <div class="surface-card rounded-2xl p-4 flex items-center justify-between border-[var(--border-accent)]">
         <div>
-          <span class="text-sm font-bold text-[#fbbf24] block">قيد المراجعة</span>
-          <strong id="adminStatPending" class="text-3xl font-black text-[#fbbf24] mt-0.5 block">0</strong>
+          <span class="text-sm font-bold text-[var(--accent-primary)] block">قيد المراجعة</span>
+          <strong id="adminStatPending" class="text-3xl font-black text-[var(--accent-primary)] mt-0.5 block">0</strong>
         </div>
-        <span class="w-11 h-11 rounded-xl bg-[#060911] border border-[#fbbf24]/40 grid place-items-center text-xl">⏳</span>
+        <span class="w-11 h-11 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-accent)] grid place-items-center text-xl">⏳</span>
       </div>
       <div class="surface-card rounded-2xl p-4 flex items-center justify-between border-emerald-400/40">
         <div>
           <span class="text-sm font-bold text-emerald-300 block">تم الحل</span>
           <strong id="adminStatResolved" class="text-3xl font-black text-emerald-300 mt-0.5 block">0</strong>
         </div>
-        <span class="w-11 h-11 rounded-xl bg-[#060911] border border-emerald-400/40 grid place-items-center text-xl">✅</span>
+        <span class="w-11 h-11 rounded-xl bg-[var(--bg-elevated)] border border-emerald-400/40 grid place-items-center text-xl">✅</span>
       </div>
     </section>
 
     <div class="surface-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
       <div>
-        <h1 class="text-2xl font-black text-white">⚙️ إدارة بلاغات المستخدمين</h1>
+        <h1 class="text-2xl font-black text-white">🛠️ إدارة بلاغات المستخدمين</h1>
         <p class="text-sm sm:text-base text-slate-200 mt-0.5">مرتبة من الأحدث للأقدم مع دعم المحادثة الفورية وتغيير الحالة.</p>
       </div>
       <div class="flex flex-wrap gap-3">
         <div class="min-w-[220px]">
           <select id="adminFilterGame" class="ui-select">
-            <option value="all">كل الألعاب</option>
+            <option value="all">كل المشاريع</option>
           </select>
         </div>
         <div class="min-w-[180px]">
@@ -67,10 +67,10 @@
   <footer id="siteFooter"></footer>
 
   <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4">
-    <button id="lightboxClose" type="button" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-[#0f1626] border border-[#1e293b] text-white font-black cursor-pointer">✕</button>
+    <button id="lightboxClose" type="button" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] text-white font-black cursor-pointer">✕</button>
     <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain" />
   </div>
 
-  <script type="module" src="/src/admin.js"></script>
+  <script type="module" src="/src/pages/admin.js"></script>
 </body>
 </html>

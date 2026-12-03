@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-main: #0a0a0c;
+  --bg-card: #121215;
+  --bg-elevated: #1c1c20;
+  --border-subtle: #2b2b30;
+  --border-accent: rgba(234, 179, 8, 0.42);
+  --accent-primary: #eab308;
+  --accent-primary-hover: #edbe2a;
+  --accent-contrast: #09090b;
+  --accent-secondary: #fde047;
+  --glow-shadow: rgba(234, 179, 8, 0.10);
+}
+
+@layer base {
+  html {
+    font-size: clamp(15px, 0.78vw + 5px, 20px);
+    font-family: 'Cairo', sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    background-color: var(--bg-main);
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: #f1f5f9;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    line-height: 1.65;
+    overflow-x: hidden;
+    transition: background-color 0.25s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #ffffff;
+    font-weight: 900;
+  }
+
+  p,
+  li,
+  dd,
+  label {
+    color: #f1f5f9;
+    font-weight: 700;
+    line-height: 1.65;
+  }
+}
+
+@layer components {
+  .site-container {
+    @apply w-[94%] max-w-[1760px] mx-auto;
+  }
+
+  .surface-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 12px 32px rgba(2, 6, 23, 0.52);
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .surface-card-hover {
+    @apply surface-card transition duration-200;
+  }
+
+  .surface-card-hover:hover {
+    border-color: var(--border-accent);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65);
+  }
+
+  .theme-elevated {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .theme-accent-text {
+    color: var(--accent-primary);
+  }
+
+  .theme-secondary-text {
+    color: var(--accent-secondary);
+  }
+
+  .theme-progress-fill {
+    background: linear-gradient(90deg, var(--accent-secondary), var(--accent-primary));
+  }
+
+  .ui-input {
+    @apply w-full px-4 py-2.5 rounded-xl text-base font-bold text-white placeholder:text-slate-400 transition focus:outline-none;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .ui-input:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px var(--glow-shadow);
+  }
+
+  .ui-select {
+    @apply w-full py-2.5 rounded-xl text-base font-bold text-white cursor-pointer transition focus:outline-none;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    padding-right: 1rem;
+    padding-left: 2.75rem;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23f1f5f9' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 0.85rem center;
+    background-size: 1.05rem 1.05rem;
+  }
+
+  .ui-select:hover {
+    border-color: var(--accent-secondary);
+  }
+
+  .ui-select:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px var(--glow-shadow);
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-base font-extrabold transition cursor-pointer;
+    background-color: var(--accent-primary);
+    color: var(--accent-contrast);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  }
+
+  .btn-gold:hover {
+    background-color: var(--accent-primary-hover);
+  }
+
+  .btn-sky {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-base font-extrabold transition cursor-pointer;
+    background-color: var(--bg-elevated);
+    color: var(--accent-secondary);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .btn-sky:hover {
+    border-color: var(--accent-secondary);
+    background-color: var(--bg-card);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-white transition cursor-pointer;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+  }
+
+  .filter-btn {
+    @apply px-4 py-2 rounded-xl text-sm font-bold text-slate-200 transition cursor-pointer;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .filter-btn:hover {
+    border-color: var(--accent-secondary);
+    color: #ffffff;
+  }
+
+  .filter-btn.active {
+    background-color: var(--accent-primary);
+    color: var(--accent-contrast);
+    border-color: var(--accent-primary);
+    font-weight: 900;
+  }
+}

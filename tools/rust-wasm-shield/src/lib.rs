@@ -50,7 +50,10 @@ fn xor_decrypt(cipher: &[u8], key: &[u8]) -> Vec<u8> {
 
 fn is_allowed_hostname(hostname: &str) -> bool {
     let h = hostname.trim().to_ascii_lowercase();
-    matches!(h.as_str(), "marco-3443.github.io" | "localhost" | "127.0.0.1" | "::1" | "[::1]")
+    matches!(
+        h.as_str(),
+        "marco-3443.github.io" | "localhost" | "127.0.0.1" | "::1" | "[::1]"
+    )
 }
 
 fn current_hostname() -> Result<String, JsValue> {
@@ -256,7 +259,8 @@ pub fn verify_game_entry(download_url: &str, sha256: &str) -> bool {
     if url.is_empty() || url == "#" {
         return true;
     }
-    let valid_url = url.starts_with("https://github.com/marco-3443/arabic-game-localizations/releases/download/");
+    let valid_url =
+        url.starts_with("https://github.com/marco-3443/arabic-game-localizations/releases/download/");
     let sha = sha256.trim();
     let valid_sha = sha.len() == 64 && sha.chars().all(|c| c.is_ascii_hexdigit());
     valid_url && valid_sha

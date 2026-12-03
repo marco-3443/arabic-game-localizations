@@ -8,18 +8,17 @@
   <meta name="description" content="منصة تعريب لنشر وتحديث تعريبات الألعاب والبرامج العربية بإشراف wessam alghamdy63" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet" />
 </head>
 <body class="min-h-screen flex flex-col">
   <header id="siteHeader"></header>
 
   <main class="site-container py-5 space-y-5 flex-1">
-    <!-- Compact Unified Command Bar: Title + Stats + Search + Filters -->
     <section class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div class="space-y-0.5">
           <h1 class="text-2xl sm:text-3xl font-black text-white">مكتبة التعريبات العربية</h1>
-          <p class="text-sm sm:text-base text-slate-200 font-semibold">تعريبات احترافية عالية الجودة للألعاب والبرامج بالذكاء الاصطناعي والهندسة العكسية</p>
+          <p class="text-sm sm:text-base text-slate-200 font-bold">تعريبات احترافية عالية الجودة للألعاب والبرامج بالذكاء الاصطناعي والهندسة العكسية</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
@@ -42,7 +41,7 @@
         </div>
       </div>
 
-      <div id="gamesCatalog" class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-[var(--border-subtle)]" aria-label="البحث والتصفية">
+      <div id="gamesCatalog" class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border-subtle)]" aria-label="البحث والتصفية">
         <div class="flex-1 min-w-[260px] flex items-center gap-3 rounded-xl theme-elevated px-4 py-2 focus-within:border-[var(--accent-primary)] transition">
           <svg class="theme-secondary-text shrink-0" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
@@ -52,7 +51,7 @@
             type="search"
             placeholder="ابحث باسم اللعبة أو البرنامج أو المحرك أو الوسم..."
             autocomplete="off"
-            class="w-full bg-transparent text-base font-semibold text-white placeholder:text-slate-400 focus:outline-none"
+            class="w-full bg-transparent text-base font-bold text-white placeholder:text-slate-400 focus:outline-none"
           />
         </div>
 
@@ -71,7 +70,6 @@
       </div>
     </section>
 
-    <!-- Wide Game Cards Grid -->
     <section
       id="gamesGrid"
       class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-4"
@@ -85,6 +83,6 @@
 
   <footer id="siteFooter"></footer>
 
-  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/pages/index.js"></script>
 </body>
 </html>

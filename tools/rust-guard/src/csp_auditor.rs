@@ -15,7 +15,8 @@ const REQUIRED_HTML_FILES: &[&str] = &[
 
 fn extract_csp_content(html: &str) -> Option<String> {
     let lower = html.to_ascii_lowercase();
-    let meta_pos = lower.find("http-equiv=\"content-security-policy\"")
+    let meta_pos = lower
+        .find("http-equiv=\"content-security-policy\"")
         .or_else(|| lower.find("http-equiv='content-security-policy'"))?;
 
     let tag_start = lower[..meta_pos].rfind('<')?;
@@ -45,20 +46,12 @@ fn validate_csp(file_label: &str, html: &str, errors: &mut Vec<String>) {
 
     let csp_lower = csp.to_ascii_lowercase();
 
-    // Must never allow 'unsafe-eval'
     if csp_lower.contains("'unsafe-eval'") {
-        errors.push(format!(
-            "{}: CSP must NOT allow 'unsafe-eval'",
-            file_label
-        ));
+        errors.push(format!("{}: CSP must NOT allow 'unsafe-eval'", file_label));
     }
 
-    // Must define connect-src with required trusted endpoints and no wildcard '*'
     let Some(connect_pos) = csp_lower.find("connect-src") else {
-        errors.push(format!(
-            "{}: CSP missing connect-src directive",
-            file_label
-        ));
+        errors.push(format!("{}: CSP missing connect-src directive", file_label));
         return;
     };
     let connect_slice = &csp_lower[connect_pos..];
@@ -86,7 +79,6 @@ fn validate_csp(file_label: &str, html: &str, errors: &mut Vec<String>) {
         }
     }
 
-    // Verify img-src allows Steam cover CDNs (shared.akamai.steamstatic.com / cdn.akamai.steamstatic.com or https:)
     if let Some(img_pos) = csp_lower.find("img-src") {
         let img_slice = &csp_lower[img_pos..];
         let img_end = img_slice.find(';').unwrap_or(img_slice.len());
@@ -96,7 +88,7 @@ fn validate_csp(file_label: &str, html: &str, errors: &mut Vec<String>) {
                 && img_directive.contains("cdn.akamai.steamstatic.com"));
         if !allows_steam_imgs {
             errors.push(format!(
-                "{}: CSP img-src must allow Steam cover CDNs (shared.akamai.steamstatic.com / cdn.akamai.steamstatic.com or https:)",
+                "{}: CSP img-src must allow Steam cover CDNs",
                 file_label
             ));
         }

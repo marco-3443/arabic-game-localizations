@@ -90,13 +90,12 @@ fn scan_file(path: &Path, is_dist: bool, findings: &mut Vec<String>) {
         return;
     }
 
-    // 1. Forbidden secret keywords
     let secret_patterns = [
         ("service_role", "Supabase service_role key reference"),
         ("supabase_service_key", "Supabase service key reference"),
         ("ghp_", "GitHub classic personal access token"),
         ("github_pat_", "GitHub fine-grained personal access token"),
-        ("sk_live_", "Live Stripe/API secret key"),
+        ("sk_live_", "Live API secret key"),
         ("-----begin private key-----", "Embedded private key block"),
         ("-----begin rsa private key-----", "Embedded RSA private key block"),
     ];
@@ -106,7 +105,6 @@ fn scan_file(path: &Path, is_dist: bool, findings: &mut Vec<String>) {
         }
     }
 
-    // 2. Forbidden legacy/blocked links
     if lower.contains("atlauncher") {
         findings.push(format!(
             "{}: forbidden legacy reference 'atlauncher' found",
@@ -114,7 +112,6 @@ fn scan_file(path: &Path, is_dist: bool, findings: &mut Vec<String>) {
         ));
     }
 
-    // 3. Patreon URL validation
     let mut search_idx = 0;
     while let Some(pos) = lower[search_idx..].find("patreon.com") {
         let abs_pos = search_idx + pos;
@@ -138,7 +135,6 @@ fn scan_file(path: &Path, is_dist: bool, findings: &mut Vec<String>) {
         search_idx = slice_end;
     }
 
-    // 4. Hardcoded email validation
     if !is_dist {
         for email in extract_emails(&content) {
             if email != AUTHORIZED_ADMIN_EMAIL && !email.ends_with("@example.com") {
@@ -151,7 +147,6 @@ fn scan_file(path: &Path, is_dist: bool, findings: &mut Vec<String>) {
         }
     }
 
-    // 5. Shannon Entropy check on long quoted strings
     if !is_dist {
         for token in extract_quoted_tokens(&content) {
             if token.len() < 40 || token.contains(' ') {
@@ -162,7 +157,7 @@ fn scan_file(path: &Path, is_dist: bool, findings: &mut Vec<String>) {
                 || token.starts_with("data:")
                 || token.starts_with('/')
                 || is_hex_64(&token)
-                || file_name == "supabaseClient.js"
+                || file_name == "supabase.js"
                 || file_name == "games.json"
             {
                 continue;
@@ -190,14 +185,7 @@ fn walk_dir(dir: &Path, is_dist: bool, findings: &mut Vec<String>) {
         if path.is_dir() {
             if matches!(
                 name,
-                "node_modules"
-                    | "target"
-                    | ".git"
-                    | "backups"
-                    | "tools"
-                    | "wasm-shield"
-                    | "rust-guard"
-                    | "rust-security"
+                "node_modules" | "target" | ".git" | "backups" | "tools" | "wasm-shield"
             ) {
                 continue;
             }
