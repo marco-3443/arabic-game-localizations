@@ -112,7 +112,7 @@ lightboxModal.addEventListener('click', (e) => {
 async function loadGames() {
   const res = await fetch(`${BASE}data/games.json?t=${Date.now()}`, { cache: 'no-store' });
   const data = await res.json();
-  const games = Array.isArray(data.games) ? data.games : [];
+  const games = (Array.isArray(data.games) ? data.games : []).filter((g) => !g.is_locked);
   reportGame.innerHTML = games
     .map((g) => {
       gamesMap.set(g.id, g.title_en);
@@ -121,9 +121,21 @@ async function loadGames() {
     .join('');
 
   const preselect = new URLSearchParams(window.location.search).get('game');
+  if (preselect && !gamesMap.has(preselect)) {
+    const rawGames = Array.isArray(data.games) ? data.games : [];
+    const matched = rawGames.find((g) => g.id === preselect && g.is_locked);
+    if (matched) {
+      loginRequiredBox.classList.remove('hidden');
+      loginRequiredBox.innerHTML =
+        '<p class="text-lg text-white font-extrabold">🔒 الإبلاغ عن المشاكل مغلق لهذه اللعبة.</p><a href="./" class="btn-sky">← العودة للرئيسية</a>';
+      reportForm.classList.add('hidden');
+      return false;
+    }
+  }
   if (preselect && gamesMap.has(preselect)) {
     reportGame.value = preselect;
   }
+  return true;
 }
 
 async function loadMyReports() {
@@ -304,7 +316,8 @@ async function init() {
       '<p class="text-lg text-white font-extrabold">🔒 الإبلاغ عن المشاكل مغلق للألعاب القادمة حتى صدور أول نسخة للتعريب.</p><a href="./" class="btn-sky">← العودة للرئيسية</a>';
     return;
   }
-  await loadGames();
+  const gamesOk = await loadGames();
+  if (!gamesOk) return;
 
   if (!currentUser) {
     const redirectTarget = `reports.html${window.location.search}`;

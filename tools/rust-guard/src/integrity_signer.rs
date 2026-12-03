@@ -13,6 +13,7 @@ struct GamesFile {
 struct GameEntry {
     id: String,
     title_en: String,
+    is_locked: Option<bool>,
     download_url: Option<String>,
     sha256: Option<String>,
 }
@@ -62,8 +63,21 @@ pub fn sign_and_generate_manifest(root: &Path) -> Result<IntegritySummary, Vec<S
     let mut errors = Vec::new();
     let mut manifest_lines = Vec::new();
     for g in &parsed.games {
+        let locked = g.is_locked.unwrap_or(false);
         let dl = g.download_url.as_deref().unwrap_or("").trim();
         let sha = g.sha256.as_deref().unwrap_or("").trim();
+
+        if locked {
+            if !dl.is_empty() {
+                errors.push(format!(
+                    "Locked game '{}' must not expose a download_url",
+                    g.id
+                ));
+            }
+            manifest_lines.push(format!("{}|{}|LOCKED", g.id, g.title_en));
+            continue;
+        }
+
         if dl.is_empty() {
             errors.push(format!("Game '{}' is missing download_url", g.id));
         } else if !dl.starts_with("https://github.com/marco-3443/arabic-game-localizations/releases/download/") {

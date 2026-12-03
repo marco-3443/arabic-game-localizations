@@ -37,9 +37,10 @@ function renderNotFound(message) {
 
 function renderGamePage(game) {
   document.title = `${game.title_en} — تعريبات wessam alghamdy63`;
-  const isDone = game.status === 'مكتمل' || Number(game.progress) === 100;
+  const isLocked = Boolean(game.is_locked);
+  const isDone = !isLocked && (game.status === 'مكتمل' || Number(game.progress) === 100);
   const workDurationLabel =
-    Number(game.progress) === 100
+    !isLocked && Number(game.progress) === 100
       ? game.workDuration
         ? String(game.workDuration)
         : Number(game.workHours) > 0
@@ -49,9 +50,12 @@ function renderGamePage(game) {
   const contain = game.cover_mode === 'contain' || (game.cover && game.cover.endsWith('.png'));
   const coverUrl = resolveAsset(game.cover);
 
-  const statusBadgeCls = isDone
-    ? 'bg-emerald-500 text-[#060911]'
-    : 'bg-[#fbbf24] text-[#060911]';
+  const statusBadgeCls = isLocked
+    ? 'bg-[#1a1216] text-[#fda4af] border border-[#be123c]/50'
+    : isDone
+      ? 'bg-emerald-500 text-[#060911]'
+      : 'bg-[#fbbf24] text-[#060911]';
+  const heroStatusLabel = isLocked ? '🔒 تم إنهاء التعريب' : `${escapeHtml(game.status)} • ${Number(game.progress)}%`;
 
   const featuresHtml = (game.features || ['تعريب احترافي متكامل.'])
     .map(
@@ -111,33 +115,47 @@ function renderGamePage(game) {
       </section>`
     : '';
 
-  const hasDownload = Boolean(game.download_url && game.download_url.trim() !== '' && game.download_url !== '#');
-  const integrityOk = wasmVerifyGameEntry(game.download_url, game.sha256);
-  const shaBoxHtml = game.sha256
+  const lockMessageText =
+    game.lock_message || 'تم انهاء التعريب. السبب: اللعبة طويلة جداً + اللعبة لا يملكها المطور.';
+  const hasDownload = !isLocked && Boolean(game.download_url && game.download_url.trim() !== '' && game.download_url !== '#');
+  const integrityOk = !isLocked && wasmVerifyGameEntry(game.download_url, game.sha256);
+  const shaBoxHtml = !isLocked && game.sha256
     ? `<p class="text-xs sm:text-sm font-bold ${integrityOk ? 'text-emerald-300' : 'text-red-300'} text-center">
         ${integrityOk ? '🛡️ ملف موثّق ومفحوص تلقائياً' : '⚠ تعذر التحقق من سلامة الرابط'}
       </p>`
     : '';
 
-  const downloadCtaHtml = hasDownload && integrityOk
-    ? `<a
-        href="${escapeHtml(game.download_url)}"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-gold w-full py-3.5 px-5 flex-col gap-0.5 text-lg shadow-lg"
-      >
-        <span>⬇️ تحميل التعريب مباشر</span>
-        <span class="text-sm font-bold text-[#060911]/85">الحجم: ${escapeHtml(game.file_size || 'غير محدد')}</span>
-      </a>`
-    : `<button
-        type="button"
-        disabled
-        class="w-full py-3.5 px-5 rounded-xl text-base font-extrabold bg-[#060911] text-slate-300 border border-[#1e293b] cursor-not-allowed"
-      >
-        ${hasDownload ? '⚠ تم حجب الرابط لعدم اجتياز التحقق الأمني' : 'قريباً — بانتظار رفع الملف'}
-      </button>`;
+  const downloadCtaHtml = isLocked
+    ? `<div class="rounded-2xl bg-[#141013] border border-[#be123c]/60 p-5 text-center space-y-2 shadow-lg">
+         <div class="text-2xl">🔒</div>
+         <p class="text-base sm:text-lg font-black text-[#fda4af] leading-relaxed">
+           ${escapeHtml(lockMessageText)}
+         </p>
+       </div>`
+    : hasDownload && integrityOk
+      ? `<a
+          href="${escapeHtml(game.download_url)}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-gold w-full py-3.5 px-5 flex-col gap-0.5 text-lg shadow-lg"
+        >
+          <span>⬇️ تحميل التعريب مباشر</span>
+          <span class="text-sm font-bold text-[#060911]/85">الحجم: ${escapeHtml(game.file_size || 'غير محدد')}</span>
+        </a>`
+      : `<button
+          type="button"
+          disabled
+          class="w-full py-3.5 px-5 rounded-xl text-base font-extrabold bg-[#060911] text-slate-300 border border-[#1e293b] cursor-not-allowed"
+        >
+          ${hasDownload ? '⚠ تم حجب الرابط لعدم اجتياز التحقق الأمني' : 'قريباً — بانتظار رفع الملف'}
+        </button>`;
 
   const reportHref = `${BASE}reports.html?game=${encodeURIComponent(game.id)}`;
+  const reportBtnHtml = isLocked
+    ? ''
+    : `<a href="${escapeHtml(reportHref)}" class="btn-sky w-full py-3 px-4 rounded-xl text-base">
+         🛠️ الإبلاغ عن مشكلة في هذا التعريب
+       </a>`;
 
   root.innerHTML = `
     <div class="space-y-5">
@@ -154,7 +172,7 @@ function renderGamePage(game) {
         <div class="relative z-10 px-5 flex items-center justify-between gap-3">
           <a href="${escapeHtml(BASE)}" class="btn-ghost py-1.5 px-3.5 text-sm">← العودة للرئيسية</a>
           <span class="px-3.5 py-1 rounded-lg text-sm font-black ${statusBadgeCls}">
-            ${escapeHtml(game.status)} • ${Number(game.progress)}%
+            ${heroStatusLabel}
           </span>
         </div>
 
@@ -237,9 +255,7 @@ function renderGamePage(game) {
             <div class="flex flex-col gap-2.5">
               ${downloadCtaHtml}
               ${shaBoxHtml}
-              <a href="${escapeHtml(reportHref)}" class="btn-sky w-full py-3 px-4 rounded-xl text-base">
-                🛠️ الإبلاغ عن مشكلة في هذا التعريب
-              </a>
+              ${reportBtnHtml}
               <a href="https://www.patreon.com/cw/wessam_alghamdy63" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl text-base font-extrabold bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/50 transition">
                 <span>❤️ ادعمنا على Patreon (اختياري)</span>
               </a>
@@ -339,7 +355,19 @@ function renderGamePage(game) {
 
   const commentsSlot = document.getElementById('gameCommentsSlot');
   if (commentsSlot) {
-    void mountGameComments({ container: commentsSlot, gameId: game.id });
+    if (isLocked) {
+      commentsSlot.innerHTML = `
+        <div class="surface-card rounded-2xl p-6 text-center space-y-2 border-[var(--border-subtle)]">
+          <div class="text-2xl">🔒</div>
+          <h3 class="text-lg font-black text-white">التعليقات والتقييم مغلقة</h3>
+          <p class="text-sm sm:text-base font-bold text-slate-300">
+            التعليقات والتقييم مغلقة لهذه اللعبة.
+          </p>
+        </div>
+      `;
+    } else {
+      void mountGameComments({ container: commentsSlot, gameId: game.id });
+    }
   }
 }
 
