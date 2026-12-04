@@ -1,6 +1,8 @@
 import '../styles/theme.css';
 import { isAdminUser, supabase } from '../core/supabase.js';
 import { getSiteSettings } from '../core/theme-engine.js';
+import { translateText } from '../lib/auto-translate.js';
+import { getSiteLang, t } from '../lib/i18n.js';
 import { escapeHtml, initFooter, initShell } from '../ui/shell.js';
 import {
   getRequestShieldToken,
@@ -31,6 +33,7 @@ const suggestionNotes = document.getElementById('suggestionNotes');
 const suggestionFeedback = document.getElementById('suggestionFeedback');
 const submitSuggestionBtn = document.getElementById('submitSuggestionBtn');
 const suggestionFilterPills = document.getElementById('suggestionFilterPills');
+const translateAllSuggestionsBtn = document.getElementById('translateAllSuggestionsBtn');
 const suggestionsGrid = document.getElementById('suggestionsGrid');
 const modeGameBtn = document.getElementById('modeGameBtn');
 const modeAppBtn = document.getElementById('modeAppBtn');
@@ -307,8 +310,8 @@ function renderSuggestions() {
 
       const adminNoteHtml = s.admin_note
         ? `<div class="rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-accent)] p-3 space-y-1">
-            <div class="text-xs sm:text-sm font-black text-[var(--accent-primary)]">💬 رد مطور التعريب:</div>
-            <p class="text-sm text-white whitespace-pre-wrap">${escapeHtml(s.admin_note)}</p>
+            <div class="text-xs sm:text-sm font-black text-[var(--accent-primary)]">💬 ${getSiteLang() === 'en' ? 'Developer Reply:' : 'رد مطور التعريب:'}</div>
+            <p data-sugg-admin-note="${escapeHtml(s.id)}" class="text-sm text-white whitespace-pre-wrap">${escapeHtml(s.admin_note)}</p>
           </div>`
         : '';
 
@@ -390,8 +393,18 @@ function renderSuggestions() {
               </div>
             </div>
 
-            ${s.notes ? `<p class="text-sm text-slate-200 whitespace-pre-wrap">${escapeHtml(s.notes)}</p>` : ''}
+            ${s.notes ? `<p data-sugg-notes="${escapeHtml(s.id)}" class="text-sm text-slate-200 whitespace-pre-wrap">${escapeHtml(s.notes)}</p>` : ''}
             ${adminNoteHtml}
+            ${
+              s.notes || s.admin_note
+                ? `<div class="space-y-2">
+                     <button type="button" data-translate-sugg="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded-lg bg-[var(--bg-elevated)] border border-white/10 text-[11px] font-bold text-[var(--accent-secondary)] hover:border-[var(--accent-primary)] cursor-pointer">
+                       ${escapeHtml(t('tr_translate'))}
+                     </button>
+                     <div data-sugg-tr-out="${escapeHtml(s.id)}" class="hidden rounded-xl bg-[#08090d] border border-white/10 p-3 text-xs sm:text-sm text-slate-200 space-y-1.5 whitespace-pre-wrap"></div>
+                   </div>`
+                : ''
+            }
 
             <div class="mt-auto pt-3 border-t border-white/10 flex items-center justify-between gap-3">
               <div class="flex items-center gap-1.5">
@@ -417,6 +430,12 @@ function renderSuggestions() {
       `;
     })
     .join('');
+
+  suggestionsGrid.querySelectorAll('button[data-translate-sugg]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      void toggleTranslateSuggestion(btn);
+    });
+  });
 
   suggestionsGrid.querySelectorAll('button[data-vote-id]').forEach((btn) => {
     btn.addEventListener('click', () => toggleVote(btn.getAttribute('data-vote-id')));
@@ -633,6 +652,75 @@ async function init() {
   }
 
   await loadSuggestions();
+  window.addEventListener('agl:lang-updated', () => {
+    renderSuggestions();
+  });
 }
+
+async function toggleTranslateSuggestion(btn) {
+  const id = btn.getAttribute('data-translate-sugg');
+  if (!id) return;
+  const outEl = suggestionsGrid.querySelector(`[data-sugg-tr-out="${CSS.escape(id)}"]`);
+  if (!outEl) return;
+
+  if (!outEl.classList.contains('hidden')) {
+    outEl.classList.add('hidden');
+    btn.textContent = t('tr_translate');
+    return;
+  }
+
+  const notesEl = suggestionsGrid.querySelector(`[data-sugg-notes="${CSS.escape(id)}"]`);
+  const adminNoteEl = suggestionsGrid.querySelector(`[data-sugg-admin-note="${CSS.escape(id)}"]`);
+  const notesText = notesEl?.textContent?.trim() || '';
+  const adminText = adminNoteEl?.textContent?.trim() || '';
+  if (!notesText && !adminText) return;
+
+  const targetLang = getSiteLang() === 'en' ? 'en' : 'ar';
+  btn.disabled = true;
+  btn.textContent = t('tr_translating');
+  try {
+    const [trNotes, trAdmin] = await Promise.all([
+      notesText ? translateText(notesText, targetLang) : Promise.resolve(''),
+      adminText ? translateText(adminText, targetLang) : Promise.resolve(''),
+    ]);
+    let html = '';
+    if (trNotes) {
+      html += `<div><strong class="text-[var(--accent-secondary)]">${escapeHtml(t('tr_translated_label'))}</strong> ${escapeHtml(trNotes)}</div>`;
+    }
+    if (trAdmin) {
+      html += `<div><strong class="text-[var(--accent-primary)]">💬 ${getSiteLang() === 'en' ? 'Developer Reply:' : 'رد المطور:'}</strong> ${escapeHtml(trAdmin)}</div>`;
+    }
+    outEl.innerHTML = html;
+    outEl.classList.remove('hidden');
+    btn.textContent = t('tr_show_original');
+  } catch {
+    outEl.textContent = t('tr_error');
+    outEl.classList.remove('hidden');
+    btn.textContent = t('tr_translate');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+translateAllSuggestionsBtn?.addEventListener('click', async () => {
+  const btns = Array.from(suggestionsGrid.querySelectorAll('button[data-translate-sugg]'));
+  if (btns.length === 0) return;
+  translateAllSuggestionsBtn.disabled = true;
+  translateAllSuggestionsBtn.textContent = t('tr_translating');
+  try {
+    await Promise.all(
+      btns.map(async (btn) => {
+        const id = btn.getAttribute('data-translate-sugg');
+        const outEl = suggestionsGrid.querySelector(`[data-sugg-tr-out="${CSS.escape(id)}"]`);
+        if (outEl && outEl.classList.contains('hidden')) {
+          await toggleTranslateSuggestion(btn);
+        }
+      })
+    );
+  } finally {
+    translateAllSuggestionsBtn.disabled = false;
+    translateAllSuggestionsBtn.textContent = t('tr_translate_all');
+  }
+});
 
 init();

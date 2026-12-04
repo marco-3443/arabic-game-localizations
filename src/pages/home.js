@@ -116,14 +116,16 @@ function renderHeroSpotlight(games, settings) {
   const isEn = getSiteLang() === 'en';
   const arrow = isEn ? '→' : '←';
   const gameHref = `${BASE}game.html?id=${encodeURIComponent(featured.id)}`;
-  const workDurationLabel = featured.workDuration
-    ? String(featured.workDuration)
-    : Number(featured.workHours) > 0
-      ? `${Number(featured.workHours)} ${isEn ? 'hrs' : 'ساعة'}`
-      : '';
+  const workDurationLabel = isEn
+    ? featured.work_hours_en || (Number(featured.workHours) > 0 ? `${Number(featured.workHours)} Hours` : '')
+    : featured.workDuration
+      ? String(featured.workDuration)
+      : Number(featured.workHours) > 0
+        ? `${Number(featured.workHours)} ساعة`
+        : '';
   const summaryParts = [
     settings.card_show_version ? featured.version : '',
-    settings.card_show_size ? featured.file_size : '',
+    settings.card_show_size ? (isEn ? featured.file_size_en || featured.file_size : featured.file_size) : '',
     settings.card_show_engine ? featured.engine : '',
   ].filter(Boolean);
   if (settings.card_show_work_hours && workDurationLabel) {
@@ -134,15 +136,14 @@ function renderHeroSpotlight(games, settings) {
     isEn && settings.spotlight_badge_text === 'إصدار مميز'
       ? 'Featured Release'
       : settings.spotlight_badge_text || 'إصدار مميز';
-  const downloadLabel =
-    isEn && settings.download_btn_label === 'عرض وتحميل'
-      ? 'View & Download'
-      : settings.download_btn_label || 'عرض وتحميل';
+  const downloadLabel = t('hero_download_btn');
   const noteText =
     String(settings.spotlight_custom_note || '').trim() ||
     (isEn ? featured.description_en || featured.description : featured.description) ||
-    featured.stage_note ||
-    t('home_spotlight_ready');
+    (isEn ? featured.status_note_en || t('home_spotlight_ready') : featured.stage_note || t('home_spotlight_ready'));
+  const stageText = isEn
+    ? featured.status_note_en || t('home_spotlight_ready')
+    : featured.stage_note || t('home_spotlight_ready');
 
   heroSpotlight.classList.remove('hidden');
   heroSpotlight.innerHTML = `
@@ -182,7 +183,7 @@ function renderHeroSpotlight(games, settings) {
         <div class="space-y-4">
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold">
-              <span class="text-slate-300">${escapeHtml(isEn ? t('home_spotlight_ready') : featured.stage_note || t('home_spotlight_ready'))}</span>
+              <span class="text-slate-300">${escapeHtml(stageText)}</span>
               <span class="text-emerald-300 font-black">${pct}%</span>
             </div>
             <div class="h-2 rounded-full bg-[#08090d] overflow-hidden border border-white/[0.07]">
@@ -316,8 +317,15 @@ function renderGames() {
       const isLocked = Boolean(game.is_locked || game.id === 'pbz-ar');
       const isDone = !isLocked && (game.status === 'مكتمل' || Number(game.progress) === 100);
       const isApp = game.type === 'برنامج' || game.type === 'أداة تعديل';
+      const isContain = isApp || game.cover_mode === 'contain';
+      const cardCoverFit = isContain ? 'object-contain p-4' : imgFitCls;
+      const cardCoverBg = isContain ? 'bg-gradient-to-br from-[#0e1422] to-[#08090d]' : 'bg-[#08090d]';
       const typeBadgeLabel = isApp ? t('home_type_app') : t('home_type_game');
       const gameHref = `${BASE}game.html?id=${encodeURIComponent(game.id)}`;
+      const genreText = isEn ? game.genre_en || game.genre || '' : game.genre || game.type || '';
+      const stageNoteText = isEn
+        ? game.status_note_en || translateStatus(game.status)
+        : game.stage_note || game.status;
 
       const badgeCls = isLocked
         ? 'bg-[#1a1014]/95 text-rose-300 border border-rose-500/40'
@@ -328,16 +336,18 @@ function renderGames() {
 
       const workDurationLabel =
         !isLocked && Number(game.progress) === 100
-          ? game.workDuration
-            ? String(game.workDuration)
-            : Number(game.workHours) > 0
-              ? `${Number(game.workHours)} ${isEn ? 'hrs' : 'ساعة'}`
-              : ''
+          ? isEn
+            ? game.work_hours_en || (Number(game.workHours) > 0 ? `${Number(game.workHours)} Hours` : '')
+            : game.workDuration
+              ? String(game.workDuration)
+              : Number(game.workHours) > 0
+                ? `${Number(game.workHours)} ساعة`
+                : ''
           : '';
 
       const techSummaryParts = [
         settings.card_show_version ? game.version : '',
-        settings.card_show_size ? game.file_size : '',
+        settings.card_show_size ? (isEn ? game.file_size_en || game.file_size : game.file_size) : '',
         settings.card_show_engine ? game.engine : '',
         settings.card_show_work_hours && workDurationLabel ? `⏱️ ${workDurationLabel}` : '',
       ].filter(Boolean);
@@ -345,13 +355,13 @@ function renderGames() {
 
       if (isLocked) {
         const lockReason = isEn
-          ? t('home_pbz_lock_reason')
+          ? game.status_note_en || t('home_pbz_lock_reason')
           : game.lock_message || t('home_pbz_lock_reason');
 
         return `
           <div class="surface-card rounded-2xl overflow-hidden flex flex-col border-rose-500/25">
-            <div class="relative ${aspectCls} w-full bg-[#08090d] overflow-hidden border-b border-white/[0.07]">
-              <img src="${escapeHtml(resolveAsset(game.cover))}" alt="${escapeHtml(game.title_en)}" class="w-full h-full ${imgFitCls} opacity-80" loading="lazy" />
+            <div class="relative ${aspectCls} w-full ${cardCoverBg} overflow-hidden border-b border-white/[0.07]">
+              <img src="${escapeHtml(resolveAsset(game.cover))}" alt="${escapeHtml(game.title_en)}" class="w-full h-full ${cardCoverFit} opacity-80" loading="lazy" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#08090d]/80 via-transparent to-transparent"></div>
               <span class="absolute top-3 start-3 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#08090d]/85 text-slate-200 border border-white/10">
                 ${escapeHtml(typeBadgeLabel)}
@@ -367,7 +377,7 @@ function renderGames() {
                   ${escapeHtml(game.title_en)}
                 </h2>
                 <div class="text-xs font-bold text-slate-400 mt-1 truncate">
-                  ${escapeHtml(game.genre || game.type || '')} ${techSummary ? `• ${escapeHtml(techSummary)}` : ''}
+                  ${escapeHtml(genreText)} ${techSummary ? `• ${escapeHtml(techSummary)}` : ''}
                 </div>
               </div>
 
@@ -399,8 +409,8 @@ function renderGames() {
           href="${escapeHtml(gameHref)}"
           class="group surface-card-hover rounded-2xl overflow-hidden flex flex-col"
         >
-          <div class="relative ${aspectCls} w-full bg-[#08090d] overflow-hidden border-b border-white/[0.07]">
-            <img src="${escapeHtml(resolveAsset(game.cover))}" alt="${escapeHtml(game.title_en)}" class="w-full h-full ${imgFitCls} transition duration-300 group-hover:scale-[1.03]" loading="lazy" />
+          <div class="relative ${aspectCls} w-full ${cardCoverBg} overflow-hidden border-b border-white/[0.07]">
+            <img src="${escapeHtml(resolveAsset(game.cover))}" alt="${escapeHtml(game.title_en)}" class="w-full h-full ${cardCoverFit} transition duration-300 group-hover:scale-[1.03]" loading="lazy" />
             <div class="absolute inset-0 bg-gradient-to-t from-[#08090d]/70 via-transparent to-transparent"></div>
             <span class="absolute top-3 start-3 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#08090d]/85 text-slate-200 border border-white/10">
               ${escapeHtml(typeBadgeLabel)}
@@ -416,7 +426,7 @@ function renderGames() {
                 ${escapeHtml(game.title_en)}
               </h2>
               <div class="text-xs font-bold text-slate-400 mt-1 truncate">
-                ${escapeHtml(game.genre || game.type || '')}
+                ${escapeHtml(genreText)}
               </div>
             </div>
 
@@ -432,7 +442,7 @@ function renderGames() {
               settings.card_show_progress
                 ? `<div class="mt-auto space-y-2 pt-1">
                      <div class="flex items-center justify-between text-xs font-bold">
-                       <span class="truncate text-slate-400">${escapeHtml(isEn ? translateStatus(game.status) : game.stage_note || game.status)}</span>
+                       <span class="truncate text-slate-400">${escapeHtml(stageNoteText)}</span>
                        <strong class="theme-secondary-text font-black shrink-0">${progressPct}%</strong>
                      </div>
                      <div class="h-1.5 rounded-full bg-[#08090d] overflow-hidden border border-white/[0.07]">

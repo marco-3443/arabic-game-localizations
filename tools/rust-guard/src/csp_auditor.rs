@@ -69,6 +69,7 @@ fn validate_csp(file_label: &str, html: &str, errors: &mut Vec<String>) {
         "zggsutzcdmaixthxgpih.supabase.co",
         "store.steampowered.com",
         "github.com",
+        "translate.googleapis.com",
     ];
     for host in required_hosts {
         if !connect_directive.contains(host) {

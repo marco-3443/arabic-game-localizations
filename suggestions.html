@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://zggsutzcdmaixthxgpih.supabase.co wss://zggsutzcdmaixthxgpih.supabase.co https://store.steampowered.com https://corsproxy.io https://api.allorigins.win https://github.com https://*.githubusercontent.com; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://zggsutzcdmaixthxgpih.supabase.co wss://zggsutzcdmaixthxgpih.supabase.co https://store.steampowered.com https://translate.googleapis.com https://corsproxy.io https://api.allorigins.win https://github.com https://*.githubusercontent.com; object-src 'none'; base-uri 'self';" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <title>اقتراح لعبة أو برنامج — تعريب | wessam alghamdy63</title>
   <meta name="description" content="اقترح ألعاب Steam أو برامج وأدوات للتعريب وصوّت للمشاريع الأكثر طلباً على منصة تعريب" />
@@ -144,12 +144,18 @@
     </form>
 
     <section class="space-y-4">
-      <div id="suggestionFilterPills" class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-xl bg-black/35 border border-white/10">
-        <button type="button" data-status-filter="all" class="filter-btn active">الكل (<span data-count="all">0</span>)</button>
-        <button type="button" data-status-filter="قيد المراجعة" class="filter-btn">⏳ قيد المراجعة (<span data-count="قيد المراجعة">0</span>)</button>
-        <button type="button" data-status-filter="مقبول / قيد التخطيط" class="filter-btn">✅ مقبول (<span data-count="مقبول / قيد التخطيط">0</span>)</button>
-        <button type="button" data-status-filter="جاري التعريب" class="filter-btn">🚀 جاري التعريب (<span data-count="جاري التعريب">0</span>)</button>
-        <button type="button" data-status-filter="مرفوض" class="filter-btn">❌ مرفوض (<span data-count="مرفوض">0</span>)</button>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="suggestionFilterPills" class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-xl bg-black/35 border border-white/10">
+          <button type="button" data-status-filter="all" class="filter-btn active">الكل (<span data-count="all">0</span>)</button>
+          <button type="button" data-status-filter="قيد المراجعة" class="filter-btn">⏳ قيد المراجعة (<span data-count="قيد المراجعة">0</span>)</button>
+          <button type="button" data-status-filter="مقبول / قيد التخطيط" class="filter-btn">✅ مقبول (<span data-count="مقبول / قيد التخطيط">0</span>)</button>
+          <button type="button" data-status-filter="جاري التعريب" class="filter-btn">🚀 جاري التعريب (<span data-count="جاري التعريب">0</span>)</button>
+          <button type="button" data-status-filter="مرفوض" class="filter-btn">❌ مرفوض (<span data-count="مرفوض">0</span>)</button>
+        </div>
+
+        <button id="translateAllSuggestionsBtn" type="button" class="btn-sky text-xs sm:text-sm py-2 px-3.5" data-i18n="tr_translate_all">
+          🌐 ترجمة الكل
+        </button>
       </div>
 
       <div id="suggestionsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">

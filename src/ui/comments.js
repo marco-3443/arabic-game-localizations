@@ -1,5 +1,6 @@
 import { isAdminUser, supabase } from '../core/supabase.js';
 import { getSiteSettings } from '../core/theme-engine.js';
+import { translateText } from '../lib/auto-translate.js';
 import { getSiteLang, t } from '../lib/i18n.js';
 import { escapeHtml } from './shell.js';
 import {
@@ -29,6 +30,9 @@ export async function mountGameComments({ container, gameId }) {
   if (!container || !gameId) return;
 
   const isEn = getSiteLang() === 'en';
+  const targetLang = isEn ? 'en' : 'ar';
+  const translateBtnLabel = isEn ? t('tr_translate_to_en') : t('tr_translate_to_ar');
+
   const { data: sessionData } = await supabase.auth.getSession();
   const currentUser = sessionData?.session?.user ?? null;
   const isAdmin = isAdminUser(currentUser);
@@ -42,9 +46,14 @@ export async function mountGameComments({ container, gameId }) {
           <h3 class="text-xl font-black text-white">💬 ${escapeHtml(t('comments_title'))}</h3>
           <p class="text-xs sm:text-sm text-slate-300 font-semibold">${isEn ? '5-circle rating and community reviews' : 'نظام تقييم الدوائر الخمس ومراجعات المستخدمين'}</p>
         </div>
-        <div id="ratingSummaryBox" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl theme-elevated">
-          <div id="ratingSummaryCircles" class="flex items-center gap-1.5" dir="ltr"></div>
-          <span id="ratingSummaryText" class="text-sm font-black text-[var(--accent-secondary)]">${escapeHtml(t('comments_no_ratings'))}</span>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="translateAllCommentsBtn" type="button" class="btn-sky text-xs py-1.5 px-3">
+            ${escapeHtml(t('tr_translate_all_comments'))}
+          </button>
+          <div id="ratingSummaryBox" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl theme-elevated">
+            <div id="ratingSummaryCircles" class="flex items-center gap-1.5" dir="ltr"></div>
+            <span id="ratingSummaryText" class="text-sm font-black text-[var(--accent-secondary)]">${escapeHtml(t('comments_no_ratings'))}</span>
+          </div>
         </div>
       </div>
 
@@ -59,6 +68,7 @@ export async function mountGameComments({ container, gameId }) {
   const ratingSummaryText = container.querySelector('#ratingSummaryText');
   const composerSlot = container.querySelector('#commentComposerSlot');
   const listSlot = container.querySelector('#commentsListSlot');
+  const translateAllBtn = container.querySelector('#translateAllCommentsBtn');
 
   if (!currentUser) {
     const redirectUrl = `game.html?id=${encodeURIComponent(gameId)}`;
@@ -157,6 +167,60 @@ export async function mountGameComments({ container, gameId }) {
     });
   }
 
+  async function toggleTranslateBox(btn) {
+    const targetId = btn.getAttribute('data-tr-target');
+    if (!targetId) return;
+    const textEl = listSlot.querySelector(`[data-tr-source="${CSS.escape(targetId)}"]`);
+    const outEl = listSlot.querySelector(`[data-tr-output="${CSS.escape(targetId)}"]`);
+    if (!textEl || !outEl) return;
+
+    const isShowing = !outEl.classList.contains('hidden');
+    if (isShowing) {
+      outEl.classList.add('hidden');
+      btn.textContent = translateBtnLabel;
+      return;
+    }
+
+    const originalText = textEl.textContent?.trim() || '';
+    if (!originalText) return;
+
+    btn.disabled = true;
+    btn.textContent = t('tr_translating');
+    try {
+      const translated = await translateText(originalText, targetLang);
+      outEl.innerHTML = `<span class="text-[var(--accent-secondary)] font-black">${escapeHtml(t('tr_translated_label'))}</span> ${escapeHtml(translated)}`;
+      outEl.classList.remove('hidden');
+      btn.textContent = t('tr_show_original');
+    } catch {
+      outEl.textContent = t('tr_error');
+      outEl.classList.remove('hidden');
+      btn.textContent = translateBtnLabel;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  translateAllBtn?.addEventListener('click', async () => {
+    const btns = Array.from(listSlot.querySelectorAll('button[data-tr-target]'));
+    if (btns.length === 0) return;
+    translateAllBtn.disabled = true;
+    translateAllBtn.textContent = t('tr_translating');
+    try {
+      await Promise.all(
+        btns.map(async (btn) => {
+          const targetId = btn.getAttribute('data-tr-target');
+          const outEl = listSlot.querySelector(`[data-tr-output="${CSS.escape(targetId)}"]`);
+          if (outEl && outEl.classList.contains('hidden')) {
+            await toggleTranslateBox(btn);
+          }
+        })
+      );
+    } finally {
+      translateAllBtn.disabled = false;
+      translateAllBtn.textContent = t('tr_translate_all_comments');
+    }
+  });
+
   async function loadComments() {
     const { data: comments, error } = await supabase
       .from('game_comments')
@@ -207,12 +271,18 @@ export async function mountGameComments({ container, gameId }) {
         const repliesHtml = replies
           .map(
             (rep) => `
-              <div class="mt-2 ms-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-accent)] p-3 space-y-1">
-                <div class="flex items-center justify-between gap-2 text-xs">
+              <div class="mt-2 ms-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-accent)] p-3 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span class="font-black text-[var(--accent-primary)]">${escapeHtml(t('comments_dev_reply'))}</span>
-                  <span class="text-slate-400 font-semibold">${new Date(rep.created_at).toLocaleString(locale)}</span>
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-tr-target="rep-${escapeHtml(rep.id)}" class="px-2 py-0.5 rounded bg-[var(--bg-elevated)] border border-white/10 text-[11px] font-bold text-[var(--accent-secondary)] hover:border-[var(--accent-primary)] cursor-pointer">
+                      ${escapeHtml(translateBtnLabel)}
+                    </button>
+                    <span class="text-slate-400 font-semibold">${new Date(rep.created_at).toLocaleString(locale)}</span>
+                  </div>
                 </div>
-                <p class="text-sm text-white whitespace-pre-wrap">${escapeHtml(rep.content)}</p>
+                <p data-tr-source="rep-${escapeHtml(rep.id)}" class="text-sm text-white whitespace-pre-wrap">${escapeHtml(rep.content)}</p>
+                <div data-tr-output="rep-${escapeHtml(rep.id)}" class="hidden rounded-lg bg-[#08090d] border border-white/10 p-2.5 text-xs sm:text-sm text-slate-200 whitespace-pre-wrap"></div>
               </div>
             `
           )
@@ -233,6 +303,9 @@ export async function mountGameComments({ container, gameId }) {
                 <div class="flex items-center gap-1" dir="ltr">${renderCircles(c.rating, false)}</div>
               </div>
               <div class="flex items-center gap-2">
+                <button type="button" data-tr-target="cmt-${escapeHtml(c.id)}" class="px-2.5 py-1 rounded-lg bg-[var(--bg-card)] border border-white/10 text-[11px] font-bold text-[var(--accent-secondary)] hover:border-[var(--accent-primary)] cursor-pointer">
+                  ${escapeHtml(translateBtnLabel)}
+                </button>
                 <span class="text-xs text-slate-400 font-semibold">${new Date(c.created_at).toLocaleDateString(locale)}</span>
                 ${
                   canDelete
@@ -241,13 +314,20 @@ export async function mountGameComments({ container, gameId }) {
                 }
               </div>
             </div>
-            <p class="text-sm sm:text-base text-slate-100 whitespace-pre-wrap">${escapeHtml(c.content)}</p>
+            <p data-tr-source="cmt-${escapeHtml(c.id)}" class="text-sm sm:text-base text-slate-100 whitespace-pre-wrap">${escapeHtml(c.content)}</p>
+            <div data-tr-output="cmt-${escapeHtml(c.id)}" class="hidden rounded-lg bg-[#08090d] border border-white/10 p-3 text-xs sm:text-sm text-slate-200 whitespace-pre-wrap"></div>
             ${repliesHtml}
             ${adminReplyHtml}
           </article>
         `;
       })
       .join('');
+
+    listSlot.querySelectorAll('button[data-tr-target]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        void toggleTranslateBox(btn);
+      });
+    });
 
     listSlot.querySelectorAll('button[data-del-comment]').forEach((btn) => {
       btn.addEventListener('click', async () => {

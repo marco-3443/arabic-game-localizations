@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="mo2Bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0e1422" />
+      <stop offset="100%" stop-color="#080b12" />
+    </linearGradient>
+    <linearGradient id="mo2Blue" x1="220" y1="60" x2="420" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60a5fa" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="20" fill="url(#mo2Bg)" />
+  <circle cx="320" cy="148" r="78" fill="#131c31" stroke="url(#mo2Blue)" stroke-width="4" />
+  <path d="M320 96L364 121V175L320 200L276 175V121L320 96Z" fill="#0b1120" stroke="url(#mo2Blue)" stroke-width="5" stroke-linejoin="round" />
+  <path d="M276 121L320 146L364 121M320 146V200" stroke="#60a5fa" stroke-width="4" stroke-linejoin="round" />
+  <text x="320" y="272" text-anchor="middle" fill="#ffffff" font-family="Inter, Cairo, sans-serif" font-size="32" font-weight="900">Mod Organizer 2</text>
+  <text x="320" y="306" text-anchor="middle" fill="#60a5fa" font-family="Inter, Cairo, sans-serif" font-size="16" font-weight="700">v2.5.2 • Arabic Localization 100%</text>
+</svg>

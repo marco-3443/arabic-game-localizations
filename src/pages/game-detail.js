@@ -115,14 +115,20 @@ function renderGamePage(game) {
   const isDone = !isLocked && (game.status === 'مكتمل' || Number(game.progress) === 100);
   const workDurationLabel =
     !isLocked && Number(game.progress) === 100
-      ? game.workDuration
-        ? String(game.workDuration)
-        : Number(game.workHours) > 0
-          ? `${Number(game.workHours)} ${isEn ? 'hrs' : 'ساعة'}`
-          : ''
+      ? isEn
+        ? game.work_hours_en || (Number(game.workHours) > 0 ? `${Number(game.workHours)} Hours` : '')
+        : game.workDuration
+          ? String(game.workDuration)
+          : Number(game.workHours) > 0
+            ? `${Number(game.workHours)} ساعة`
+            : ''
       : '';
-  const contain = game.cover_mode === 'contain' || (game.cover && game.cover.endsWith('.png'));
+  const isApp = game.type === 'برنامج' || game.type === 'أداة تعديل';
+  const contain = isApp || game.cover_mode === 'contain' || (game.cover && game.cover.endsWith('.png'));
   const coverUrl = resolveAsset(game.cover);
+  const genreText = isEn ? game.genre_en || game.genre || '' : game.genre || '';
+  const fileSizeText = isEn ? game.file_size_en || game.file_size || '—' : game.file_size || '—';
+  const stageNoteText = isEn ? game.status_note_en || translateStatus(game.status) : game.stage_note || game.status;
 
   const statusBadgeCls = isLocked
     ? 'bg-[#1a1216] text-[#fda4af] border border-[#be123c]/50'
@@ -196,7 +202,7 @@ function renderGamePage(game) {
           class="btn-gold w-full py-3.5 px-5 flex-col gap-0.5 text-lg"
         >
           <span>${escapeHtml(t('game_download_btn'))}</span>
-          <span class="text-sm font-bold opacity-85">${escapeHtml(t('game_meta_size'))}: ${escapeHtml(game.file_size || '—')}</span>
+          <span class="text-sm font-bold opacity-85">${escapeHtml(t('game_meta_size'))}: ${escapeHtml(fileSizeText)}</span>
         </a>`
       : `<button
           type="button"
@@ -240,8 +246,8 @@ function renderGamePage(game) {
               ${escapeHtml(game.version)}
             </span>
             ${
-              game.genre
-                ? `<span class="px-3 py-0.5 rounded-lg text-sm font-bold bg-[var(--bg-main)]/90 text-white border border-white/10">${escapeHtml(game.genre)}</span>`
+              genreText
+                ? `<span class="px-3 py-0.5 rounded-lg text-sm font-bold bg-[var(--bg-main)]/90 text-white border border-white/10">${escapeHtml(genreText)}</span>`
                 : ''
             }
             ${
@@ -348,7 +354,7 @@ function renderGamePage(game) {
                   <div class="space-y-3 pt-2 border-t border-white/10">
                     <div>
                       <div class="flex justify-between text-sm font-bold text-white mb-1.5 gap-2">
-                        <span class="truncate text-slate-200">${escapeHtml(isEn ? translateStatus(game.status) : game.stage_note || game.status)}</span>
+                        <span class="truncate text-slate-200">${escapeHtml(stageNoteText)}</span>
                         <strong class="text-[var(--accent-primary)] font-black shrink-0">${Number(game.progress)}%</strong>
                       </div>
                       <div class="h-2.5 rounded-full bg-[var(--bg-elevated)] overflow-hidden border border-white/10">
@@ -363,7 +369,7 @@ function renderGamePage(game) {
                       </div>
                       <div class="bg-[var(--bg-elevated)] border border-white/10 rounded-xl p-2.5">
                         <dt class="text-xs font-bold text-slate-300">${escapeHtml(t('game_meta_size'))}</dt>
-                        <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.file_size || '—')}</dd>
+                        <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(fileSizeText)}</dd>
                       </div>
                       <div class="bg-[var(--bg-elevated)] border border-white/10 rounded-xl p-2.5">
                         <dt class="text-xs font-bold text-slate-300">${escapeHtml(t('game_meta_engine'))}</dt>

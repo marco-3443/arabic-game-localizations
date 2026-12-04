@@ -9,14 +9,17 @@
       "title_en": "Phantom Blade Zero",
       "type": "لعبة",
       "genre": "أكشن RPG",
+      "genre_en": "Action RPG",
       "engine": "Unreal Engine 5",
       "is_locked": true,
       "status": "مقفلة",
       "lock_message": "تم انهاء التعريب. السبب: اللعبة طويلة جداً + اللعبة لا يملكها المطور.",
       "stage_note": "تم إنهاء التعريب",
+      "status_note_en": "Localization discontinued. Reason: The game is too long + the developer does not own the game.",
       "progress": 85,
       "version": "v0.85-beta",
       "file_size": "3.71 MB (1.41 MB مضغوط)",
+      "file_size_en": "3.71 MB (1.41 MB Compressed)",
       "updated_at": "2026-12-03",
       "cover": "covers/phantom-blade-zero.jpg",
       "cover_mode": "cover",
@@ -24,11 +27,18 @@
       "pak_file": "",
       "sha256": "",
       "description": "تعريب احترافي للعبة الأكشن المنتظرة Phantom Blade Zero باللغة العربية الفصحى، مع دعم كامل للواجهات والخطوط العربية المخصصة لمحرك Unreal Engine 5. اكتملت المرحلة الثانية (100% من القوائم والحوارات والسيناريو والمهام والمذكرات بإجمالي 10,873 سطراً)، ويجري حالياً ضبط الهوامش والتداخل الهندسي.",
+      "description_en": "Professional Arabic localization for Phantom Blade Zero featuring full UI and custom Arabic fonts for Unreal Engine 5. Localization has been discontinued because the game is very long and the developer does not own it.",
       "features": [
         "تعريب القوائم الرئيسية وإعدادات اللعبة بالكامل.",
         "اكتمال المرحلة الثانية: 100% من حوارات القصة والسيناريو والمهام والمذكرات (10,873 سطر).",
         "دمج خط عربي عالي الدقة متوافق مع واجهة Unreal Engine 5.",
         "ضبط الهوامش والاتجاه من اليمين إلى اليسار (RTL) دون تداخل."
+      ],
+      "features_en": [
+        "Full main menu and game settings localization.",
+        "100% of story dialogue, quests, and codex entries translated (10,873 lines).",
+        "High-resolution Arabic font integration for Unreal Engine 5.",
+        "RTL margin and layout alignment without text overlap."
       ],
       "changelog": [
         {
@@ -52,11 +62,39 @@
           "notes": "إتمام المرحلة الأولى: تعريب القوائم والواجهات الأساسية."
         }
       ],
+      "changelog_en": [
+        {
+          "version": "v0.85-beta",
+          "date": "2026-12-02",
+          "notes": "Completed Stage 2 (100% of story dialogue, quests, and codex entries totaling 10,873 lines across 5 verification passes)."
+        },
+        {
+          "version": "v0.75-alpha",
+          "date": "2026-12-01",
+          "notes": "Fixed all UE tag errors (0 errors) and rebuilt package with 8,206 translated lines (75%)."
+        },
+        {
+          "version": "v0.6-alpha",
+          "date": "2026-12-01",
+          "notes": "Phase 2 - Part 1: Completed quest, character, and codex texts while continuing story dialogue."
+        },
+        {
+          "version": "v0.4-alpha",
+          "date": "2026-12-01",
+          "notes": "Completed Stage 1: Main menus and core UI localization."
+        }
+      ],
       "install_steps": [
         "حمّل ملف التعريب PhantomBladeZero-Arabic-v0.85-beta.zip وفك الضغط عنه.",
         "انسخ مجلد ProjectPBZ إلى مجلد اللعبة الرئيسي (أو انقل الملف ProjectPBZ-Windows_99_Arabic_P.pak إلى: ProjectPBZ/Content/Paks/~mods).",
         "أنشئ مجلد ~mods داخل Paks إذا لم يكن موجوداً.",
         "شغّل اللعبة وستعمل القوائم والحوارات باللغة العربية."
+      ],
+      "install_steps_en": [
+        "Download PhantomBladeZero-Arabic-v0.85-beta.zip and extract it.",
+        "Copy ProjectPBZ into the main game directory (or place ProjectPBZ-Windows_99_Arabic_P.pak inside ProjectPBZ/Content/Paks/~mods).",
+        "Create the ~mods folder inside Paks if it does not exist.",
+        "Launch the game and menus/dialogue will appear in Arabic."
       ]
     },
     {
@@ -65,23 +103,33 @@
       "title_en": "Phoenix Wright: Ace Attorney Trilogy",
       "type": "لعبة",
       "genre": "رواية بصرية / تحقيق",
+      "genre_en": "Visual Novel / Investigation",
       "engine": "Unity / Custom",
       "status": "مكتمل",
       "stage_note": "التعريب الكامل + تدقيق الفصحى",
+      "status_note_en": "Full Localization + Formal Arabic Proofreading",
       "progress": 100,
       "workHours": 45,
+      "work_hours_en": "45 Hours",
       "version": "v1.0",
       "file_size": "31.23 MB",
+      "file_size_en": "31.23 MB",
       "updated_at": "2026-12-01",
       "cover": "covers/phoenix-wright-trilogy.jpg",
       "cover_mode": "cover",
       "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/download/pw-trilogy-ar/PhoenixWrightTrilogy-Arabic-v1.0.zip",
       "sha256": "fdf884c5764a0b830cd642869b75025bd3bd58647bfa48ad279f1da9059acc32",
       "description": "تعريب كامل لثلاثية المحامي Phoenix Wright يشمل جميع القضايا والحوارات وسجل الأدلة والقوائم بلغة عربية فصحى متقنة.",
+      "description_en": "Complete Arabic localization for Phoenix Wright: Ace Attorney Trilogy covering all cases, dialogues, court records, and menus in refined formal Arabic.",
       "features": [
         "تعريب 100% لجميع حوارات الأجزاء الثلاثة وسجل الأدلة.",
         "تطويع المصطلحات القانونية وأسماء القضايا بأسلوب متماسك.",
         "ضبط تخطيط النصوص العربية داخل مربعات المحاكمة والتحقيق."
+      ],
+      "features_en": [
+        "100% Arabic translation of all three games' dialogues and evidence records.",
+        "Cohesive adaptation of legal terminology and case titles.",
+        "Clean RTL text layout inside courtroom and investigation dialogue boxes."
       ],
       "changelog": [
         {
@@ -90,10 +138,22 @@
           "notes": "الإصدار الكامل للثلاثية بعد 5 جولات تدقيق لغوي وهندسي."
         }
       ],
+      "changelog_en": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-01",
+          "notes": "Full trilogy release after 5 linguistic and engineering verification rounds."
+        }
+      ],
       "install_steps": [
         "حمّل ملف التعريب PhoenixWrightTrilogy-Arabic-v1.0.zip وفك الضغط عنه.",
         "انسخ مجلد PWAAT_Data إلى مجلد تثبيت اللعبة الرئيسي ووافق على الاستبدال.",
         "تأكد من إغلاق اللعبة قبل النسخ ثم شغّلها للاستمتاع بالتعريب."
+      ],
+      "install_steps_en": [
+        "Download PhoenixWrightTrilogy-Arabic-v1.0.zip and extract it.",
+        "Copy the PWAAT_Data folder into the main game installation directory and overwrite existing files.",
+        "Ensure the game is closed before copying, then launch and enjoy."
       ]
     },
     {
@@ -102,23 +162,33 @@
       "title_en": "OneShot",
       "type": "لعبة",
       "genre": "مغامرة / ألغاز",
+      "genre_en": "Adventure / Puzzle",
       "engine": "RPG Maker / MKXP",
       "status": "مكتمل",
       "stage_note": "مكتمل 100% مع دعم الألغاز",
+      "status_note_en": "100% Completed with Puzzle Support",
       "progress": 100,
       "workHours": 18,
+      "work_hours_en": "18 Hours",
       "version": "v1.0",
       "file_size": "1.34 MB",
+      "file_size_en": "1.34 MB",
       "updated_at": "2026-12-01",
       "cover": "covers/oneshot.jpg",
       "cover_mode": "cover",
       "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/download/oneshot-ar/OneShot-Arabic-v1.0.zip",
       "sha256": "b7367e5899a531fff4c458ee8e58728caffce5afd7605cc629f869f21eedaeae",
       "description": "تعريب كامل للعبة OneShot يشمل الحوارات والألغاز التفاعلية ورسائل النظام مع خطوط عربية متوافقة مع محرك اللعبة.",
+      "description_en": "Complete Arabic localization for OneShot including dialogues, interactive meta-puzzles, and system messages with MKXP-compatible Arabic fonts.",
       "features": [
         "تعريب كافة النصوص والحوارات والألغاز التفاعلية.",
         "دعم عرض الحروف العربية المتصلة داخل محرك MKXP.",
         "الحفاظ على الوسوم البرمجية وتأثيرات النصوص الأصلية."
+      ],
+      "features_en": [
+        "Full translation of all scripts, dialogues, and interactive puzzles.",
+        "Connected Arabic glyph rendering inside the MKXP engine.",
+        "Preserves all original script tags and text effects."
       ],
       "changelog": [
         {
@@ -127,10 +197,22 @@
           "notes": "إطلاق النسخة الكاملة من تعريب OneShot."
         }
       ],
+      "changelog_en": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-01",
+          "notes": "Full release of the OneShot Arabic localization."
+        }
+      ],
       "install_steps": [
         "حمّل ملف التعريب OneShot-Arabic-v1.0.zip وفك الضغط عنه.",
         "انسخ المجلدات (Data و Fonts و Languages) إلى مجلد تثبيت لعبة OneShot الرئيسي ووافق على الاستبدال.",
         "شغّل اللعبة واستمتع بالتعريب الكامل."
+      ],
+      "install_steps_en": [
+        "Download OneShot-Arabic-v1.0.zip and extract it.",
+        "Copy the Data, Fonts, and Languages folders into the main OneShot directory and confirm overwrite.",
+        "Launch the game and enjoy the full Arabic localization."
       ]
     },
     {
@@ -139,23 +221,33 @@
       "title_en": "Changed",
       "type": "لعبة",
       "genre": "بقاء / ألغاز",
+      "genre_en": "Survival / Puzzle",
       "engine": "RPG Maker VX",
       "status": "مكتمل",
       "stage_note": "مكتمل 100%",
+      "status_note_en": "100% Completed",
       "progress": 100,
       "workHours": 14,
+      "work_hours_en": "14 Hours",
       "version": "v1.0",
       "file_size": "0.75 MB",
+      "file_size_en": "0.75 MB",
       "updated_at": "2026-12-01",
       "cover": "covers/changed.jpg",
       "cover_mode": "cover",
       "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/download/changed-ar/Changed-Arabic-v1.0.zip",
       "sha256": "77581c7b4ae94a1a5ab53f6e10164a7cc8ca647cdf485adbde1cbc94b1a80717",
       "description": "تعريب كامل لنصوص وقوائم ومذكرات لعبة Changed مع ضبط الهوامش ومنع تداخل النصوص العربية داخل مربعات الحوار.",
+      "description_en": "Complete Arabic localization for Changed covering all menus, notes, and dialogues with adjusted margins to prevent text overlap.",
       "features": [
         "تعريب 100% للقوائم والحوارات والمذكرات.",
         "ضبط الهوامش وحدود النصوص في مربعات الحوار.",
         "متوافق مع النسخة الرسمية على Steam."
+      ],
+      "features_en": [
+        "100% localization for menus, dialogues, and notes.",
+        "Adjusted text boundaries and margins inside dialogue boxes.",
+        "Compatible with the official Steam release."
       ],
       "changelog": [
         {
@@ -164,10 +256,22 @@
           "notes": "الإصدار الكامل 100%."
         }
       ],
+      "changelog_en": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-01",
+          "notes": "Full 100% release."
+        }
+      ],
       "install_steps": [
         "حمّل ملف التعريب Changed-Arabic-v1.0.zip وفك الضغط عنه.",
         "انسخ المجلدين (Data و Audio) إلى مجلد تثبيت لعبة Changed الرئيسي ووافق على الاستبدال.",
         "شغّل اللعبة وستعمل باللغة العربية مباشرة."
+      ],
+      "install_steps_en": [
+        "Download Changed-Arabic-v1.0.zip and extract it.",
+        "Copy the Data and Audio folders into the main Changed directory and confirm overwrite.",
+        "Launch the game and it will run directly in Arabic."
       ]
     },
     {
@@ -176,24 +280,35 @@
       "title_en": "Cat Quest",
       "type": "لعبة",
       "genre": "أكشن RPG / مغامرات",
+      "genre_en": "Action RPG / Adventure",
       "engine": "Unity",
       "status": "مكتمل",
       "stage_note": "مكتمل 100% — تفعيل العربية تلقائياً من أول تشغيل",
+      "status_note_en": "100% Completed — Auto-enabled Arabic on first launch",
       "progress": 100,
       "workDuration": "30 دقيقة",
+      "work_hours_en": "30 Minutes",
       "version": "v1.0",
       "file_size": "3.42 MB",
+      "file_size_en": "3.42 MB",
       "updated_at": "2026-12-03",
       "cover": "covers/cat-quest.jpg",
       "cover_mode": "cover",
       "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/download/cat-quest-ar/CatQuest_Arabic_v1.0.zip",
       "sha256": "907fae79d6c9ba80a333945dae627f9d48ece355065b825f7571260cb2a5c841",
       "description": "تعريب شامل بنسبة 100% للعبة Cat Quest يشمل القوائم، السحر والتعاويذ، الأسلحة والتطويرات، والحوارات والقصة، بعد تمشيط كامل النصوص الإنجليزية واجتياز 10 جولات تدقيق صارمة، مع حقن خط عربي واضح وتفعيل اللغة العربية تلقائياً من أول تشغيل.",
+      "description_en": "100% complete Arabic localization for Cat Quest covering menus, spells, weapons, upgrades, and full story dialogue, with custom Arabic font injection and automatic Arabic activation on first launch.",
       "features": [
         "تعريب شامل بنسبة 100% للقوائم والواجهات والحوارات والقصة.",
         "تعريب أسماء السحر والتعاويذ والأسلحة والتطويرات والمهام الجانبية.",
         "حقن خط عربي واضح ودعم الاتجاه من اليمين إلى اليسار (RTL) دون تداخل.",
         "تفعيل اللغة العربية تلقائياً من أول تشغيل بعد اجتياز 10 جولات تدقيق صارمة."
+      ],
+      "features_en": [
+        "100% localization of all menus, UI, story dialogue, and quests.",
+        "Translated spells, weapons, gear upgrades, and side quests.",
+        "Injected crisp Arabic font with clean RTL alignment and zero overlap.",
+        "Auto-enables Arabic on first launch after 10 strict verification rounds."
       ],
       "changelog": [
         {
@@ -202,10 +317,22 @@
           "notes": "الإصدار الكامل 100%: تعريب جميع النصوص وحقن الخط العربي وتفعيل العربية تلقائياً من أول تشغيل."
         }
       ],
+      "changelog_en": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-03",
+          "notes": "Full 100% release: translated all lines, injected Arabic font, and enabled automatic Arabic startup."
+        }
+      ],
       "install_steps": [
         "حمّل ملف التعريب CatQuest_Arabic_v1.0.zip وفك الضغط عنه.",
         "انسخ مجلد Cat Quest_Data إلى مجلد تثبيت لعبة Cat Quest الرئيسي ووافق على الاستبدال.",
         "شغّل اللعبة مباشرة؛ ستعمل باللغة العربية تلقائياً من أول تشغيل."
+      ],
+      "install_steps_en": [
+        "Download CatQuest_Arabic_v1.0.zip and extract it.",
+        "Copy the Cat Quest_Data folder into the main Cat Quest directory and confirm overwrite.",
+        "Launch the game; Arabic activates automatically on first run."
       ]
     },
     {
@@ -214,23 +341,33 @@
       "title_en": "Mod Organizer 2",
       "type": "أداة تعديل",
       "genre": "إدارة التعديلات / Modding",
+      "genre_en": "Modding / Mod Management",
       "engine": "Qt 6",
       "status": "مكتمل",
       "stage_note": "مكتمل 100% — تفعيل العربية تلقائياً من أول تشغيل",
+      "status_note_en": "100% Completed — Auto-enabled Arabic on first launch",
       "progress": 100,
       "version": "v2.5.2-ar",
       "file_size": "213.38 KB",
+      "file_size_en": "213.38 KB",
       "updated_at": "2026-12-03",
-      "cover": "covers/mo2.jpg",
-      "cover_mode": "cover",
+      "cover": "covers/mo2.svg",
+      "cover_mode": "contain",
       "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/download/mo2-ar/MO2_Arabic_Release.zip",
       "sha256": "f831888887fd364900b5d19ebd4db1619de941fd628802de2e050943218cd4ed",
       "description": "تعريب كامل بنسبة 100% لبرنامج Mod Organizer 2 (MO2) يشمل كافة المكونات الـ 37 (2,843 نصاً)، مع أولوية خاصة لمعالج الإعداد الأولي واختيار النسخة (نسخة عامة / نسخة محمولة) واللعبة والربط مع Nexus Mods، وتفعيل اللغة العربية تلقائياً من أول تشغيل.",
+      "description_en": "100% complete Arabic localization for Mod Organizer 2 (MO2) covering all 37 modules (2,843 strings), including the initial setup wizard, portable/global instance selector, Nexus Mods integration, and automatic Arabic startup.",
       "features": [
         "تعريب كامل بنسبة 100% للواجهة الرئيسية ومعالج الإعداد الأولي (Setup Wizard).",
         "تعريب كافة الإضافات البرمجية ومديري التعديلات والمثبتات (FOMOD, BAIN, OMOD, Wizard) وإضافات الألعاب.",
         "حماية كاملة لمتغيرات Qt (%1، %2، %n) ووسوم التنسيق (0 أخطاء بعد 5 جولات تدقيق).",
         "تفعيل اللغة العربية تلقائياً من أول تشغيل عبر ملف ModOrganizer.ini المرفق (language=ar)."
+      ],
+      "features_en": [
+        "100% localization of the main UI and initial Setup Wizard.",
+        "Full translation of all plugins, installers (FOMOD, BAIN, OMOD, Wizard), and game extensions.",
+        "Strict protection of Qt placeholders (%1, %2, %n) with 0 errors across 5 audit passes.",
+        "Auto-enables Arabic on first launch via the included ModOrganizer.ini (language=ar)."
       ],
       "changelog": [
         {
@@ -239,11 +376,24 @@
           "notes": "الإصدار الكامل 100%: تعريب جميع المكونات الـ 37 (2,843 نصاً) مع دمج ترجمات Qt6 الأساسية وتفعيل العربية تلقائياً من أول تشغيل."
         }
       ],
+      "changelog_en": [
+        {
+          "version": "v2.5.2-ar",
+          "date": "2026-12-03",
+          "notes": "Full 100% release: translated all 37 modules (2,843 strings) with Qt6 base translations and auto-Arabic startup."
+        }
+      ],
       "install_steps": [
         "حمّل ملف التعريب ModOrganizer2-Arabic-v2.5.2.zip وفك الضغط عنه.",
         "انسخ مجلد translations وملف ModOrganizer.ini إلى مجلد تثبيت Mod Organizer 2 ووافق على الاستبدال.",
         "إذا كان لديك ملف ModOrganizer.ini سابق، أضف language=ar تحت قسم [Settings].",
         "شغّل ModOrganizer.exe وسيعمل معالج الإعداد والبرنامج بالعربية فوراً."
+      ],
+      "install_steps_en": [
+        "Download MO2_Arabic_Release.zip and extract it.",
+        "Copy the translations folder and ModOrganizer.ini into your Mod Organizer 2 directory and overwrite.",
+        "If you already have a ModOrganizer.ini file, add language=ar under [Settings].",
+        "Launch ModOrganizer.exe and the setup wizard and UI will start in Arabic."
       ]
     }
   ]
