@@ -290,14 +290,14 @@
       "progress": 100,
       "workDuration": "30 دقيقة",
       "work_hours_en": "30 Minutes",
-      "version": "v1.0",
+      "version": "v1.1",
       "file_size": "3.42 MB",
       "file_size_en": "3.42 MB",
-      "updated_at": "2026-12-03",
+      "updated_at": "2026-12-05",
       "cover": "covers/cat-quest.jpg",
       "cover_mode": "cover",
-      "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/download/cat-quest-ar/CatQuest_Arabic_v1.0.zip",
-      "sha256": "907fae79d6c9ba80a333945dae627f9d48ece355065b825f7571260cb2a5c841",
+      "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/download/cat-quest-ar/CatQuest_Arabic_v1.1.zip",
+      "sha256": "dc093fa9bf0b057b5da9745d23080248db5fed0fb8a99f075a7aece6f896cb0e",
       "description": "تعريب شامل بنسبة 100% للعبة Cat Quest يشمل القوائم، السحر والتعاويذ، الأسلحة والتطويرات، والحوارات والقصة، بعد تمشيط كامل النصوص الإنجليزية واجتياز 10 جولات تدقيق صارمة، مع حقن خط عربي واضح وتفعيل اللغة العربية تلقائياً من أول تشغيل.",
       "description_en": "100% complete Arabic localization for Cat Quest covering menus, spells, weapons, upgrades, and full story dialogue, with custom Arabic font injection and automatic Arabic activation on first launch.",
       "features": [
@@ -314,6 +314,11 @@
       ],
       "changelog": [
         {
+          "version": "v1.1",
+          "date": "2026-12-05",
+          "notes": "إصلاح جذري لتقطع الحروف داخل مربع الحوار (DialogPanel2) عبر ربط التشكيل واتجاه RTL بدوال TextMeshProUGUI.GetTextInfo وSetText وGetPreferredValues."
+        },
+        {
           "version": "v1.0",
           "date": "2026-12-03",
           "notes": "الإصدار الكامل 100%: تعريب جميع النصوص وحقن الخط العربي وتفعيل العربية تلقائياً من أول تشغيل."
@@ -321,18 +326,23 @@
       ],
       "changelog_en": [
         {
+          "version": "v1.1",
+          "date": "2026-12-05",
+          "notes": "Fixed disconnected Arabic letters inside the dialogue box (DialogPanel2) by hooking TextMeshProUGUI.GetTextInfo, SetText, and GetPreferredValues."
+        },
+        {
           "version": "v1.0",
           "date": "2026-12-03",
           "notes": "Full 100% release: translated all lines, injected Arabic font, and enabled automatic Arabic startup."
         }
       ],
       "install_steps": [
-        "حمّل ملف التعريب CatQuest_Arabic_v1.0.zip وفك الضغط عنه.",
+        "حمّل ملف التعريب CatQuest_Arabic_v1.1.zip وفك الضغط عنه.",
         "انسخ مجلد Cat Quest_Data إلى مجلد تثبيت لعبة Cat Quest الرئيسي ووافق على الاستبدال.",
         "شغّل اللعبة مباشرة؛ ستعمل باللغة العربية تلقائياً من أول تشغيل."
       ],
       "install_steps_en": [
-        "Download CatQuest_Arabic_v1.0.zip and extract it.",
+        "Download CatQuest_Arabic_v1.1.zip and extract it.",
         "Copy the Cat Quest_Data folder into the main Cat Quest directory and confirm overwrite.",
         "Launch the game; Arabic activates automatically on first run."
       ]
