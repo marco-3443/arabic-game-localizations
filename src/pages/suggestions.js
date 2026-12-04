@@ -296,7 +296,7 @@ function renderSuggestions() {
 
   if (visible.length === 0) {
     suggestionsGrid.innerHTML =
-      '<div class="col-span-full text-center py-12 surface-card rounded-2xl text-base font-bold text-slate-200">لا توجد اقتراحات مطابقة لهذه الحالة حالياً.</div>';
+      `<div class="col-span-full text-center py-12 surface-card rounded-2xl text-base font-bold text-slate-200">${escapeHtml(t('sugg_empty_filter'))}</div>`;
     return;
   }
 

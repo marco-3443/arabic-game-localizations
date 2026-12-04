@@ -6,6 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://zggsutzcdmaixthxgpih.supabase.co wss://zggsutzcdmaixthxgpih.supabase.co https://store.steampowered.com https://translate.googleapis.com https://corsproxy.io https://api.allorigins.win https://github.com https://*.githubusercontent.com; object-src 'none'; base-uri 'self';" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <title>الإبلاغ عن مشكلة — تعريب | wessam alghamdy63</title>
+  <script src="./early-lang.js"></script>
 </head>
 <body class="min-h-screen flex flex-col">
   <header id="siteHeader"></header>
@@ -25,46 +26,46 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label for="reportGame" class="block text-sm sm:text-base font-extrabold text-white mb-1.5">
-            اللعبة / المشروع <span class="text-red-400">*</span>
+            <span data-i18n="rep_game_label">اللعبة / المشروع</span> <span class="text-red-400">*</span>
           </label>
           <select id="reportGame" required class="ui-select"></select>
         </div>
 
         <div>
           <label for="reportTitle" class="block text-sm sm:text-base font-extrabold text-white mb-1.5">
-            عنوان المشكلة <span class="text-red-400">*</span>
+            <span data-i18n="rep_title_label">عنوان المشكلة</span> <span class="text-red-400">*</span>
           </label>
-          <input id="reportTitle" type="text" required placeholder="مثال: تداخل نص في قائمة الإعدادات" class="ui-input" />
+          <input id="reportTitle" type="text" required data-i18n-placeholder="rep_title_ph" placeholder="مثال: تداخل نص في قائمة الإعدادات" class="ui-input" />
         </div>
       </div>
 
       <div>
         <label for="reportDesc" class="block text-sm sm:text-base font-extrabold text-white mb-1.5">
-          تفاصيل المشكلة <span class="text-red-400">*</span>
+          <span data-i18n="rep_desc_label">تفاصيل المشكلة</span> <span class="text-red-400">*</span>
         </label>
-        <textarea id="reportDesc" rows="3" required placeholder="اشرح مكان ظهور المشكلة أو خطوات تكرارها..." class="ui-input"></textarea>
+        <textarea id="reportDesc" rows="3" required data-i18n-placeholder="rep_desc_ph" placeholder="اشرح مكان ظهور المشكلة أو خطوات تكرارها..." class="ui-input"></textarea>
       </div>
 
       <div>
         <label class="block text-sm sm:text-base font-extrabold text-white mb-1.5">
-          إرفاق صور المشكلة (PNG, JPG, WEBP, GIF, BMP) <span class="text-red-400">*</span>
+          <span data-i18n="rep_images_label">إرفاق صور المشكلة (PNG, JPG, WEBP, GIF, BMP)</span> <span class="text-red-400">*</span>
         </label>
         <div id="dropZone" class="border-2 border-dashed border-white/15 hover:border-[var(--accent-secondary)] rounded-xl p-5 text-center bg-[var(--bg-elevated)] transition cursor-pointer">
           <input id="imageInput" type="file" accept="image/*" multiple class="hidden" />
-          <p class="text-base font-extrabold text-white">اسحب الصور هنا أو انقر للاختيار — أو الصق الصورة بـ Ctrl + V</p>
-          <p class="text-sm text-slate-300 mt-1">الحد الأقصى 5 صور</p>
+          <p class="text-base font-extrabold text-white" data-i18n="rep_drop_hint">اسحب الصور هنا أو انقر للاختيار — أو الصق الصورة بـ Ctrl + V</p>
+          <p class="text-sm text-slate-300 mt-1" data-i18n="rep_drop_max">الحد الأقصى 5 صور</p>
         </div>
         <div id="imagePreviews" class="hidden grid grid-cols-2 sm:grid-cols-5 gap-3 mt-3"></div>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
         <div id="reportFeedback" class="hidden text-sm font-extrabold"></div>
-        <button id="reportSubmitBtn" type="submit" class="btn-gold">إرسال البلاغ</button>
+        <button id="reportSubmitBtn" type="submit" class="btn-gold" data-i18n="rep_submit_btn">إرسال البلاغ</button>
       </div>
     </form>
 
     <section id="myReportsSection" class="hidden space-y-4">
-      <h2 class="text-xl font-black text-white">📋 بلاغاتي السابقة</h2>
+      <h2 class="text-xl font-black text-white" data-i18n="rep_prev_title">📋 بلاغاتي السابقة</h2>
       <div id="myReportsList" class="space-y-3"></div>
     </section>
   </main>

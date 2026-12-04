@@ -140,6 +140,26 @@ const DICT = {
     sugg_filter_accepted: '✅ مقبول',
     sugg_filter_in_progress: '🚀 جاري التعريب',
     sugg_filter_rejected: '❌ مرفوض',
+    sugg_type_label: 'نوع المشروع المقترح:',
+    sugg_mode_game: '🎮 لعبة (تحقق عبر Steam)',
+    sugg_mode_app: '💻 برنامج / أداة (رابط رسمي)',
+    sugg_steam_search_label: '1. ابحث عن اسم اللعبة في Steam (إجباري)',
+    sugg_steam_search_ph: 'مثال: Hollow Knight أو Sekiro...',
+    sugg_search_btn: '🔍 بحث',
+    sugg_steam_url_label: 'أو الصق رابط اللعبة المباشر من Steam',
+    sugg_verify_btn: 'تحقق',
+    sugg_app_name_label: '1. اسم البرنامج أو الأداة',
+    sugg_app_name_ph: 'مثال: ShareX أو OBS Studio...',
+    sugg_app_url_label: '2. الرابط الرسمي (GitHub أو الموقع الرسمي)',
+    sugg_app_confirm_btn: '✓ تأكيد البرنامج',
+    sugg_verified_ok: '✓ تم التحقق والتأكيد',
+    sugg_change_btn: 'تغيير الاختيار',
+    sugg_dup_msg: 'هذا المشروع مقترح مسبقاً! يمكنك التصويت له مباشرة لدعم الأولوية.',
+    sugg_dup_vote: '👍 التصويت الآن',
+    sugg_notes_label: 'ملاحظات إضافية (اختياري)',
+    sugg_notes_ph: 'مثال: محرك اللعبة، أو سبب أهمية التعريب...',
+    sugg_loading: 'جاري تحميل الاقتراحات...',
+    sugg_empty_filter: 'لا توجد اقتراحات مطابقة لهذه الحالة حالياً.',
 
     rep_title: '🛠️ الإبلاغ عن مشكلة أو خطأ',
     rep_subtitle: 'أرسل بلاغاً مفصلاً حول أي مشكلة نصية أو تقنية مع إمكانية إرفاق صور للمطور.',
@@ -147,6 +167,15 @@ const DICT = {
     rep_paused: '🛠️ استقبال البلاغات الجديدة متوقف مؤقتاً من إدارة الموقع.',
     rep_submit_btn: 'إرسال البلاغ',
     rep_my_tickets_link: '💬 متابعة تذاكري السابقة',
+    rep_game_label: 'اللعبة / المشروع',
+    rep_title_label: 'عنوان المشكلة',
+    rep_title_ph: 'مثال: تداخل نص في قائمة الإعدادات',
+    rep_desc_label: 'تفاصيل المشكلة',
+    rep_desc_ph: 'اشرح مكان ظهور المشكلة أو خطوات تكرارها...',
+    rep_images_label: 'إرفاق صور المشكلة (PNG, JPG, WEBP, GIF, BMP)',
+    rep_drop_hint: 'اسحب الصور هنا أو انقر للاختيار — أو الصق الصورة بـ Ctrl + V',
+    rep_drop_max: 'الحد الأقصى 5 صور',
+    rep_prev_title: '📋 بلاغاتي السابقة',
 
     tkt_title: '💬 تذاكري المفتوحة',
     tkt_subtitle: 'انقر على أي تذكرة لفتح نافذة المحادثة المباشرة مع مطور التعريب ومتابعة الردود.',
@@ -323,6 +352,26 @@ const DICT = {
     sugg_filter_accepted: '✅ Accepted',
     sugg_filter_in_progress: '🚀 In Progress',
     sugg_filter_rejected: '❌ Rejected',
+    sugg_type_label: 'Suggested Project Type:',
+    sugg_mode_game: '🎮 Game (Verified via Steam)',
+    sugg_mode_app: '💻 Software / Tool (Official Link)',
+    sugg_steam_search_label: '1. Search Game Name on Steam (Required)',
+    sugg_steam_search_ph: 'e.g. Hollow Knight or Sekiro...',
+    sugg_search_btn: '🔍 Search',
+    sugg_steam_url_label: 'Or paste direct Steam game URL',
+    sugg_verify_btn: 'Verify',
+    sugg_app_name_label: '1. Software or Tool Name',
+    sugg_app_name_ph: 'e.g. ShareX or OBS Studio...',
+    sugg_app_url_label: '2. Official Link (GitHub or Official Site)',
+    sugg_app_confirm_btn: '✓ Confirm Software',
+    sugg_verified_ok: '✓ Verified & Confirmed',
+    sugg_change_btn: 'Change Selection',
+    sugg_dup_msg: 'This project is already suggested! You can vote for it directly.',
+    sugg_dup_vote: '👍 Vote Now',
+    sugg_notes_label: 'Additional Notes (Optional)',
+    sugg_notes_ph: 'e.g. Game engine, or why localization is important...',
+    sugg_loading: 'Loading suggestions...',
+    sugg_empty_filter: 'No suggestions match this status currently.',
 
     rep_title: '🛠️ Report an Issue or Bug',
     rep_subtitle: 'Submit a detailed report for any text or technical issue with optional screenshots.',
@@ -330,6 +379,15 @@ const DICT = {
     rep_paused: '🛠️ New issue reports are temporarily paused by site administration.',
     rep_submit_btn: 'Submit Report',
     rep_my_tickets_link: '💬 View My Previous Tickets',
+    rep_game_label: 'Game / Project',
+    rep_title_label: 'Issue Title',
+    rep_title_ph: 'e.g. Text overlap in settings menu',
+    rep_desc_label: 'Issue Details',
+    rep_desc_ph: 'Describe where the issue appears or steps to reproduce...',
+    rep_images_label: 'Attach Screenshots (PNG, JPG, WEBP, GIF, BMP)',
+    rep_drop_hint: 'Drag images here or click to select — or paste with Ctrl + V',
+    rep_drop_max: 'Maximum 5 images',
+    rep_prev_title: '📋 My Previous Reports',
 
     tkt_title: '💬 My Open Tickets',
     tkt_subtitle: 'Click any ticket to open the live chat panel with the developer and follow updates.',
@@ -437,6 +495,12 @@ export function applyStaticI18n(root = document) {
     const key = el.getAttribute('data-i18n-title');
     if (key) el.setAttribute('title', t(key));
   });
+  document.documentElement.classList.remove('i18n-loading');
 }
 
 applyLangToDocument(getSiteLang());
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => applyStaticI18n(document), { once: true });
+} else {
+  applyStaticI18n(document);
+}

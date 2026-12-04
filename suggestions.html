@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://zggsutzcdmaixthxgpih.supabase.co wss://zggsutzcdmaixthxgpih.supabase.co https://store.steampowered.com https://translate.googleapis.com https://corsproxy.io https://api.allorigins.win https://github.com https://*.githubusercontent.com; object-src 'none'; base-uri 'self';" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <title>اقتراح لعبة أو برنامج — تعريب | wessam alghamdy63</title>
-  <meta name="description" content="اقترح ألعاب Steam أو برامج وأدوات للتعريب وصوّت للمشاريع الأكثر طلباً على منصة تعريب" />
+  <title>اقتراح لعبة أو برنامج للتعريب — تعريب | wessam alghamdy63</title>
+  <script src="./early-lang.js"></script>
 </head>
 <body class="min-h-screen flex flex-col">
   <header id="siteHeader"></header>
@@ -20,50 +20,51 @@
         </p>
       </div>
       <div class="px-4 py-2 rounded-xl theme-elevated flex items-center gap-2">
-        <span class="text-sm font-bold text-slate-300">إجمالي الاقتراحات:</span>
+        <span class="text-sm font-bold text-slate-300" data-i18n="sugg_total_label">إجمالي الاقتراحات:</span>
         <strong id="suggestionsCount" class="text-lg font-black text-[var(--accent-primary)]">0</strong>
       </div>
     </section>
 
     <div id="suggestionsLoginBox" class="hidden surface-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4 border-[var(--border-accent)]">
-      <p class="text-base sm:text-lg font-extrabold text-white">
+      <p class="text-base sm:text-lg font-extrabold text-white" data-i18n="sugg_login_prompt">
         سجّل دخولك لتتمكن من اقتراح لعبة أو برنامج للتعريب أو التصويت للمقترحات.
       </p>
-      <a id="suggestionsLoginBtn" href="./auth.html?redirect=suggestions.html" class="btn-gold">
+      <a id="suggestionsLoginBtn" href="./auth.html?redirect=suggestions.html" class="btn-gold" data-i18n="sign_in_account">
         تسجيل الدخول / إنشاء حساب
       </a>
     </div>
 
     <form id="suggestionForm" class="hidden surface-card rounded-2xl p-5 space-y-4">
       <div class="flex flex-wrap items-center gap-2 border-b border-white/10 pb-3">
-        <span class="text-sm font-extrabold text-slate-300">نوع المشروع المقترح:</span>
+        <span class="text-sm font-extrabold text-slate-300" data-i18n="sugg_type_label">نوع المشروع المقترح:</span>
         <div class="inline-flex items-center gap-1.5 p-1 rounded-xl bg-black/35 border border-white/10">
-          <button id="modeGameBtn" type="button" class="filter-btn active">🎮 لعبة (تحقق عبر Steam)</button>
-          <button id="modeAppBtn" type="button" class="filter-btn">💻 برنامج / أداة (رابط رسمي)</button>
+          <button id="modeGameBtn" type="button" class="filter-btn active" data-i18n="sugg_mode_game">🎮 لعبة (تحقق عبر Steam)</button>
+          <button id="modeAppBtn" type="button" class="filter-btn" data-i18n="sugg_mode_app">💻 برنامج / أداة (رابط رسمي)</button>
         </div>
       </div>
 
       <div id="steamLookupBox" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="space-y-2">
           <label for="steamSearchInput" class="block text-sm sm:text-base font-extrabold text-white">
-            1. ابحث عن اسم اللعبة في Steam (إجباري) <span class="text-red-400">*</span>
+            <span data-i18n="sugg_steam_search_label">1. ابحث عن اسم اللعبة في Steam (إجباري)</span> <span class="text-red-400">*</span>
           </label>
           <div class="flex gap-2">
             <input
               id="steamSearchInput"
               type="search"
+              data-i18n-placeholder="sugg_steam_search_ph"
               placeholder="مثال: Hollow Knight أو Sekiro..."
               autocomplete="off"
               class="ui-input flex-1 min-w-0"
             />
-            <button id="steamSearchBtn" type="button" class="btn-sky px-4 py-2.5 shrink-0">
+            <button id="steamSearchBtn" type="button" class="btn-sky px-4 py-2.5 shrink-0" data-i18n="sugg_search_btn">
               🔍 بحث
             </button>
           </div>
         </div>
 
         <div class="space-y-2">
-          <label for="steamUrlInput" class="block text-sm sm:text-base font-extrabold text-white">
+          <label for="steamUrlInput" class="block text-sm sm:text-base font-extrabold text-white" data-i18n="sugg_steam_url_label">
             أو الصق رابط اللعبة المباشر من Steam
           </label>
           <div class="flex gap-2">
@@ -74,7 +75,7 @@
               placeholder="https://store.steampowered.com/app/367520/..."
               class="ui-input flex-1 min-w-0"
             />
-            <button id="steamUrlVerifyBtn" type="button" class="btn-ghost px-4 py-2.5 shrink-0">
+            <button id="steamUrlVerifyBtn" type="button" class="btn-ghost px-4 py-2.5 shrink-0" data-i18n="sugg_verify_btn">
               تحقق
             </button>
           </div>
@@ -84,18 +85,19 @@
       <div id="appLookupBox" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
         <div class="lg:col-span-5 space-y-2">
           <label for="appTitleInput" class="block text-sm sm:text-base font-extrabold text-white">
-            1. اسم البرنامج أو الأداة <span class="text-red-400">*</span>
+            <span data-i18n="sugg_app_name_label">1. اسم البرنامج أو الأداة</span> <span class="text-red-400">*</span>
           </label>
           <input
             id="appTitleInput"
             type="text"
+            data-i18n-placeholder="sugg_app_name_ph"
             placeholder="مثال: ShareX أو OBS Studio..."
             class="ui-input"
           />
         </div>
         <div class="lg:col-span-5 space-y-2">
           <label for="appUrlInput" class="block text-sm sm:text-base font-extrabold text-white">
-            2. الرابط الرسمي (GitHub أو الموقع الرسمي) <span class="text-red-400">*</span>
+            <span data-i18n="sugg_app_url_label">2. الرابط الرسمي (GitHub أو الموقع الرسمي)</span> <span class="text-red-400">*</span>
           </label>
           <input
             id="appUrlInput"
@@ -106,7 +108,7 @@
           />
         </div>
         <div class="lg:col-span-2">
-          <button id="confirmAppBtn" type="button" class="btn-sky w-full py-2.5">✓ تأكيد البرنامج</button>
+          <button id="confirmAppBtn" type="button" class="btn-sky w-full py-2.5" data-i18n="sugg_app_confirm_btn">✓ تأكيد البرنامج</button>
         </div>
       </div>
 
@@ -117,27 +119,27 @@
         <div class="flex items-center gap-3.5 min-w-0">
           <img id="confirmedCover" src="" alt="" class="w-28 h-14 object-cover rounded-lg border border-white/10 shrink-0" />
           <div class="min-w-0">
-            <div class="text-xs font-black text-emerald-300">✓ تم التحقق والتأكيد</div>
+            <div class="text-xs font-black text-emerald-300" data-i18n="sugg_verified_ok">✓ تم التحقق والتأكيد</div>
             <div id="confirmedTitle" dir="ltr" class="text-lg font-black text-white truncate"></div>
             <div id="confirmedAppId" dir="ltr" class="text-xs font-bold text-[var(--accent-secondary)] truncate"></div>
           </div>
         </div>
-        <button id="clearConfirmedBtn" type="button" class="btn-ghost text-xs py-1.5 px-3">تغيير الاختيار</button>
+        <button id="clearConfirmedBtn" type="button" class="btn-ghost text-xs py-1.5 px-3" data-i18n="sugg_change_btn">تغيير الاختيار</button>
       </div>
 
       <div id="duplicateAlertBox" class="hidden rounded-xl bg-amber-500/15 border border-amber-400/50 p-4 flex flex-wrap items-center justify-between gap-3">
-        <span class="text-sm font-extrabold text-amber-200">هذا المشروع مقترح مسبقاً! يمكنك التصويت له مباشرة لدعم الأولوية.</span>
-        <button id="duplicateVoteBtn" type="button" class="btn-gold text-xs py-1.5 px-4">👍 التصويت الآن</button>
+        <span class="text-sm font-extrabold text-amber-200" data-i18n="sugg_dup_msg">هذا المشروع مقترح مسبقاً! يمكنك التصويت له مباشرة لدعم الأولوية.</span>
+        <button id="duplicateVoteBtn" type="button" class="btn-gold text-xs py-1.5 px-4" data-i18n="sugg_dup_vote">👍 التصويت الآن</button>
       </div>
 
       <div class="space-y-2">
-        <label for="suggestionNotes" class="block text-sm font-extrabold text-white">ملاحظات إضافية (اختياري)</label>
-        <textarea id="suggestionNotes" rows="2" placeholder="مثال: محرك اللعبة، أو سبب أهمية التعريب..." class="ui-input"></textarea>
+        <label for="suggestionNotes" class="block text-sm font-extrabold text-white" data-i18n="sugg_notes_label">ملاحظات إضافية (اختياري)</label>
+        <textarea id="suggestionNotes" rows="2" data-i18n-placeholder="sugg_notes_ph" placeholder="مثال: محرك اللعبة، أو سبب أهمية التعريب..." class="ui-input"></textarea>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div id="suggestionFeedback" class="hidden text-sm font-extrabold"></div>
-        <button id="submitSuggestionBtn" type="submit" disabled class="btn-gold disabled:opacity-50 disabled:cursor-not-allowed">
+        <button id="submitSuggestionBtn" type="submit" disabled class="btn-gold disabled:opacity-50 disabled:cursor-not-allowed" data-i18n="sugg_submit_btn">
           إرسال الاقتراح
         </button>
       </div>
@@ -146,11 +148,26 @@
     <section class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div id="suggestionFilterPills" class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-xl bg-black/35 border border-white/10">
-          <button type="button" data-status-filter="all" class="filter-btn active"><span data-i18n="sugg_filter_all">الكل</span> (<span data-count="all">0</span>)</button>
-          <button type="button" data-status-filter="قيد المراجعة" class="filter-btn"><span data-i18n="sugg_filter_pending">⏳ قيد المراجعة</span> (<span data-count="قيد المراجعة">0</span>)</button>
-          <button type="button" data-status-filter="مقبول / قيد التخطيط" class="filter-btn"><span data-i18n="sugg_filter_accepted">✅ مقبول</span> (<span data-count="مقبول / قيد التخطيط">0</span>)</button>
-          <button type="button" data-status-filter="جاري التعريب" class="filter-btn"><span data-i18n="sugg_filter_in_progress">🚀 جاري التعريب</span> (<span data-count="جاري التعريب">0</span>)</button>
-          <button type="button" data-status-filter="مرفوض" class="filter-btn"><span data-i18n="sugg_filter_rejected">❌ مرفوض</span> (<span data-count="مرفوض">0</span>)</button>
+          <button type="button" data-status-filter="all" class="filter-btn active inline-flex items-center gap-1.5">
+            <span data-i18n="sugg_filter_all">الكل</span>
+            <span dir="ltr" class="px-1.5 py-0.5 rounded-md bg-white/10 text-xs font-black" data-count="all">0</span>
+          </button>
+          <button type="button" data-status-filter="قيد المراجعة" class="filter-btn inline-flex items-center gap-1.5">
+            <span data-i18n="sugg_filter_pending">⏳ قيد المراجعة</span>
+            <span dir="ltr" class="px-1.5 py-0.5 rounded-md bg-white/10 text-xs font-black" data-count="قيد المراجعة">0</span>
+          </button>
+          <button type="button" data-status-filter="مقبول / قيد التخطيط" class="filter-btn inline-flex items-center gap-1.5">
+            <span data-i18n="sugg_filter_accepted">✅ مقبول</span>
+            <span dir="ltr" class="px-1.5 py-0.5 rounded-md bg-white/10 text-xs font-black" data-count="مقبول / قيد التخطيط">0</span>
+          </button>
+          <button type="button" data-status-filter="جاري التعريب" class="filter-btn inline-flex items-center gap-1.5">
+            <span data-i18n="sugg_filter_in_progress">🚀 جاري التعريب</span>
+            <span dir="ltr" class="px-1.5 py-0.5 rounded-md bg-white/10 text-xs font-black" data-count="جاري التعريب">0</span>
+          </button>
+          <button type="button" data-status-filter="مرفوض" class="filter-btn inline-flex items-center gap-1.5">
+            <span data-i18n="sugg_filter_rejected">❌ مرفوض</span>
+            <span dir="ltr" class="px-1.5 py-0.5 rounded-md bg-white/10 text-xs font-black" data-count="مرفوض">0</span>
+          </button>
         </div>
 
         <button id="translateAllSuggestionsBtn" type="button" class="btn-sky text-xs sm:text-sm py-2 px-3.5" data-i18n="tr_translate_all">
@@ -159,7 +176,7 @@
       </div>
 
       <div id="suggestionsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <div class="col-span-full text-center py-12 surface-card rounded-2xl text-base font-bold text-white">جاري تحميل الاقتراحات...</div>
+        <div class="col-span-full text-center py-12 surface-card rounded-2xl text-base font-bold text-white" data-i18n="sugg_loading">جاري تحميل الاقتراحات...</div>
       </div>
     </section>
   </main>
