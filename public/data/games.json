@@ -105,31 +105,33 @@
       "genre": "رواية بصرية / تحقيق",
       "genre_en": "Visual Novel / Investigation",
       "engine": "Unity / Custom",
-      "status": "مكتمل",
-      "stage_note": "التعريب الكامل + تدقيق الفصحى",
-      "status_note_en": "Full Localization + Formal Arabic Proofreading",
-      "progress": 100,
+      "status": "قيد التطوير",
+      "stage_note": "تعريب القوائم، سجل المحكمة، الشخصيات، وبداية القضية الأولى مكتمل — وجارٍ استكمال ترجمة حوارات القضايا الثلاث عبر الذكاء الاصطناعي",
+      "status_note_en": "Menus, Court Record, Nameplates & Case 1 Opening Complete — Translating Remaining Trilogy Dialogues via AI",
+      "progress": 15,
       "workHours": 45,
       "work_hours_en": "45 Hours",
       "version": "v1.0",
       "file_size": "31.23 MB",
       "file_size_en": "31.23 MB",
-      "updated_at": "2026-12-01",
+      "updated_at": "2026-12-05",
       "cover": "covers/phoenix-wright-trilogy.jpg",
       "cover_mode": "cover",
       "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/download/pw-trilogy-ar/PhoenixWrightTrilogy-Arabic-v1.0.zip",
       "sha256": "fdf884c5764a0b830cd642869b75025bd3bd58647bfa48ad279f1da9059acc32",
-      "description": "تعريب كامل لثلاثية المحامي Phoenix Wright يشمل جميع القضايا والحوارات وسجل الأدلة والقوائم بلغة عربية فصحى متقنة.",
-      "description_en": "Complete Arabic localization for Phoenix Wright: Ace Attorney Trilogy covering all cases, dialogues, court records, and menus in refined formal Arabic.",
+      "description": "تعريب القوائم، سجل المحكمة، الشخصيات، وبداية القضية الأولى مكتمل — وجارٍ استكمال ترجمة حوارات القضايا الثلاث عبر الذكاء الاصطناعي، مع دعم كامل لخط Tahoma واتجاه الكتابة RTL والكتابة التدريجية.",
+      "description_en": "Menus, Court Record, character nameplates, and Case 1 opening are 100% localized in Arabic with Tahoma font, RTL typewriter, and safe margins. Remaining trilogy case dialogues are currently being translated via AI.",
       "features": [
-        "تعريب 100% لجميع حوارات الأجزاء الثلاثة وسجل الأدلة.",
-        "تطويع المصطلحات القانونية وأسماء القضايا بأسلوب متماسك.",
-        "ضبط تخطيط النصوص العربية داخل مربعات المحاكمة والتحقيق."
+        "تعريب 100% للقوائم الرئيسية، الإعدادات، الحفظ/التحميل، وعناوين الفصول.",
+        "تعريب سجل المحكمة (الأدلة والملفات) و153 شارة أسماء شخصيات للأجزاء الثلاثة.",
+        "تعديل محرك Unity لدعم الكتابة التدريجية من اليمين لليسار (Typewriter RTL) وضبط الهوامش.",
+        "جارٍ استكمال ترجمة جميع حوارات القضايا الثلاث (106 ملفات سيناريو) عبر الذكاء الاصطناعي."
       ],
       "features_en": [
-        "100% Arabic translation of all three games' dialogues and evidence records.",
-        "Cohesive adaptation of legal terminology and case titles.",
-        "Clean RTL text layout inside courtroom and investigation dialogue boxes."
+        "100% Arabic localization for main menus, options, save/load, and chapter titles.",
+        "Full Court Record (evidence & profiles) and 153 character nameplates across all three games.",
+        "Unity engine RTL typewriter fix, Tahoma font integration, and safe margin alignment.",
+        "Remaining trilogy case dialogues (106 scenario files) currently being translated via AI."
       ],
       "changelog": [
         {
