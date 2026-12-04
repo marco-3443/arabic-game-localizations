@@ -254,14 +254,15 @@ function renderGames() {
     return;
   }
 
+  const hasArabic = (str) => /[\u0600-\u06FF]/.test(String(str || ''));
   const downloadLabel =
-    isEn && settings.download_btn_label === 'عرض وتحميل'
-      ? 'View & Download'
-      : settings.download_btn_label || 'عرض وتحميل';
+    isEn && hasArabic(settings.download_btn_label)
+      ? t('hero_download_btn')
+      : settings.download_btn_label || t('hero_download_btn');
   const lockedLabel =
-    isEn && settings.locked_btn_label === 'مغلق' ? 'Locked' : settings.locked_btn_label || 'مغلق';
+    isEn && hasArabic(settings.locked_btn_label) ? 'Locked' : settings.locked_btn_label || 'مغلق';
   const upcomingLabel =
-    isEn && settings.upcoming_btn_label === 'قريباً للتعريب'
+    isEn && hasArabic(settings.upcoming_btn_label)
       ? 'Coming Soon'
       : settings.upcoming_btn_label || 'قريباً للتعريب';
 
@@ -296,7 +297,11 @@ function renderGames() {
               </div>
 
               <div class="rounded-xl bg-[#08090d] border border-white/[0.07] px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-300">
-                ${escapeHtml(game.developer_note || t('home_upcoming_default_note'))}
+                ${escapeHtml(
+                  isEn && hasArabic(game.developer_note)
+                    ? t('home_upcoming_default_note')
+                    : game.developer_note || t('home_upcoming_default_note')
+                )}
               </div>
 
               <div class="mt-auto pt-3 border-t border-white/[0.07] flex items-center justify-between gap-2">
