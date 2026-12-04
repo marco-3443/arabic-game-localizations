@@ -1,4 +1,5 @@
 import { supabase } from './supabase.js';
+import { autoTranslateToEn } from '../lib/auto-translate.js';
 import {
   DARK_THEMES,
   DEFAULT_THEME_ID,
@@ -18,9 +19,14 @@ export const DEFAULT_SITE_SETTINGS = {
   logo_size_px: 48,
   hero_title: 'مكتبة التعريبات العربية',
   hero_subtitle: 'تعريبات احترافية عالية الجودة للألعاب والبرامج بالذكاء الاصطناعي والهندسة العكسية',
+  hero_title_en: 'Arabic Localizations Library',
+  hero_subtitle_en: 'High-quality Arabic localizations for games and software powered by AI & reverse engineering',
   footer_copyright: 'منصة تعريب © 2026 — wessam alghamdy63',
   footer_description:
     'منصة تعريب لتعريب الألعاب والبرامج بالذكاء الاصطناعي والهندسة العكسية مجاناً — تابع موقعنا الرسمي دائماً للحصول على أحدث التحديثات.',
+  footer_copyright_en: 'Taarib © 2026 — wessam alghamdy63',
+  footer_description_en:
+    'Free high-quality Arabic localizations for games and software powered by AI and reverse engineering.',
   text_primary_color: '#f4f4f5',
   text_secondary_color: '#a1a1aa',
   border_color_hex: '#27272a',
@@ -56,13 +62,17 @@ export const DEFAULT_SITE_SETTINGS = {
   spotlight_custom_note: '',
   banner_enabled: false,
   banner_text: '',
+  banner_text_en: '',
   banner_link: '',
   banner_link_label: 'التفاصيل',
+  banner_link_label_en: 'Details',
   banner_type: 'info',
   banner_dismissible: true,
   welcome_modal_enabled: false,
   welcome_modal_title: 'مرحباً بك في منصة تعريب',
+  welcome_modal_title_en: 'Welcome to Taarib Platform',
   welcome_modal_body: '',
+  welcome_modal_body_en: '',
   nav_show_methodology: true,
   nav_show_suggestions: true,
   nav_show_reports: true,
@@ -70,7 +80,10 @@ export const DEFAULT_SITE_SETTINGS = {
   patreon_btn_label: 'ادعمنا على Patreon',
   maintenance_mode: false,
   maintenance_title: 'الموقع قيد التحديث والصيانة',
+  maintenance_title_en: 'Site Under Maintenance',
   maintenance_message: 'نعمل حالياً على تحسين المنصة وإضافة تعريبات جديدة، سنعود للعمل قريباً.',
+  maintenance_message_en:
+    'We are currently upgrading the platform and adding new localizations. We will be back soon.',
   comments_enabled: true,
   comments_min_length: 5,
   comments_max_length: 500,
@@ -124,8 +137,12 @@ export function normalizeSiteSettings(raw = {}) {
     logo_size_px: clampInt(raw?.logo_size_px, 28, 72, DEFAULT_SITE_SETTINGS.logo_size_px),
     hero_title: safeNonEmptyStr(raw?.hero_title, DEFAULT_SITE_SETTINGS.hero_title),
     hero_subtitle: safeNonEmptyStr(raw?.hero_subtitle, DEFAULT_SITE_SETTINGS.hero_subtitle),
+    hero_title_en: safeNonEmptyStr(raw?.hero_title_en, DEFAULT_SITE_SETTINGS.hero_title_en),
+    hero_subtitle_en: safeNonEmptyStr(raw?.hero_subtitle_en, DEFAULT_SITE_SETTINGS.hero_subtitle_en),
     footer_copyright: safeNonEmptyStr(raw?.footer_copyright, DEFAULT_SITE_SETTINGS.footer_copyright),
     footer_description: safeNonEmptyStr(raw?.footer_description, DEFAULT_SITE_SETTINGS.footer_description),
+    footer_copyright_en: safeNonEmptyStr(raw?.footer_copyright_en, DEFAULT_SITE_SETTINGS.footer_copyright_en),
+    footer_description_en: safeNonEmptyStr(raw?.footer_description_en, DEFAULT_SITE_SETTINGS.footer_description_en),
     text_primary_color: safeHex(raw?.text_primary_color, DEFAULT_SITE_SETTINGS.text_primary_color),
     text_secondary_color: safeHex(raw?.text_secondary_color, DEFAULT_SITE_SETTINGS.text_secondary_color),
     border_color_hex: safeHex(raw?.border_color_hex, DEFAULT_SITE_SETTINGS.border_color_hex),
@@ -161,13 +178,17 @@ export function normalizeSiteSettings(raw = {}) {
     spotlight_custom_note: safeStr(raw?.spotlight_custom_note, ''),
     banner_enabled: safeBool(raw?.banner_enabled, DEFAULT_SITE_SETTINGS.banner_enabled),
     banner_text: safeStr(raw?.banner_text, ''),
+    banner_text_en: safeStr(raw?.banner_text_en, ''),
     banner_link: safeStr(raw?.banner_link, '').trim(),
     banner_link_label: safeNonEmptyStr(raw?.banner_link_label, DEFAULT_SITE_SETTINGS.banner_link_label),
+    banner_link_label_en: safeNonEmptyStr(raw?.banner_link_label_en, DEFAULT_SITE_SETTINGS.banner_link_label_en),
     banner_type: safeEnum(raw?.banner_type, ['info', 'warning', 'success', 'urgent'], DEFAULT_SITE_SETTINGS.banner_type),
     banner_dismissible: safeBool(raw?.banner_dismissible, DEFAULT_SITE_SETTINGS.banner_dismissible),
     welcome_modal_enabled: safeBool(raw?.welcome_modal_enabled, DEFAULT_SITE_SETTINGS.welcome_modal_enabled),
     welcome_modal_title: safeNonEmptyStr(raw?.welcome_modal_title, DEFAULT_SITE_SETTINGS.welcome_modal_title),
+    welcome_modal_title_en: safeNonEmptyStr(raw?.welcome_modal_title_en, DEFAULT_SITE_SETTINGS.welcome_modal_title_en),
     welcome_modal_body: safeStr(raw?.welcome_modal_body, ''),
+    welcome_modal_body_en: safeStr(raw?.welcome_modal_body_en, ''),
     nav_show_methodology: safeBool(raw?.nav_show_methodology, DEFAULT_SITE_SETTINGS.nav_show_methodology),
     nav_show_suggestions: safeBool(raw?.nav_show_suggestions, DEFAULT_SITE_SETTINGS.nav_show_suggestions),
     nav_show_reports: safeBool(raw?.nav_show_reports, DEFAULT_SITE_SETTINGS.nav_show_reports),
@@ -175,7 +196,9 @@ export function normalizeSiteSettings(raw = {}) {
     patreon_btn_label: safeNonEmptyStr(raw?.patreon_btn_label, DEFAULT_SITE_SETTINGS.patreon_btn_label),
     maintenance_mode: safeBool(raw?.maintenance_mode, DEFAULT_SITE_SETTINGS.maintenance_mode),
     maintenance_title: safeNonEmptyStr(raw?.maintenance_title, DEFAULT_SITE_SETTINGS.maintenance_title),
+    maintenance_title_en: safeNonEmptyStr(raw?.maintenance_title_en, DEFAULT_SITE_SETTINGS.maintenance_title_en),
     maintenance_message: safeNonEmptyStr(raw?.maintenance_message, DEFAULT_SITE_SETTINGS.maintenance_message),
+    maintenance_message_en: safeNonEmptyStr(raw?.maintenance_message_en, DEFAULT_SITE_SETTINGS.maintenance_message_en),
     comments_enabled: safeBool(raw?.comments_enabled, DEFAULT_SITE_SETTINGS.comments_enabled),
     comments_min_length: minLen,
     comments_max_length: maxLen,
@@ -438,7 +461,47 @@ export async function saveCustomSiteTheme(customColors) {
 }
 
 export async function saveSiteSettings(patch) {
-  const merged = normalizeSiteSettings({ ...getSiteSettings(), ...patch });
+  const prev = getSiteSettings();
+  const draft = normalizeSiteSettings({ ...prev, ...patch });
+
+  const [
+    heroTitleEn,
+    heroSubtitleEn,
+    bannerTextEn,
+    bannerLinkLabelEn,
+    welcomeTitleEn,
+    welcomeBodyEn,
+    maintTitleEn,
+    maintMessageEn,
+    footerCopyEn,
+    footerDescEn,
+  ] = await Promise.all([
+    autoTranslateToEn(draft.hero_title, draft.hero_title_en),
+    autoTranslateToEn(draft.hero_subtitle, draft.hero_subtitle_en),
+    autoTranslateToEn(draft.banner_text, draft.banner_text_en),
+    autoTranslateToEn(draft.banner_link_label, draft.banner_link_label_en),
+    autoTranslateToEn(draft.welcome_modal_title, draft.welcome_modal_title_en),
+    autoTranslateToEn(draft.welcome_modal_body, draft.welcome_modal_body_en),
+    autoTranslateToEn(draft.maintenance_title, draft.maintenance_title_en),
+    autoTranslateToEn(draft.maintenance_message, draft.maintenance_message_en),
+    autoTranslateToEn(draft.footer_copyright, draft.footer_copyright_en),
+    autoTranslateToEn(draft.footer_description, draft.footer_description_en),
+  ]);
+
+  const merged = normalizeSiteSettings({
+    ...draft,
+    hero_title_en: heroTitleEn,
+    hero_subtitle_en: heroSubtitleEn,
+    banner_text_en: bannerTextEn,
+    banner_link_label_en: bannerLinkLabelEn,
+    welcome_modal_title_en: welcomeTitleEn,
+    welcome_modal_body_en: welcomeBodyEn,
+    maintenance_title_en: maintTitleEn,
+    maintenance_message_en: maintMessageEn,
+    footer_copyright_en: footerCopyEn,
+    footer_description_en: footerDescEn,
+  });
+
   applyRuntimeSettings(merged);
 
   const { error } = await supabase

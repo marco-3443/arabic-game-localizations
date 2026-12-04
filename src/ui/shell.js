@@ -1,5 +1,6 @@
 import { isAdminUser, supabase } from '../core/supabase.js';
 import { getSiteSettings, initSiteTheme } from '../core/theme-engine.js';
+import { autoTranslateToEn, hasArabicText } from '../lib/auto-translate.js';
 import { applyStaticI18n, getSiteLang, setSiteLang, t } from '../lib/i18n.js';
 import { renderBrandLogo } from './brand-logo.js';
 
@@ -81,15 +82,21 @@ function applyAnnouncementBanner(settings, isAdmin) {
   }
 
   if (showAnnouncement) {
+    const isEn = getSiteLang() === 'en';
     const cls = typeStyles[settings.banner_type] || typeStyles.info;
     const icon = typeIcons[settings.banner_type] || '📢';
     const safeHref = sanitizeBannerHref(settings.banner_link);
-    const linkLabel = settings.banner_link_label || t('banner_details_default');
+    const linkLabel = isEn
+      ? settings.banner_link_label_en || t('banner_details_default')
+      : settings.banner_link_label || t('banner_details_default');
+    const bannerMsg = isEn
+      ? settings.banner_text_en || (hasArabicText(settings.banner_text) ? '' : settings.banner_text)
+      : settings.banner_text;
     html += `
       <div class="rounded-xl px-4 py-3 border ${cls} text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2 min-w-0">
           <span aria-hidden="true">${icon}</span>
-          <span>${escapeHtml(settings.banner_text)}</span>
+          <span data-live-banner-text>${escapeHtml(bannerMsg || settings.banner_text)}</span>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           ${
@@ -109,6 +116,13 @@ function applyAnnouncementBanner(settings, isAdmin) {
 
   container.innerHTML = html;
   mainEl.parentNode.insertBefore(container, mainEl);
+
+  if (getSiteLang() === 'en' && !settings.banner_text_en && hasArabicText(settings.banner_text)) {
+    const textEl = container.querySelector('[data-live-banner-text]');
+    void autoTranslateToEn(settings.banner_text, '').then((tr) => {
+      if (tr && textEl) textEl.textContent = tr;
+    });
+  }
 
   const dismissBtn = container.querySelector('[data-dismiss-banner]');
   if (dismissBtn) {
@@ -139,23 +153,36 @@ function applyWelcomeModal(settings) {
   }
   if (seen) return;
 
+  const isEn = getSiteLang() === 'en';
+  const modalTitle = isEn ? settings.welcome_modal_title_en || settings.welcome_modal_title : settings.welcome_modal_title;
+  const modalBody = isEn
+    ? settings.welcome_modal_body_en || (hasArabicText(settings.welcome_modal_body) ? '' : settings.welcome_modal_body)
+    : settings.welcome_modal_body;
+
   const modal = document.createElement('div');
   modal.id = 'siteWelcomeModal';
-  modal.setAttribute('dir', getSiteLang() === 'en' ? 'ltr' : 'rtl');
+  modal.setAttribute('dir', isEn ? 'ltr' : 'rtl');
   modal.className = 'fixed inset-0 z-[80] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4';
   modal.innerHTML = `
     <div class="max-w-lg w-full surface-card rounded-2xl p-6 sm:p-7 space-y-4 border-[var(--border-accent)]">
       <div class="flex items-start justify-between gap-3">
-        <h2 class="text-xl sm:text-2xl font-black text-white">${escapeHtml(settings.welcome_modal_title || '')}</h2>
+        <h2 class="text-xl sm:text-2xl font-black text-white">${escapeHtml(modalTitle || '')}</h2>
         <button type="button" data-close-welcome class="btn-ghost px-2.5 py-1 text-sm">✕</button>
       </div>
-      <p class="text-sm sm:text-base text-slate-200 font-bold leading-relaxed whitespace-pre-wrap">${escapeHtml(settings.welcome_modal_body)}</p>
+      <p data-live-welcome-body class="text-sm sm:text-base text-slate-200 font-bold leading-relaxed whitespace-pre-wrap">${escapeHtml(modalBody || settings.welcome_modal_body)}</p>
       <div class="pt-2 flex justify-end">
         <button type="button" data-close-welcome class="btn-gold text-sm px-5 py-2">${escapeHtml(t('welcome_continue'))}</button>
       </div>
     </div>
   `;
   document.body.appendChild(modal);
+
+  if (isEn && !settings.welcome_modal_body_en && hasArabicText(settings.welcome_modal_body)) {
+    const bodyEl = modal.querySelector('[data-live-welcome-body]');
+    void autoTranslateToEn(settings.welcome_modal_body, '').then((tr) => {
+      if (tr && bodyEl) bodyEl.textContent = tr;
+    });
+  }
 
   modal.querySelectorAll('[data-close-welcome]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -179,26 +206,32 @@ function applyMaintenanceGate(settings, isAdmin) {
     return;
   }
 
+  const isEn = getSiteLang() === 'en';
+  const maintTitle = isEn ? settings.maintenance_title_en || settings.maintenance_title : settings.maintenance_title;
+  const maintMessage = isEn
+    ? settings.maintenance_message_en || settings.maintenance_message
+    : settings.maintenance_message;
+
   if (existing) {
     const titleEl = existing.querySelector('[data-maint-title]');
     const msgEl = existing.querySelector('[data-maint-msg]');
-    if (titleEl) titleEl.textContent = settings.maintenance_title;
-    if (msgEl) msgEl.textContent = settings.maintenance_message;
+    if (titleEl) titleEl.textContent = maintTitle;
+    if (msgEl) msgEl.textContent = maintMessage;
     return;
   }
 
   const overlay = document.createElement('div');
   overlay.id = 'siteMaintenanceOverlay';
-  overlay.setAttribute('dir', getSiteLang() === 'en' ? 'ltr' : 'rtl');
+  overlay.setAttribute('dir', isEn ? 'ltr' : 'rtl');
   overlay.className = 'fixed inset-0 z-[90] bg-[#08090d]/98 backdrop-blur-md flex items-center justify-center p-5';
   overlay.innerHTML = `
     <div class="max-w-lg w-full surface-card rounded-2xl p-7 text-center space-y-4 border-[var(--border-accent)]">
       <div class="w-16 h-16 mx-auto rounded-2xl bg-[var(--accent-primary)]/15 border border-[var(--border-accent)] grid place-items-center text-3xl">
         🛠️
       </div>
-      <h1 data-maint-title class="text-2xl font-black text-white">${escapeHtml(settings.maintenance_title)}</h1>
+      <h1 data-maint-title class="text-2xl font-black text-white">${escapeHtml(maintTitle)}</h1>
       <p data-maint-msg class="text-sm sm:text-base text-slate-300 font-bold leading-relaxed">
-        ${escapeHtml(settings.maintenance_message)}
+        ${escapeHtml(maintMessage)}
       </p>
       <div class="pt-2">
         <a href="${BASE}auth.html" class="btn-ghost text-xs">${escapeHtml(t('maint_login_admin'))}</a>
@@ -241,14 +274,13 @@ export function initFooter(footerId = 'siteFooter') {
 
   const settings = getSiteSettings();
   const isEn = getSiteLang() === 'en';
-  const copyrightText =
-    isEn && settings.footer_copyright.includes('منصة تعريب')
-      ? 'Taarib © 2026 — wessam alghamdy63'
-      : settings.footer_copyright;
-  const descText =
-    isEn && settings.footer_description.includes('منصة تعريب')
-      ? 'Free high-quality Arabic localizations for games & software powered by AI and reverse engineering.'
-      : settings.footer_description;
+  const copyrightText = isEn
+    ? settings.footer_copyright_en || 'Taarib © 2026 — wessam alghamdy63'
+    : settings.footer_copyright;
+  const descText = isEn
+    ? settings.footer_description_en ||
+      'Free high-quality Arabic localizations for games and software powered by AI and reverse engineering.'
+    : settings.footer_description;
   const patreonLabel =
     isEn && settings.patreon_btn_label === 'ادعمنا على Patreon'
       ? t('patreon_btn_default')

@@ -1,6 +1,10 @@
 const CACHE_STORAGE_KEY = 'agl_tr_cache_v1';
 const memoryCache = new Map();
 
+export function hasArabicText(text) {
+  return /[\u0600-\u06FF]/.test(String(text || ''));
+}
+
 function loadSessionCache() {
   try {
     const raw = sessionStorage.getItem(CACHE_STORAGE_KEY);
@@ -17,7 +21,7 @@ function saveSessionCache(key, value) {
     const store = loadSessionCache();
     store[key] = value;
     const keys = Object.keys(store);
-    if (keys.length > 250) {
+    if (keys.length > 350) {
       delete store[keys[0]];
     }
     sessionStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(store));
@@ -62,4 +66,16 @@ export async function translateText(text, targetLang = 'en') {
   memoryCache.set(cacheKey, translated);
   saveSessionCache(cacheKey, translated);
   return translated;
+}
+
+export async function autoTranslateToEn(text, fallback = '') {
+  const clean = String(text || '').trim();
+  if (!clean) return fallback;
+  if (!hasArabicText(clean)) return clean;
+  try {
+    const translated = await translateText(clean, 'en');
+    return translated || fallback;
+  } catch {
+    return fallback;
+  }
 }

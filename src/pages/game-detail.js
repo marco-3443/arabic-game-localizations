@@ -70,7 +70,15 @@ function renderUpcomingGamePage(u) {
           <section class="surface-card rounded-2xl p-5 space-y-3">
             <h2 class="text-xl font-black text-white">⏳ ${isEn ? 'Project Status & Developer Note' : 'حالة المشروع وملاحظة المطور'}</h2>
             <p class="text-base text-slate-200 leading-relaxed">
-              ${escapeHtml(u.developer_note || t('home_upcoming_default_note'))}
+              ${escapeHtml(
+                isEn
+                  ? u.developer_note_en ||
+                      (/[\u0600-\u06FF]/.test(String(u.developer_note || ''))
+                        ? t('home_upcoming_default_note')
+                        : u.developer_note) ||
+                      t('home_upcoming_default_note')
+                  : u.developer_note || t('home_upcoming_default_note')
+              )}
             </p>
             <div class="pt-1">
               <a href="${escapeHtml(u.steam_url)}" target="_blank" rel="noopener noreferrer" class="btn-sky text-sm">

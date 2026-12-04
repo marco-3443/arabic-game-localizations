@@ -1,5 +1,6 @@
 import '../styles/theme.css';
 import { isAdminUser, supabase } from '../core/supabase.js';
+import { autoTranslateToEn } from '../lib/auto-translate.js';
 import { escapeHtml, initFooter, initShell } from '../ui/shell.js';
 import {
   DARK_THEMES,
@@ -737,9 +738,10 @@ async function loadUpcomingGamesList() {
       const id = btn.getAttribute('data-save-upcoming');
       const input = upcomingGamesList.querySelector(`input[data-upcoming-note="${CSS.escape(id)}"]`);
       const note = shieldSanitizeText(input?.value?.trim() || '');
+      const noteEn = await autoTranslateToEn(note, '');
       const { error: upErr } = await supabase
         .from('upcoming_games')
-        .update({ developer_note: note || null })
+        .update({ developer_note: note || null, developer_note_en: noteEn || '' })
         .eq('id', id);
       if (upErr) {
         setStatus(upcomingStatusMsg, `تعذر التحديث: ${upErr.message}`, false);
@@ -768,6 +770,7 @@ saveUpcomingGameBtn?.addEventListener('click', async () => {
   if (!isAdminUser(currentAdmin) || !fetchedUpcomingGame) return;
   saveUpcomingGameBtn.disabled = true;
   const note = shieldSanitizeText(upcomingDevNote?.value?.trim() || '');
+  const noteEn = await autoTranslateToEn(note, '');
 
   try {
     const { error } = await supabase.from('upcoming_games').upsert(
@@ -779,6 +782,7 @@ saveUpcomingGameBtn?.addEventListener('click', async () => {
         library_cover_url: fetchedUpcomingGame.library_cover_url,
         status_badge: 'قريباً للتعريب',
         developer_note: note || null,
+        developer_note_en: noteEn || '',
       },
       { onConflict: 'steam_app_id' }
     );

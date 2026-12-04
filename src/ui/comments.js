@@ -1,6 +1,6 @@
 import { isAdminUser, supabase } from '../core/supabase.js';
 import { getSiteSettings } from '../core/theme-engine.js';
-import { translateText } from '../lib/auto-translate.js';
+import { autoTranslateToEn, hasArabicText, translateText } from '../lib/auto-translate.js';
 import { getSiteLang, t } from '../lib/i18n.js';
 import { escapeHtml } from './shell.js';
 import {
@@ -144,6 +144,7 @@ export async function mountGameComments({ container, gameId }) {
       submitBtn.textContent = t('comments_submitting');
       try {
         const displayName = currentUser.email ? currentUser.email.split('@')[0] : 'User';
+        const commentEn = await autoTranslateToEn(cleanBody, '');
         const { error } = await supabase.from('game_comments').insert({
           game_id: gameId,
           user_id: currentUser.id,
@@ -151,6 +152,7 @@ export async function mountGameComments({ container, gameId }) {
           user_name: displayName,
           rating: selectedRating,
           content: cleanBody,
+          comment_en: commentEn || '',
         });
         if (error) throw error;
         textInput.value = '';
@@ -281,7 +283,7 @@ export async function mountGameComments({ container, gameId }) {
                     <span class="text-slate-400 font-semibold">${new Date(rep.created_at).toLocaleString(locale)}</span>
                   </div>
                 </div>
-                <p data-tr-source="rep-${escapeHtml(rep.id)}" class="text-sm text-white whitespace-pre-wrap">${escapeHtml(rep.content)}</p>
+                <p data-tr-source="rep-${escapeHtml(rep.id)}" data-auto-en="${isEn && hasArabicText(rep.content) ? '1' : '0'}" class="text-sm text-white whitespace-pre-wrap">${escapeHtml(rep.content)}</p>
                 <div data-tr-output="rep-${escapeHtml(rep.id)}" class="hidden rounded-lg bg-[#08090d] border border-white/10 p-2.5 text-xs sm:text-sm text-slate-200 whitespace-pre-wrap"></div>
               </div>
             `
@@ -314,7 +316,7 @@ export async function mountGameComments({ container, gameId }) {
                 }
               </div>
             </div>
-            <p data-tr-source="cmt-${escapeHtml(c.id)}" class="text-sm sm:text-base text-slate-100 whitespace-pre-wrap">${escapeHtml(c.content)}</p>
+            <p data-tr-source="cmt-${escapeHtml(c.id)}" data-auto-en="${isEn && !c.comment_en && hasArabicText(c.content) ? '1' : '0'}" class="text-sm sm:text-base text-slate-100 whitespace-pre-wrap">${escapeHtml(isEn ? c.comment_en || c.content : c.content)}</p>
             <div data-tr-output="cmt-${escapeHtml(c.id)}" class="hidden rounded-lg bg-[#08090d] border border-white/10 p-3 text-xs sm:text-sm text-slate-200 whitespace-pre-wrap"></div>
             ${repliesHtml}
             ${adminReplyHtml}
@@ -322,6 +324,14 @@ export async function mountGameComments({ container, gameId }) {
         `;
       })
       .join('');
+
+    listSlot.querySelectorAll('[data-auto-en="1"]').forEach((el) => {
+      const orig = el.textContent?.trim() || '';
+      if (!orig) return;
+      void autoTranslateToEn(orig, '').then((tr) => {
+        if (tr) el.textContent = tr;
+      });
+    });
 
     listSlot.querySelectorAll('button[data-tr-target]').forEach((btn) => {
       btn.addEventListener('click', () => {

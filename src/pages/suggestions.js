@@ -1,7 +1,7 @@
 import '../styles/theme.css';
 import { isAdminUser, supabase } from '../core/supabase.js';
 import { getSiteSettings } from '../core/theme-engine.js';
-import { translateText } from '../lib/auto-translate.js';
+import { autoTranslateToEn, hasArabicText, translateText } from '../lib/auto-translate.js';
 import { getSiteLang, t } from '../lib/i18n.js';
 import { escapeHtml, initFooter, initShell } from '../ui/shell.js';
 import {
@@ -308,10 +308,13 @@ function renderSuggestions() {
       const meta = getStatusBannerMeta(s.status);
       const proposerName = s.user_email ? s.user_email.split('@')[0] : 'لاعب';
 
+      const isEn = getSiteLang() === 'en';
+      const adminDisplayNote = isEn ? s.admin_note_en || s.admin_note : s.admin_note;
+      const reasonDisplayText = isEn ? s.reason_en || s.notes : s.notes;
       const adminNoteHtml = s.admin_note
         ? `<div class="rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-accent)] p-3 space-y-1">
-            <div class="text-xs sm:text-sm font-black text-[var(--accent-primary)]">💬 ${getSiteLang() === 'en' ? 'Developer Reply:' : 'رد مطور التعريب:'}</div>
-            <p data-sugg-admin-note="${escapeHtml(s.id)}" class="text-sm text-white whitespace-pre-wrap">${escapeHtml(s.admin_note)}</p>
+            <div class="text-xs sm:text-sm font-black text-[var(--accent-primary)]">💬 ${isEn ? 'Developer Reply:' : 'رد مطور التعريب:'}</div>
+            <p data-sugg-admin-note="${escapeHtml(s.id)}" data-auto-en="${isEn && !s.admin_note_en && hasArabicText(s.admin_note) ? '1' : '0'}" class="text-sm text-white whitespace-pre-wrap">${escapeHtml(adminDisplayNote)}</p>
           </div>`
         : '';
 
@@ -393,7 +396,7 @@ function renderSuggestions() {
               </div>
             </div>
 
-            ${s.notes ? `<p data-sugg-notes="${escapeHtml(s.id)}" class="text-sm text-slate-200 whitespace-pre-wrap">${escapeHtml(s.notes)}</p>` : ''}
+            ${s.notes ? `<p data-sugg-notes="${escapeHtml(s.id)}" data-auto-en="${isEn && !s.reason_en && hasArabicText(s.notes) ? '1' : '0'}" class="text-sm text-slate-200 whitespace-pre-wrap">${escapeHtml(reasonDisplayText)}</p>` : ''}
             ${adminNoteHtml}
             ${
               s.notes || s.admin_note
@@ -431,6 +434,14 @@ function renderSuggestions() {
     })
     .join('');
 
+  suggestionsGrid.querySelectorAll('[data-auto-en="1"]').forEach((el) => {
+    const orig = el.textContent?.trim() || '';
+    if (!orig) return;
+    void autoTranslateToEn(orig, '').then((tr) => {
+      if (tr) el.textContent = tr;
+    });
+  });
+
   suggestionsGrid.querySelectorAll('button[data-translate-sugg]').forEach((btn) => {
     btn.addEventListener('click', () => {
       void toggleTranslateSuggestion(btn);
@@ -457,12 +468,14 @@ function renderSuggestions() {
       const statusEl = suggestionsGrid.querySelector(`select[data-admin-status="${CSS.escape(id)}"]`);
       const noteEl = suggestionsGrid.querySelector(`input[data-admin-note="${CSS.escape(id)}"]`);
       const cleanNote = shieldSanitizeText(noteEl?.value?.trim() || '');
+      const cleanNoteEn = await autoTranslateToEn(cleanNote, '');
 
       const { error } = await supabase
         .from('game_suggestions')
         .update({
           status: statusEl?.value || 'قيد المراجعة',
           admin_note: cleanNote || null,
+          admin_note_en: cleanNoteEn || '',
           updated_at: new Date().toISOString(),
         })
         .eq('id', id);
@@ -598,6 +611,7 @@ suggestionForm.addEventListener('submit', async (e) => {
     if (!shieldToken) throw new Error('تعذر توليد بصمة الأمان.');
 
     const cleanNotes = shieldSanitizeText(suggestionNotes.value.trim());
+    const reasonEn = await autoTranslateToEn(cleanNotes, '');
     const { error } = await supabase.from('game_suggestions').insert({
       steam_app_id: selectedSteamGame.app_id,
       game_title: selectedSteamGame.title,
@@ -606,6 +620,7 @@ suggestionForm.addEventListener('submit', async (e) => {
       user_id: currentUser.id,
       user_email: currentUser.email,
       notes: cleanNotes || null,
+      reason_en: reasonEn || '',
     });
 
     if (error) {

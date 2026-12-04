@@ -62,16 +62,15 @@ function applyGridColumns(cols) {
 function applyHomeVisibilityAndTexts(settings) {
   const isEn = getSiteLang() === 'en';
   if (heroTitleEl) {
-    heroTitleEl.textContent =
-      isEn && settings.hero_title === 'مكتبة التعريبات العربية'
-        ? 'Arabic Localizations Library'
-        : settings.hero_title || 'مكتبة التعريبات العربية';
+    heroTitleEl.textContent = isEn
+      ? settings.hero_title_en || 'Arabic Localizations Library'
+      : settings.hero_title || 'مكتبة التعريبات العربية';
   }
   if (heroSubtitleEl) {
-    heroSubtitleEl.textContent =
-      isEn && settings.hero_subtitle.includes('تعريبات احترافية')
-        ? 'High-quality Arabic localizations for games and software powered by AI & reverse engineering.'
-        : settings.hero_subtitle;
+    heroSubtitleEl.textContent = isEn
+      ? settings.hero_subtitle_en ||
+        'High-quality Arabic localizations for games and software powered by AI & reverse engineering.'
+      : settings.hero_subtitle;
   }
   statsBarEl?.classList.toggle('hidden', !settings.show_stats_bar);
   searchBarWrapper?.classList.toggle('hidden', !settings.show_search_bar);
@@ -298,8 +297,10 @@ function renderGames() {
 
               <div class="rounded-xl bg-[#08090d] border border-white/[0.07] px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-300">
                 ${escapeHtml(
-                  isEn && hasArabic(game.developer_note)
-                    ? t('home_upcoming_default_note')
+                  isEn
+                    ? game.developer_note_en ||
+                        (hasArabic(game.developer_note) ? t('home_upcoming_default_note') : game.developer_note) ||
+                        t('home_upcoming_default_note')
                     : game.developer_note || t('home_upcoming_default_note')
                 )}
               </div>
@@ -541,6 +542,7 @@ async function init() {
           status: u.status_badge || 'قريباً للتعريب',
           cover: u.cover_url,
           developer_note: u.developer_note || '',
+          developer_note_en: u.developer_note_en || '',
           updated_at: u.created_at ? new Date(u.created_at).toISOString().slice(0, 10) : '',
           isUpcoming: true,
         }));
