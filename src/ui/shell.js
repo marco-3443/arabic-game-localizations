@@ -336,13 +336,13 @@ export async function initShell(headerId = 'siteHeader') {
 
   let latestUser = null;
 
-  const navLink = (href, icon, label, active, badgeCount = 0) => `
+  const navLink = (href, icon, label, active, badgeKey = '') => `
     <a href="${href}" class="sidebar-nav-link ${active ? 'active' : ''}">
       <span class="text-base shrink-0" aria-hidden="true">${icon}</span>
       <span class="flex-1 truncate">${label}</span>
       ${
-        badgeCount > 0
-          ? `<span class="px-2 py-0.5 rounded-full text-xs font-black bg-[var(--accent-secondary)] text-[#08090d] leading-none">${badgeCount}</span>`
+        badgeKey
+          ? `<span data-ticket-badge="${badgeKey}" class="hidden px-2 py-0.5 rounded-full text-xs font-black bg-[var(--accent-secondary)] text-[#08090d] leading-none">0</span>`
           : ''
       }
     </a>
@@ -356,19 +356,29 @@ export async function initShell(headerId = 'siteHeader') {
     initFooter();
   };
 
+  let revealedOnce = false;
+  const revealShellAtomically = () => {
+    if (revealedOnce) return;
+    revealedOnce = true;
+    applyStaticI18n(document);
+    requestAnimationFrame(() => {
+      document.documentElement.classList.remove('shell-pending');
+      document.documentElement.classList.remove('i18n-loading');
+    });
+  };
+
   const render = async (user) => {
     latestUser = user;
     const settings = getSiteSettings();
     const isEn = getSiteLang() === 'en';
     const admin = isAdminUser(user);
-    const ticketCount = user ? await countOpenTickets(user, admin) : 0;
 
     const publicLinksHtml = `
       ${navLink(BASE, '🏠', t('nav_library'), isHome)}
       ${settings.nav_show_methodology ? navLink(`${BASE}methodology.html`, '📖', t('nav_methodology'), isMethodology) : ''}
       ${settings.nav_show_suggestions ? navLink(`${BASE}suggestions.html`, '💡', t('nav_suggestions'), isSuggestions) : ''}
       ${settings.nav_show_reports ? navLink(`${BASE}reports.html`, '🛠️', t('nav_reports'), isReports) : ''}
-      ${!admin && user ? navLink(`${BASE}tickets.html`, '💬', t('nav_tickets'), isTickets, ticketCount) : ''}
+      ${!admin && user ? navLink(`${BASE}tickets.html`, '💬', t('nav_tickets'), isTickets, 'user') : ''}
     `;
 
     const adminSectionHtml = admin
@@ -378,7 +388,7 @@ export async function initShell(headerId = 'siteHeader') {
             <span>${escapeHtml(t('nav_admin_section'))}</span>
             <span aria-hidden="true">👑</span>
           </div>
-          ${navLink(`${BASE}tickets.html`, '💬', t('nav_tickets'), isTickets, ticketCount)}
+          ${navLink(`${BASE}tickets.html`, '💬', t('nav_tickets'), isTickets, 'admin')}
           ${navLink(`${BASE}admin.html`, '🛠️', t('nav_admin_reports'), isAdminPage)}
           ${navLink(`${BASE}site-settings.html`, '⚙️', t('nav_site_settings'), isSiteSettingsPage)}
         </div>
@@ -549,6 +559,18 @@ export async function initShell(headerId = 'siteHeader') {
     });
 
     applySettingsUi(settings);
+    revealShellAtomically();
+
+    if (user) {
+      void countOpenTickets(user, admin).then((ticketCount) => {
+        if (ticketCount > 0) {
+          header.querySelectorAll('[data-ticket-badge]').forEach((badge) => {
+            badge.textContent = String(ticketCount);
+            badge.classList.remove('hidden');
+          });
+        }
+      });
+    }
   };
 
   window.addEventListener('agl:settings-updated', () => {

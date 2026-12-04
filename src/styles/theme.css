@@ -77,17 +77,17 @@ html[data-anti-copy='true'] footer {
   }
 
   @media (min-width: 1024px) {
-    html[data-layout-mode='sidebar_right'] body.has-sidebar {
-      padding-inline-start: var(--sidebar-width);
+    html:not([data-layout-mode='sidebar_left']):not([data-layout-mode='topbar']) body {
+      padding-inline-start: var(--sidebar-width, 260px);
       padding-inline-end: 0;
     }
 
-    html[data-layout-mode='sidebar_left'] body.has-sidebar {
-      padding-inline-end: var(--sidebar-width);
+    html[data-layout-mode='sidebar_left'] body {
+      padding-inline-end: var(--sidebar-width, 260px);
       padding-inline-start: 0;
     }
 
-    html[data-layout-mode='topbar'] body.has-sidebar {
+    html[data-layout-mode='topbar'] body {
       padding-inline-start: 0;
       padding-inline-end: 0;
     }
