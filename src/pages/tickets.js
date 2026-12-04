@@ -1,5 +1,6 @@
 import '../styles/theme.css';
 import { supabase } from '../core/supabase.js';
+import { getSiteLang, t, translateStatus } from '../lib/i18n.js';
 import { escapeHtml, initFooter, initShell } from '../ui/shell.js';
 import {
   fetchMessagesGrouped,
@@ -46,7 +47,7 @@ function formatDateLabel(dateValue) {
   if (!dateValue) return '—';
   const parsed = new Date(dateValue);
   if (Number.isNaN(parsed.getTime())) return String(dateValue);
-  return parsed.toLocaleDateString('ar-SA', {
+  return parsed.toLocaleDateString(getSiteLang() === 'en' ? 'en-US' : 'ar-SA', {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
@@ -71,9 +72,9 @@ function renderActiveTicketChat() {
     ticketChatPanel.innerHTML = `
       <div class="py-12 text-center space-y-2">
         <div class="text-3xl" aria-hidden="true">💬</div>
-        <h2 class="text-lg font-black text-white">اختر تذكرة لعرض المحادثة</h2>
+        <h2 class="text-lg font-black text-white">${escapeHtml(t('tkt_choose_title'))}</h2>
         <p class="text-sm text-slate-400 font-bold">
-          اضغط على أي بطاقة تذكرة من القائمة لعرض سجل المحادثة وإرسال رد أو صور.
+          ${escapeHtml(t('tkt_choose_desc'))}
         </p>
       </div>
     `;
@@ -88,14 +89,14 @@ function renderActiveTicketChat() {
       <div class="pb-4 border-b border-white/[0.07] space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-black text-[var(--accent-secondary)]" dir="ltr">
-            ${escapeHtml(report.game_title || report.game_id || 'تذكرة عامة')}
+            ${escapeHtml(report.game_title || report.game_id || 'General')}
           </span>
           <span class="px-3 py-1 rounded-lg text-xs font-black border ${getStatusBadgeClass(report.status)}">
-            ${escapeHtml(report.status || 'مفتوح')}
+            ${escapeHtml(translateStatus(report.status || 'مفتوح'))}
           </span>
         </div>
         <h2 class="text-xl font-black text-white">${escapeHtml(report.title)}</h2>
-        <div class="text-xs font-bold text-slate-400">آخر تحديث: ${escapeHtml(updatedLabel)}</div>
+        <div class="text-xs font-bold text-slate-400">${escapeHtml(t('tkt_last_update'))} ${escapeHtml(updatedLabel)}</div>
         <p class="text-sm text-slate-200 whitespace-pre-wrap rounded-xl bg-[#08090d] border border-white/[0.07] p-3.5">
           ${escapeHtml(report.description)}
         </p>
@@ -126,12 +127,12 @@ function renderTicketsList() {
     ticketsList.innerHTML = `
       <div class="surface-card rounded-2xl p-8 text-center space-y-3">
         <div class="text-2xl" aria-hidden="true">📭</div>
-        <div class="text-base font-extrabold text-white">لا توجد تذاكر مفتوحة حالياً</div>
+        <div class="text-base font-extrabold text-white">${escapeHtml(t('tkt_empty'))}</div>
         <p class="text-xs sm:text-sm text-slate-400 font-bold">
-          إذا واجهت أي مشكلة في أحد التعريبات يمكنك فتح بلاغ جديد وسيتم الرد عليك هنا.
+          ${escapeHtml(t('tkt_empty_desc'))}
         </p>
         <div class="pt-1">
-          <a href="./reports.html" class="btn-sky text-sm">+ فتح بلاغ جديد</a>
+          <a href="./reports.html" class="btn-sky text-sm">${escapeHtml(t('tkt_new_report_btn'))}</a>
         </div>
       </div>
     `;
@@ -158,18 +159,18 @@ function renderTicketsList() {
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
               <div class="text-xs font-black text-[var(--accent-secondary)] truncate" dir="ltr">
-                ${escapeHtml(r.game_title || r.game_id || 'تذكرة عامة')}
+                ${escapeHtml(r.game_title || r.game_id || 'General')}
               </div>
               <h3 class="text-base font-black text-white truncate mt-0.5">${escapeHtml(r.title)}</h3>
             </div>
             <span class="px-2.5 py-1 rounded-lg text-[11px] font-black border shrink-0 ${getStatusBadgeClass(r.status)}">
-              ${escapeHtml(r.status || 'مفتوح')}
+              ${escapeHtml(translateStatus(r.status || 'مفتوح'))}
             </span>
           </div>
 
           <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/[0.07] text-xs font-bold text-slate-400">
-            <span>التحديث: ${escapeHtml(dateStr)}</span>
-            <span class="text-slate-300">💬 ${msgsCount} رسالة</span>
+            <span>${escapeHtml(t('tkt_last_update'))} ${escapeHtml(dateStr)}</span>
+            <span class="text-slate-300">💬 ${msgsCount} ${escapeHtml(t('tkt_messages_count'))}</span>
           </div>
         </button>
       `;
@@ -198,7 +199,7 @@ async function loadTickets() {
       .order('created_at', { ascending: false });
 
     if (error) {
-      ticketsList.innerHTML = `<div class="surface-card rounded-2xl p-6 text-red-300 font-bold">تعذر جلب التذاكر: ${escapeHtml(error.message)}</div>`;
+      ticketsList.innerHTML = `<div class="surface-card rounded-2xl p-6 text-red-300 font-bold">${escapeHtml(error.message)}</div>`;
       return;
     }
 
@@ -214,13 +215,17 @@ async function loadTickets() {
 
     renderTicketsList();
   } catch (err) {
-    ticketsList.innerHTML = `<div class="surface-card rounded-2xl p-6 text-red-300 font-bold">حدث خطأ غير متوقع أثناء تحميل التذاكر: ${escapeHtml(err?.message || 'Unknown error')}</div>`;
+    ticketsList.innerHTML = `<div class="surface-card rounded-2xl p-6 text-red-300 font-bold">${escapeHtml(err?.message || 'Unknown error')}</div>`;
   }
 }
 
 async function init() {
   void initShield();
   initFooter();
+
+  window.addEventListener('agl:lang-updated', () => {
+    if (currentUser) renderTicketsList();
+  });
 
   try {
     currentUser = await initShell();

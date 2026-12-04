@@ -1,4 +1,5 @@
 import { getSiteSettings } from '../core/theme-engine.js';
+import { getSiteLang, t } from '../lib/i18n.js';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -72,7 +73,11 @@ function escapeAttr(val) {
 
 export function renderBrandLogo({ href = BASE, compact = false } = {}) {
   const settings = getSiteSettings();
-  const brandName = escapeAttr(settings.site_brand_name || 'تعريب');
+  const isEn = getSiteLang() === 'en';
+  const defaultBrand = t('brand_default');
+  const brandName = escapeAttr(
+    isEn && settings.site_brand_name === 'تعريب' ? defaultBrand : settings.site_brand_name || defaultBrand
+  );
   const devTag = escapeAttr(settings.site_developer_tag || 'wessam alghamdy63');
   const sizePx = compact ? Math.min(40, settings.logo_size_px || 48) : (settings.logo_size_px || 48);
   const titleSize = compact ? 'text-base' : 'text-lg';

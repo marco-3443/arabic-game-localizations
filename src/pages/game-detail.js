@@ -2,6 +2,7 @@ import '../styles/theme.css';
 import { escapeHtml, initFooter, initShell } from '../ui/shell.js';
 import { supabase } from '../core/supabase.js';
 import { getSiteSettings } from '../core/theme-engine.js';
+import { getSiteLang, t, translateStatus } from '../lib/i18n.js';
 import { mountGameComments } from '../ui/comments.js';
 import {
   initShield,
@@ -13,6 +14,8 @@ const BASE = import.meta.env.BASE_URL;
 const CACHE_BUSTER = Date.now();
 const root = document.getElementById('gamePageRoot');
 
+let currentState = null;
+
 function resolveAsset(path) {
   if (!path) return '';
   if (/^https?:\/\//i.test(path)) return path;
@@ -23,15 +26,17 @@ function renderNotFound(message) {
   root.innerHTML = `
     <div class="max-w-xl mx-auto surface-card rounded-2xl p-8 text-center space-y-4">
       <div class="text-4xl">🔍</div>
-      <h1 class="text-2xl font-black text-white">تعذر العثور على المشروع</h1>
+      <h1 class="text-2xl font-black text-white">${escapeHtml(t('game_not_found_title'))}</h1>
       <p class="text-base text-slate-200">${escapeHtml(message)}</p>
-      <a href="${escapeHtml(BASE)}" class="btn-gold">← العودة للرئيسية</a>
+      <a href="${escapeHtml(BASE)}" class="btn-gold">${escapeHtml(t('game_back_home'))}</a>
     </div>
   `;
 }
 
 function renderUpcomingGamePage(u) {
-  document.title = `${u.title} — قريباً للتعريب — تعريب | wessam alghamdy63`;
+  currentState = { type: 'upcoming', data: u };
+  const isEn = getSiteLang() === 'en';
+  document.title = `${u.title} — ${translateStatus('قريباً للتعريب')} — ${t('brand_default')} | wessam alghamdy63`;
   root.innerHTML = `
     <div class="space-y-5">
       <section class="relative rounded-2xl overflow-hidden border border-white/10 bg-[var(--bg-card)] min-h-[220px] py-5 flex flex-col justify-between">
@@ -39,16 +44,16 @@ function renderUpcomingGamePage(u) {
         <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg-main)] via-[var(--bg-main)]/75 to-[var(--bg-main)]/35"></div>
 
         <div class="relative z-10 px-5 flex items-center justify-between gap-3">
-          <a href="${escapeHtml(BASE)}" class="btn-ghost py-1.5 px-3.5 text-sm">← العودة للرئيسية</a>
+          <a href="${escapeHtml(BASE)}" class="btn-ghost py-1.5 px-3.5 text-sm">${escapeHtml(t('game_back_home'))}</a>
           <span class="px-3.5 py-1 rounded-lg text-sm font-black bg-[var(--bg-main)]/95 text-[var(--accent-primary)] border border-[var(--border-accent)]">
-            ⏳ ${escapeHtml(u.status_badge || 'قريباً للتعريب')}
+            ⏳ ${escapeHtml(translateStatus(u.status_badge || 'قريباً للتعريب'))}
           </span>
         </div>
 
         <div class="relative z-10 px-5 pt-4 space-y-2">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-3 py-0.5 rounded-lg text-sm font-extrabold bg-[var(--bg-main)]/90 text-white border border-white/10">
-              🎮 لعبة
+              ${escapeHtml(t('home_type_game'))}
             </span>
             <span dir="ltr" class="px-3 py-0.5 rounded-lg text-sm font-extrabold bg-[var(--bg-main)]/90 text-[var(--accent-secondary)] border border-white/10">
               Steam #${escapeHtml(u.steam_app_id)}
@@ -63,22 +68,22 @@ function renderUpcomingGamePage(u) {
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <div class="lg:col-span-8 space-y-5">
           <section class="surface-card rounded-2xl p-5 space-y-3">
-            <h2 class="text-xl font-black text-white">⏳ حالة المشروع وملاحظة المطور</h2>
+            <h2 class="text-xl font-black text-white">⏳ ${isEn ? 'Project Status & Developer Note' : 'حالة المشروع وملاحظة المطور'}</h2>
             <p class="text-base text-slate-200 leading-relaxed">
-              ${escapeHtml(u.developer_note || 'هذه اللعبة مدرجة ضمن قائمة التعريبات القادمة على منصة تعريب. ترقّبوا صدور أول نسخة قريباً.')}
+              ${escapeHtml(u.developer_note || t('home_upcoming_default_note'))}
             </p>
             <div class="pt-1">
               <a href="${escapeHtml(u.steam_url)}" target="_blank" rel="noopener noreferrer" class="btn-sky text-sm">
-                🔗 عرض صفحة اللعبة الرسمية في Steam
+                ${escapeHtml(t('game_upcoming_steam_link'))}
               </a>
             </div>
           </section>
 
           <section class="surface-card rounded-2xl p-6 text-center space-y-2">
             <div class="text-3xl">🔒</div>
-            <h3 class="text-lg font-black text-white">التقييم والتعليقات مغلقة</h3>
+            <h3 class="text-lg font-black text-white">${escapeHtml(t('game_comments_locked_title'))}</h3>
             <p class="text-sm sm:text-base font-bold text-slate-300">
-              التقييم والتعليقات مغلقة حتى صدور أول نسخة للتعريب.
+              ${escapeHtml(t('game_upcoming_locked_desc'))}
             </p>
           </section>
         </div>
@@ -90,10 +95,10 @@ function renderUpcomingGamePage(u) {
               disabled
               class="w-full py-3.5 px-5 rounded-xl text-base font-extrabold bg-[var(--bg-elevated)] text-slate-300 border border-white/10 cursor-not-allowed"
             >
-              🔒 التعريب قيد التجهيز — التحميل مغلق حالياً
+              🔒 ${escapeHtml(isEn ? 'In Preparation — Download Locked' : 'التعريب قيد التجهيز — التحميل مغلق حالياً')}
             </button>
             <p class="text-xs sm:text-sm font-bold text-slate-300 text-center">
-              التحميل والتعليقات وفتح البلاغات غير متاحة قبل صدور الإصدار الأول.
+              ${escapeHtml(t('game_upcoming_locked_desc'))}
             </p>
           </div>
         </aside>
@@ -103,7 +108,9 @@ function renderUpcomingGamePage(u) {
 }
 
 function renderGamePage(game) {
-  document.title = `${game.title_en} — تعريب | wessam alghamdy63`;
+  currentState = { type: 'game', data: game };
+  const isEn = getSiteLang() === 'en';
+  document.title = `${game.title_en} — ${t('brand_default')} | wessam alghamdy63`;
   const isLocked = Boolean(game.is_locked) || game.id === 'pbz-ar' || game.id === 'phantom-blade-zero';
   const isDone = !isLocked && (game.status === 'مكتمل' || Number(game.progress) === 100);
   const workDurationLabel =
@@ -111,7 +118,7 @@ function renderGamePage(game) {
       ? game.workDuration
         ? String(game.workDuration)
         : Number(game.workHours) > 0
-          ? `${Number(game.workHours)} ساعة`
+          ? `${Number(game.workHours)} ${isEn ? 'hrs' : 'ساعة'}`
           : ''
       : '';
   const contain = game.cover_mode === 'contain' || (game.cover && game.cover.endsWith('.png'));
@@ -122,9 +129,17 @@ function renderGamePage(game) {
     : isDone
       ? 'bg-emerald-500 text-[#09090b]'
       : 'bg-[var(--accent-primary)] text-[var(--accent-contrast)]';
-  const heroStatusLabel = isLocked ? '🔒 تم إنهاء التعريب' : `${escapeHtml(game.status)} • ${Number(game.progress)}%`;
+  const heroStatusLabel = isLocked
+    ? t('game_locked_title')
+    : `${escapeHtml(translateStatus(game.status))} • ${Number(game.progress)}%`;
 
-  const featuresHtml = (game.features || [])
+  const featuresList = isEn && Array.isArray(game.features_en) ? game.features_en : game.features || [];
+  const stepsList = isEn && Array.isArray(game.install_steps_en) ? game.install_steps_en : game.install_steps || [];
+  const changelogList = isEn && Array.isArray(game.changelog_en) ? game.changelog_en : game.changelog || [];
+  const descriptionText =
+    isEn && game.description_en ? game.description_en : game.description || '';
+
+  const featuresHtml = featuresList
     .map(
       (f) => `<li class="flex items-start gap-2.5 text-base text-slate-100">
         <span class="text-emerald-400 font-black mt-0.5">✓</span>
@@ -133,7 +148,7 @@ function renderGamePage(game) {
     )
     .join('');
 
-  const stepsHtml = (game.install_steps || [])
+  const stepsHtml = stepsList
     .map(
       (s, i) => `<li class="flex items-start gap-3 text-base text-slate-100">
         <span class="w-7 h-7 rounded-lg bg-[var(--bg-elevated)] border border-white/10 text-[var(--accent-primary)] font-black grid place-items-center shrink-0 text-sm">${i + 1}</span>
@@ -142,7 +157,7 @@ function renderGamePage(game) {
     )
     .join('');
 
-  const changelogHtml = (game.changelog || [])
+  const changelogHtml = changelogList
     .map(
       (c) => `<li class="rounded-xl bg-[var(--bg-elevated)] border border-white/10 p-3.5 space-y-1">
         <div class="flex items-center justify-between gap-2">
@@ -154,14 +169,15 @@ function renderGamePage(game) {
     )
     .join('');
 
-  const lockMessageText =
-    game.lock_message || 'تم انهاء التعريب. السبب: اللعبة طويلة جداً + اللعبة لا يملكها المطور.';
+  const lockMessageText = isEn
+    ? t('home_pbz_lock_reason')
+    : game.lock_message || t('home_pbz_lock_reason');
   const hasDownload = !isLocked && Boolean(game.download_url && game.download_url.trim() !== '' && game.download_url !== '#');
   const integrityOk = !isLocked && shieldVerifyGameEntry(game.download_url, game.sha256);
 
   const shaBoxHtml = !isLocked && game.sha256
     ? `<p class="text-xs sm:text-sm font-bold ${integrityOk ? 'text-emerald-300' : 'text-red-300'} text-center">
-        ${integrityOk ? '🛡️ ملف موثّق ومفحوص تلقائياً' : '⚠ تعذر التحقق من سلامة الرابط'}
+        ${integrityOk ? (isEn ? '🛡️ Verified & Integrity Checked' : '🛡️ ملف موثّق ومفحوص تلقائياً') : (isEn ? '⚠ Link integrity check failed' : '⚠ تعذر التحقق من سلامة الرابط')}
       </p>`
     : '';
 
@@ -179,22 +195,22 @@ function renderGamePage(game) {
           rel="noopener noreferrer"
           class="btn-gold w-full py-3.5 px-5 flex-col gap-0.5 text-lg"
         >
-          <span>⬇️ تحميل التعريب مباشر</span>
-          <span class="text-sm font-bold opacity-85">الحجم: ${escapeHtml(game.file_size || 'غير محدد')}</span>
+          <span>${escapeHtml(t('game_download_btn'))}</span>
+          <span class="text-sm font-bold opacity-85">${escapeHtml(t('game_meta_size'))}: ${escapeHtml(game.file_size || '—')}</span>
         </a>`
       : `<button
           type="button"
           disabled
           class="w-full py-3.5 px-5 rounded-xl text-base font-extrabold bg-[var(--bg-elevated)] text-slate-300 border border-white/10 cursor-not-allowed"
         >
-          ${hasDownload ? '⚠ تم حجب الرابط لعدم اجتياز التحقق الأمني' : 'قريباً — بانتظار رفع الملف'}
+          ${hasDownload ? (isEn ? '⚠ Blocked by security verification' : '⚠ تم حجب الرابط لعدم اجتياز التحقق الأمني') : (isEn ? 'Coming Soon — Pending Upload' : 'قريباً — بانتظار رفع الملف')}
         </button>`;
 
   const reportHref = `${BASE}reports.html?game=${encodeURIComponent(game.id)}`;
   const reportBtnHtml = isLocked
     ? ''
     : `<a href="${escapeHtml(reportHref)}" class="btn-sky w-full py-3 px-4 rounded-xl text-base">
-         🛠️ الإبلاغ عن مشكلة في هذا التعريب
+         ${escapeHtml(t('game_report_issue'))}
        </a>`;
 
   root.innerHTML = `
@@ -209,7 +225,7 @@ function renderGamePage(game) {
         <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg-main)] via-[var(--bg-main)]/70 to-[var(--bg-main)]/35"></div>
 
         <div class="relative z-10 px-5 flex items-center justify-between gap-3">
-          <a href="${escapeHtml(BASE)}" class="btn-ghost py-1.5 px-3.5 text-sm">← العودة للرئيسية</a>
+          <a href="${escapeHtml(BASE)}" class="btn-ghost py-1.5 px-3.5 text-sm">${escapeHtml(t('game_back_home'))}</a>
           <span class="px-3.5 py-1 rounded-lg text-sm font-black ${statusBadgeCls}">
             ${heroStatusLabel}
           </span>
@@ -218,7 +234,7 @@ function renderGamePage(game) {
         <div class="relative z-10 px-5 pt-4 space-y-2">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-3 py-0.5 rounded-lg text-sm font-extrabold bg-[var(--bg-main)]/90 text-white border border-white/10">
-              ${game.type === 'برنامج' || game.type === 'أداة تعديل' ? '💻 برنامج' : '🎮 لعبة'}
+              ${escapeHtml(game.type === 'برنامج' || game.type === 'أداة تعديل' ? t('home_type_app') : t('home_type_game'))}
             </span>
             <span class="px-3 py-0.5 rounded-lg text-sm font-extrabold bg-[var(--bg-main)]/90 text-[var(--accent-secondary)] border border-white/10">
               ${escapeHtml(game.version)}
@@ -230,7 +246,7 @@ function renderGamePage(game) {
             }
             ${
               workDurationLabel
-                ? `<span class="px-3 py-0.5 rounded-lg text-sm font-extrabold bg-[var(--accent-primary)] text-[var(--accent-contrast)]">⏱️ مدة العمل: ${escapeHtml(workDurationLabel)}</span>`
+                ? `<span class="px-3 py-0.5 rounded-lg text-sm font-extrabold bg-[var(--accent-primary)] text-[var(--accent-contrast)]">⏱️ ${escapeHtml(t('home_work_hours'))} ${escapeHtml(workDurationLabel)}</span>`
                 : ''
             }
           </div>
@@ -247,29 +263,29 @@ function renderGamePage(game) {
                 <div class="flex flex-col gap-2.5">
                   ${downloadCtaHtml}
                   <a href="https://www.patreon.com/cw/wessam_alghamdy63" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl text-base font-extrabold bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/45 transition">
-                    <span>❤️ ادعمنا على Patreon (اختياري)</span>
+                    <span>${escapeHtml(t('game_support_patreon'))}</span>
                   </a>
                 </div>
 
                 <div class="space-y-3 pt-2 border-t border-white/10">
                   <div class="flex justify-between text-sm font-bold text-white gap-2">
-                    <span class="text-slate-300">حالة المشروع</span>
-                    <span class="font-black text-[#fda4af]">تم إنهاء التعريب</span>
+                    <span class="text-slate-300">${isEn ? 'Project Status' : 'حالة المشروع'}</span>
+                    <span class="font-black text-[#fda4af]">${escapeHtml(t('home_discontinued_badge'))}</span>
                   </div>
                   <dl class="grid grid-cols-2 gap-2.5">
                     <div class="bg-[var(--bg-elevated)] border border-white/10 rounded-xl p-2.5">
-                      <dt class="text-xs font-bold text-slate-300">المحرك</dt>
+                      <dt class="text-xs font-bold text-slate-300">${escapeHtml(t('game_meta_engine'))}</dt>
                       <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.engine || '-')}</dd>
                     </div>
                     <div class="bg-[var(--bg-elevated)] border border-white/10 rounded-xl p-2.5">
-                      <dt class="text-xs font-bold text-slate-300">آخر تحديث</dt>
+                      <dt class="text-xs font-bold text-slate-300">${escapeHtml(t('game_meta_updated'))}</dt>
                       <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.updated_at || '-')}</dd>
                     </div>
                   </dl>
                 </div>
 
                 <p class="text-xs sm:text-sm text-slate-300 text-center">
-                  بإشراف: <strong class="text-white">wessam alghamdy63</strong> • <code class="text-[var(--accent-secondary)]">${escapeHtml(game.release_tag)}</code>
+                  ${isEn ? 'By:' : 'بإشراف:'} <strong class="text-white">wessam alghamdy63</strong> • <code class="text-[var(--accent-secondary)]">${escapeHtml(game.release_tag)}</code>
                 </p>
               </div>
 
@@ -278,36 +294,36 @@ function renderGamePage(game) {
           : `<div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
               <div class="lg:col-span-8 space-y-5">
                 <section class="surface-card rounded-2xl p-5 space-y-3">
-                  <h2 class="text-xl font-black text-white">📖 وصف المشروع والتعريب</h2>
-                  <p class="text-base text-white">${escapeHtml(game.description || '')}</p>
+                  <h2 class="text-xl font-black text-white">📖 ${escapeHtml(t('game_desc_title'))}</h2>
+                  <p class="text-base text-white">${escapeHtml(descriptionText)}</p>
                   <div class="rounded-xl bg-[var(--bg-elevated)] border border-white/10 px-4 py-2.5 text-sm sm:text-base font-extrabold text-[var(--accent-secondary)]">
-                    ✨ مُعرَّب باحترافية باستخدام الذكاء الاصطناعي مع التدقيق الشامل وضبط الخطوط
+                    ✨ ${isEn ? 'Professionally localized with AI & full linguistic proofreading and RTL font engineering.' : 'مُعرَّب باحترافية باستخدام الذكاء الاصطناعي مع التدقيق الشامل وضبط الخطوط'}
                   </div>
                 </section>
 
                 <section class="surface-card rounded-2xl p-5 space-y-3">
-                  <h3 class="text-xl font-black text-white">⚡ مميزات التعريب</h3>
+                  <h3 class="text-xl font-black text-white">⚡ ${escapeHtml(t('game_features_title'))}</h3>
                   <ul class="space-y-2">${featuresHtml}</ul>
                 </section>
 
                 <section class="surface-card rounded-2xl p-5 space-y-3">
-                  <h3 class="text-xl font-black text-white">🛠️ خطوات التثبيت</h3>
+                  <h3 class="text-xl font-black text-white">🛠️ ${escapeHtml(t('game_install_title'))}</h3>
                   <ol class="space-y-2.5">${stepsHtml}</ol>
                 </section>
 
                 <section class="surface-card rounded-2xl p-5 space-y-3">
-                  <h3 class="text-xl font-black text-white">📝 سجل التغييرات (Changelog)</h3>
+                  <h3 class="text-xl font-black text-white">📝 ${escapeHtml(t('game_changelog_title'))}</h3>
                   <ul class="space-y-2.5">${changelogHtml}</ul>
                   ${
                     game.sha256
                       ? `<details class="pt-2 border-t border-white/10">
                           <summary class="text-xs font-bold text-slate-400 hover:text-slate-200 cursor-pointer select-none">
-                            بيانات التحقق (SHA-256)
+                            ${isEn ? 'Verification Checksum (SHA-256)' : 'بيانات التحقق (SHA-256)'}
                           </summary>
                           <div class="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[var(--bg-elevated)] border border-white/10 p-2.5">
                             <code dir="ltr" class="text-xs font-bold text-slate-300 break-all select-all">${escapeHtml(game.sha256)}</code>
                             <button id="copyShaBtn" type="button" class="px-2.5 py-1 rounded bg-[var(--bg-card)] text-xs font-bold text-white border border-white/10 cursor-pointer shrink-0">
-                              📋 نسخ
+                              📋 ${isEn ? 'Copy' : 'نسخ'}
                             </button>
                           </div>
                         </details>`
@@ -325,14 +341,14 @@ function renderGamePage(game) {
                     ${shaBoxHtml}
                     ${reportBtnHtml}
                     <a href="https://www.patreon.com/cw/wessam_alghamdy63" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl text-base font-extrabold bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/45 transition">
-                      <span>❤️ ادعمنا على Patreon (اختياري)</span>
+                      <span>${escapeHtml(t('game_support_patreon'))}</span>
                     </a>
                   </div>
 
                   <div class="space-y-3 pt-2 border-t border-white/10">
                     <div>
                       <div class="flex justify-between text-sm font-bold text-white mb-1.5 gap-2">
-                        <span class="truncate text-slate-200">${escapeHtml(game.stage_note || game.status)}</span>
+                        <span class="truncate text-slate-200">${escapeHtml(isEn ? translateStatus(game.status) : game.stage_note || game.status)}</span>
                         <strong class="text-[var(--accent-primary)] font-black shrink-0">${Number(game.progress)}%</strong>
                       </div>
                       <div class="h-2.5 rounded-full bg-[var(--bg-elevated)] overflow-hidden border border-white/10">
@@ -342,25 +358,25 @@ function renderGamePage(game) {
 
                     <dl class="grid grid-cols-2 gap-2.5">
                       <div class="bg-[var(--bg-elevated)] border border-white/10 rounded-xl p-2.5">
-                        <dt class="text-xs font-bold text-slate-300">رقم الإصدار</dt>
+                        <dt class="text-xs font-bold text-slate-300">${escapeHtml(t('game_meta_version'))}</dt>
                         <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.version)}</dd>
                       </div>
                       <div class="bg-[var(--bg-elevated)] border border-white/10 rounded-xl p-2.5">
-                        <dt class="text-xs font-bold text-slate-300">حجم الملف</dt>
-                        <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.file_size || 'غير محدد')}</dd>
+                        <dt class="text-xs font-bold text-slate-300">${escapeHtml(t('game_meta_size'))}</dt>
+                        <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.file_size || '—')}</dd>
                       </div>
                       <div class="bg-[var(--bg-elevated)] border border-white/10 rounded-xl p-2.5">
-                        <dt class="text-xs font-bold text-slate-300">المحرك</dt>
+                        <dt class="text-xs font-bold text-slate-300">${escapeHtml(t('game_meta_engine'))}</dt>
                         <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.engine || '-')}</dd>
                       </div>
                       <div class="bg-[var(--bg-elevated)] border border-white/10 rounded-xl p-2.5">
-                        <dt class="text-xs font-bold text-slate-300">آخر تحديث</dt>
+                        <dt class="text-xs font-bold text-slate-300">${escapeHtml(t('game_meta_updated'))}</dt>
                         <dd class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(game.updated_at || '-')}</dd>
                       </div>
                       ${
                         workDurationLabel
                           ? `<div class="col-span-2 bg-[var(--bg-elevated)] border border-[var(--border-accent)] rounded-xl p-2.5 flex items-center justify-between">
-                              <dt class="text-sm font-extrabold text-[var(--accent-primary)]">⏱️ مدة العمل</dt>
+                              <dt class="text-sm font-extrabold text-[var(--accent-primary)]">⏱️ ${escapeHtml(t('game_meta_work_hours'))}</dt>
                               <dd class="text-base font-black text-[var(--accent-primary)]">${escapeHtml(workDurationLabel)}</dd>
                             </div>`
                           : ''
@@ -370,18 +386,22 @@ function renderGamePage(game) {
 
                   <div class="rounded-xl bg-[var(--bg-elevated)] border border-white/10 p-3.5 space-y-2">
                     <div class="flex items-center justify-between gap-2">
-                      <h4 class="text-sm font-black text-[var(--accent-secondary)]">🔄 تحديثات مستمرة ودعم فني</h4>
+                      <h4 class="text-sm font-black text-[var(--accent-secondary)]">${isEn ? '🔄 Updates & Support' : '🔄 تحديثات مستمرة ودعم فني'}</h4>
                       <button id="copyGameLinkBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[var(--bg-card)] text-xs font-bold text-white border border-white/10 cursor-pointer shrink-0">
-                        📋 نسخ الرابط
+                        📋 ${isEn ? 'Copy Link' : 'نسخ الرابط'}
                       </button>
                     </div>
                     <p class="text-sm text-white">
-                      احرص دائماً على التحميل من موقعنا الرسمي (<span dir="ltr" class="text-[var(--accent-primary)] font-extrabold">marco-3443.github.io/arabic-game-localizations</span>) للحصول على أحدث الإصلاحات وأفضل جودة.
+                      ${
+                        isEn
+                          ? 'Always download from our official portal (<span dir="ltr" class="text-[var(--accent-primary)] font-extrabold">marco-3443.github.io/arabic-game-localizations</span>) for verified updates.'
+                          : 'احرص دائماً على التحميل من موقعنا الرسمي (<span dir="ltr" class="text-[var(--accent-primary)] font-extrabold">marco-3443.github.io/arabic-game-localizations</span>) للحصول على أحدث الإصلاحات وأفضل جودة.'
+                      }
                     </p>
                   </div>
 
                   <p class="text-xs sm:text-sm text-slate-300 text-center">
-                    بإشراف: <strong class="text-white">wessam alghamdy63</strong> • <code class="text-[var(--accent-secondary)]">${escapeHtml(game.release_tag)}</code>
+                    ${isEn ? 'By:' : 'بإشراف:'} <strong class="text-white">wessam alghamdy63</strong> • <code class="text-[var(--accent-secondary)]">${escapeHtml(game.release_tag)}</code>
                   </p>
                 </div>
               </aside>
@@ -394,9 +414,9 @@ function renderGamePage(game) {
   copyBtn?.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
-      copyBtn.textContent = '✓ تم النسخ!';
+      copyBtn.textContent = isEn ? '✓ Copied!' : '✓ تم النسخ!';
       setTimeout(() => {
-        copyBtn.textContent = '📋 نسخ الرابط';
+        copyBtn.textContent = isEn ? '📋 Copy Link' : '📋 نسخ الرابط';
       }, 2000);
     } catch {
       // Ignore clipboard errors
@@ -408,9 +428,9 @@ function renderGamePage(game) {
     copyShaBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(game.sha256);
-        copyShaBtn.textContent = '✓ تم النسخ';
+        copyShaBtn.textContent = isEn ? '✓ Copied' : '✓ تم النسخ';
         setTimeout(() => {
-          copyShaBtn.textContent = '📋 نسخ';
+          copyShaBtn.textContent = isEn ? '📋 Copy' : '📋 نسخ';
         }, 2000);
       } catch {
         // Ignore clipboard errors
@@ -425,9 +445,9 @@ function renderGamePage(game) {
       commentsSlot.innerHTML = `
         <div class="surface-card rounded-2xl p-6 text-center space-y-2">
           <div class="text-2xl">🔒</div>
-          <h3 class="text-lg font-black text-white">التعليقات والتقييم مغلقة</h3>
+          <h3 class="text-lg font-black text-white">${escapeHtml(t('game_comments_locked_title'))}</h3>
           <p class="text-sm sm:text-base font-bold text-slate-300">
-            التعليقات والتقييم مغلقة لهذه اللعبة.
+            ${escapeHtml(t('game_comments_locked_desc'))}
           </p>
         </div>
       `;
@@ -435,9 +455,9 @@ function renderGamePage(game) {
       commentsSlot.innerHTML = `
         <div class="surface-card rounded-2xl p-6 text-center space-y-2">
           <div class="text-2xl">💬</div>
-          <h3 class="text-lg font-black text-white">التعليقات والتقييم مغلقة مؤقتاً</h3>
+          <h3 class="text-lg font-black text-white">${escapeHtml(t('game_comments_paused_title'))}</h3>
           <p class="text-sm sm:text-base font-bold text-slate-300">
-            تم إيقاف التعليقات والتقييمات مؤقتاً من إعدادات إدارة الموقع.
+            ${escapeHtml(t('game_comments_paused_desc'))}
           </p>
         </div>
       `;
@@ -451,6 +471,16 @@ async function init() {
   void initShell();
   initFooter();
   await initShield();
+
+  window.addEventListener('agl:lang-updated', () => {
+    if (!currentState) return;
+    if (currentState.type === 'upcoming') {
+      renderUpcomingGamePage(currentState.data);
+    } else if (currentState.type === 'game') {
+      renderGamePage(currentState.data);
+    }
+  });
+
   const params = new URLSearchParams(window.location.search);
   const upcomingId = params.get('upcoming');
   if (upcomingId) {
@@ -462,19 +492,19 @@ async function init() {
         .maybeSingle();
       if (error) throw error;
       if (!data) {
-        renderNotFound(`لا توجد لعبة قادمة مسجلة بالمعرّف "${upcomingId}".`);
+        renderNotFound(t('game_no_upcoming_id', { id: upcomingId }));
         return;
       }
       renderUpcomingGamePage(data);
     } catch (err) {
-      renderNotFound(`تعذر تحميل بيانات اللعبة القادمة: ${err.message}`);
+      renderNotFound(`${t('game_upcoming_load_err')} ${err.message}`);
     }
     return;
   }
 
   const id = params.get('id');
   if (!id) {
-    renderNotFound('لم يتم تحديد معرّف المشروع في الرابط (?id=...).');
+    renderNotFound(t('game_missing_id'));
     return;
   }
 
@@ -486,12 +516,12 @@ async function init() {
     const games = Array.isArray(data.games) ? data.games : [];
     const game = games.find((g) => g.id === id);
     if (!game) {
-      renderNotFound(`لا يوجد مشروع مسجل بالمعرّف "${id}".`);
+      renderNotFound(t('game_no_project_id', { id }));
       return;
     }
     renderGamePage(game);
   } catch (err) {
-    renderNotFound(`تعذر تحميل البيانات: ${err.message}`);
+    renderNotFound(`${t('game_load_err')} ${err.message}`);
   }
 }
 

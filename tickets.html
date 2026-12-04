@@ -14,8 +14,8 @@
   <main class="site-container py-6 space-y-6 flex-1">
     <!-- Initial Session Check Box -->
     <section id="ticketsLoadingBox" class="surface-card rounded-2xl p-8 text-center space-y-2">
-      <div class="text-base font-extrabold text-white">جاري التحقق من الجلسة...</div>
-      <p class="text-xs sm:text-sm text-slate-400 font-bold">يرجى الانتظار لحظة لتحميل تذاكرك المفتوحة.</p>
+      <div class="text-base font-extrabold text-white" data-i18n="tkt_checking_session">جاري التحقق من الجلسة...</div>
+      <p class="text-xs sm:text-sm text-slate-400 font-bold" data-i18n="tkt_checking_sub">يرجى الانتظار لحظة لتحميل تذاكرك المفتوحة.</p>
     </section>
 
     <!-- Logged-Out Card -->
@@ -24,15 +24,14 @@
         💬
       </div>
       <div class="space-y-1.5">
-        <h1 class="text-2xl font-black text-white">💬 تذاكري المفتوحة</h1>
-        <p class="text-sm sm:text-base text-slate-300 font-bold">
+        <h1 class="text-2xl font-black text-white" data-i18n="tkt_title">💬 تذاكري المفتوحة</h1>
+        <p class="text-sm sm:text-base text-slate-300 font-bold" data-i18n="tkt_login_desc">
           سجّل دخولك لمتابعة حالة بلاغاتك، عرض ردود المطور، وإرسال رسائل وصور مباشرة.
         </p>
       </div>
       <div class="pt-1">
         <a href="./auth.html?redirect=tickets.html" class="btn-gold px-6 py-2.5">
-          <span>تسجيل الدخول</span>
-          <span aria-hidden="true">←</span>
+          <span data-i18n="sign_in_btn">تسجيل الدخول</span>
         </a>
       </div>
     </section>
@@ -41,19 +40,19 @@
     <section id="ticketsSection" class="hidden space-y-5">
       <div class="surface-card rounded-2xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
         <div class="space-y-1">
-          <h1 class="text-2xl sm:text-3xl font-black text-white">💬 تذاكري المفتوحة</h1>
-          <p class="text-sm sm:text-base text-slate-400 font-bold">
+          <h1 class="text-2xl sm:text-3xl font-black text-white" data-i18n="tkt_title">💬 تذاكري المفتوحة</h1>
+          <p class="text-sm sm:text-base text-slate-400 font-bold" data-i18n="tkt_subtitle">
             انقر على أي تذكرة لفتح نافذة المحادثة المباشرة مع مطور التعريب ومتابعة الردود.
           </p>
         </div>
         <a href="./reports.html" class="btn-gold text-sm sm:text-base px-5 py-2.5 shrink-0">
-          <span>+ فتح بلاغ جديد</span>
+          <span data-i18n="tkt_new_report_btn">+ فتح بلاغ جديد</span>
         </a>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <div id="ticketsList" class="lg:col-span-5 space-y-3">
-          <div class="surface-card rounded-2xl p-8 text-center text-base font-bold text-white">
+          <div class="surface-card rounded-2xl p-8 text-center text-base font-bold text-white" data-i18n="tkt_loading">
             جاري تحميل التذاكر...
           </div>
         </div>
@@ -61,8 +60,8 @@
         <div id="ticketChatPanel" class="lg:col-span-7 surface-card rounded-2xl p-5 sm:p-6 space-y-4">
           <div class="py-12 text-center space-y-2">
             <div class="text-3xl" aria-hidden="true">💬</div>
-            <h2 class="text-lg font-black text-white">اختر تذكرة لعرض المحادثة</h2>
-            <p class="text-sm text-slate-400 font-bold">
+            <h2 class="text-lg font-black text-white" data-i18n="tkt_choose_title">اختر تذكرة لعرض المحادثة</h2>
+            <p class="text-sm text-slate-400 font-bold" data-i18n="tkt_choose_desc">
               اضغط على أي بطاقة تذكرة من القائمة لعرض سجل المحادثة وإرسال رد أو صور.
             </p>
           </div>

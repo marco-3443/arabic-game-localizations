@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Inter:wght@600;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -56,16 +56,20 @@ html[data-anti-copy='true'] footer {
 @layer base {
   html {
     font-size: calc(clamp(15px, 0.72vw + 5px, 18px) * var(--font-scale));
-    font-family: 'Cairo', sans-serif;
+    font-family: 'Cairo', 'Inter', sans-serif;
     scroll-behavior: smooth;
     overflow-x: hidden;
     background-color: var(--bg-main);
   }
 
+  html[lang='en'] {
+    font-family: 'Inter', 'Cairo', sans-serif;
+  }
+
   body {
     background-color: var(--bg-main);
     color: var(--text-primary);
-    font-family: 'Cairo', sans-serif;
+    font-family: inherit;
     font-weight: 700;
     line-height: 1.65;
     overflow-x: hidden;
@@ -74,18 +78,18 @@ html[data-anti-copy='true'] footer {
 
   @media (min-width: 1024px) {
     html[data-layout-mode='sidebar_right'] body.has-sidebar {
-      padding-right: var(--sidebar-width);
-      padding-left: 0;
+      padding-inline-start: var(--sidebar-width);
+      padding-inline-end: 0;
     }
 
     html[data-layout-mode='sidebar_left'] body.has-sidebar {
-      padding-left: var(--sidebar-width);
-      padding-right: 0;
+      padding-inline-end: var(--sidebar-width);
+      padding-inline-start: 0;
     }
 
     html[data-layout-mode='topbar'] body.has-sidebar {
-      padding-right: 0;
-      padding-left: 0;
+      padding-inline-start: 0;
+      padding-inline-end: 0;
     }
   }
 
@@ -171,8 +175,8 @@ html[data-anti-copy='true'] footer {
     @apply w-full py-2.5 rounded-xl text-base font-bold text-white cursor-pointer transition focus:outline-none;
     background-color: var(--bg-elevated);
     border: 1px solid rgba(255, 255, 255, 0.07);
-    padding-right: 1rem;
-    padding-left: 2.75rem;
+    padding-inline-start: 1rem;
+    padding-inline-end: 2.75rem;
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
@@ -180,6 +184,10 @@ html[data-anti-copy='true'] footer {
     background-repeat: no-repeat;
     background-position: left 0.85rem center;
     background-size: 1.05rem 1.05rem;
+  }
+
+  html[dir='ltr'] .ui-select {
+    background-position: right 0.85rem center;
   }
 
   .ui-select:hover {
@@ -251,5 +259,40 @@ html[data-anti-copy='true'] footer {
     background-color: var(--accent-primary);
     color: var(--accent-contrast);
     box-shadow: 0 6px 18px var(--glow-shadow);
+  }
+
+  .lang-pill-switch {
+    display: inline-flex;
+    align-items: center;
+    width: 88px;
+    height: 34px;
+    border-radius: 9999px;
+    overflow: hidden;
+    border: 2px solid var(--accent-primary);
+    background-color: var(--bg-card);
+    flex-shrink: 0;
+  }
+
+  .lang-pill-half {
+    width: 50%;
+    height: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', 'Cairo', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    background-color: var(--bg-card);
+    color: var(--accent-primary);
+    border: 0;
+    padding: 0;
+  }
+
+  .lang-pill-half.active {
+    background-color: var(--accent-primary);
+    color: #ffffff;
   }
 }

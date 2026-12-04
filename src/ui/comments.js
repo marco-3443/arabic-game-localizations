@@ -1,5 +1,6 @@
 import { isAdminUser, supabase } from '../core/supabase.js';
 import { getSiteSettings } from '../core/theme-engine.js';
+import { getSiteLang, t } from '../lib/i18n.js';
 import { escapeHtml } from './shell.js';
 import {
   shieldCheckRateLimit,
@@ -9,59 +10,49 @@ import {
 const BASE = import.meta.env.BASE_URL;
 
 function renderCircles(score, interactive = false) {
-  const rounded = Math.round(Number(score) || 0);
-  let html = '';
-  for (let i = 1; i <= 5; i++) {
-    const filled = i <= rounded;
-    if (interactive) {
-      html += `
-        <button
-          type="button"
-          data-circle-val="${i}"
-          aria-label="تقييم ${i} من 5"
-          class="w-7 h-7 rounded-full border-2 transition cursor-pointer ${
-            filled
-              ? 'bg-[var(--accent-primary)] border-[var(--accent-primary)] scale-105'
-              : 'bg-[var(--bg-elevated)] border-white/15 hover:border-[var(--accent-primary)]'
-          }"
-        ></button>
-      `;
-    } else {
-      html += `<span class="inline-block w-4 h-4 rounded-full border ${
-        filled
-          ? 'bg-[var(--accent-primary)] border-[var(--accent-primary)]'
-          : 'bg-[var(--bg-elevated)] border-white/15'
-      }"></span>`;
-    }
-  }
-  return html;
+  const activeCount = Math.round(Number(score) || 0);
+  return [1, 2, 3, 4, 5]
+    .map((val) => {
+      const filled = val <= activeCount;
+      const cls = filled
+        ? 'bg-[var(--accent-primary)] border-[var(--accent-primary)] shadow-sm'
+        : 'bg-[var(--bg-elevated)] border-white/25 hover:border-[var(--accent-secondary)]';
+      if (interactive) {
+        return `<button type="button" data-circle-val="${val}" aria-label="${val}/5" class="w-6 h-6 rounded-full border-2 transition cursor-pointer ${cls}"></button>`;
+      }
+      return `<span class="inline-block w-4 h-4 rounded-full border ${cls}" aria-hidden="true"></span>`;
+    })
+    .join('');
 }
 
 export async function mountGameComments({ container, gameId }) {
   if (!container || !gameId) return;
 
+  const isEn = getSiteLang() === 'en';
   const { data: sessionData } = await supabase.auth.getSession();
   const currentUser = sessionData?.session?.user ?? null;
   const isAdmin = isAdminUser(currentUser);
 
+  let selectedRating = 5;
+
   container.innerHTML = `
-    <div class="surface-card rounded-2xl p-5 space-y-5">
+    <section class="surface-card rounded-2xl p-5 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
-        <div>
-          <h3 class="text-xl font-black text-white">💬 التقييمات والتعليقات</h3>
-          <p class="text-sm text-slate-300 mt-0.5">شارك رأيك حول جودة التعريب (التقييم من 5 دوائر).</p>
+        <div class="space-y-0.5">
+          <h3 class="text-xl font-black text-white">💬 ${escapeHtml(t('comments_title'))}</h3>
+          <p class="text-xs sm:text-sm text-slate-300 font-semibold">${isEn ? '5-circle rating and community reviews' : 'نظام تقييم الدوائر الخمس ومراجعات المستخدمين'}</p>
         </div>
         <div id="ratingSummaryBox" class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl theme-elevated">
-          <div id="ratingSummaryCircles" class="flex items-center gap-1" dir="ltr"></div>
-          <span id="ratingSummaryText" class="text-sm font-black text-[var(--accent-primary)]">—</span>
+          <div id="ratingSummaryCircles" class="flex items-center gap-1.5" dir="ltr"></div>
+          <span id="ratingSummaryText" class="text-sm font-black text-[var(--accent-secondary)]">${escapeHtml(t('comments_no_ratings'))}</span>
         </div>
       </div>
 
       <div id="commentComposerSlot"></div>
       <div id="commentsListSlot" class="space-y-3">
-        <div class="text-sm font-bold text-slate-300">جاري تحميل التعليقات...</div>
+        <div class="text-sm font-bold text-slate-300">${isEn ? 'Loading comments...' : 'جاري تحميل التعليقات...'}</div>
       </div>
-    </div>
+    </section>
   `;
 
   const ratingSummaryCircles = container.querySelector('#ratingSummaryCircles');
@@ -69,40 +60,36 @@ export async function mountGameComments({ container, gameId }) {
   const composerSlot = container.querySelector('#commentComposerSlot');
   const listSlot = container.querySelector('#commentsListSlot');
 
-  let selectedRating = 5;
-
-  function renderComposer() {
-    if (!currentUser) {
-      composerSlot.innerHTML = `
-        <div class="theme-elevated rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
-          <span class="text-sm font-bold text-slate-200">سجّل دخولك لإضافة تقييم أو تعليق على هذا التعريب.</span>
-          <a href="${BASE}auth.html?redirect=${encodeURIComponent(`game.html?id=${gameId}`)}" class="btn-gold text-sm py-2 px-4">
-            تسجيل الدخول
-          </a>
-        </div>
-      `;
-      return;
-    }
-
+  if (!currentUser) {
+    const redirectUrl = `game.html?id=${encodeURIComponent(gameId)}`;
+    composerSlot.innerHTML = `
+      <div class="theme-elevated rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-sm sm:text-base font-bold text-white">${escapeHtml(t('comments_login_prompt'))}</p>
+        <a href="${BASE}auth.html?redirect=${encodeURIComponent(redirectUrl)}" class="btn-gold text-sm py-2 px-4">
+          ${escapeHtml(t('sign_in_btn'))}
+        </a>
+      </div>
+    `;
+  } else {
     composerSlot.innerHTML = `
       <form id="newCommentForm" class="theme-elevated rounded-xl p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <span class="text-sm font-extrabold text-white">تقييمك للتعريب:</span>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-sm font-extrabold text-white">${escapeHtml(t('comments_your_rating'))}</span>
           <div id="interactiveCircles" class="flex items-center gap-2" dir="ltr">
             ${renderCircles(selectedRating, true)}
           </div>
         </div>
         <textarea
           id="commentTextInput"
-          rows="2"
+          rows="3"
           required
-          placeholder="اكتب تعليقك أو تجربتك مع التعريب..."
-          class="ui-input text-sm"
+          placeholder="${escapeHtml(t('comments_placeholder'))}"
+          class="ui-input text-sm resize-y"
         ></textarea>
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <span id="commentFeedback" class="text-xs font-extrabold text-emerald-300"></span>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="commentFeedback" class="text-xs font-extrabold"></span>
           <button id="submitCommentBtn" type="submit" class="btn-gold text-sm py-2 px-5">
-            نشر التعليق
+            ${escapeHtml(t('comments_submit'))}
           </button>
         </div>
       </form>
@@ -124,7 +111,7 @@ export async function mountGameComments({ container, gameId }) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!shieldCheckRateLimit('post_comment')) {
-        feedback.textContent = 'يرجى الانتظار قليلاً قبل إرسال تعليق آخر.';
+        feedback.textContent = t('comments_rate_limit');
         feedback.className = 'text-xs font-extrabold text-red-300';
         return;
       }
@@ -133,20 +120,20 @@ export async function mountGameComments({ container, gameId }) {
 
       const { comments_min_length: minLen, comments_max_length: maxLen } = getSiteSettings();
       if (cleanBody.length < minLen) {
-        feedback.textContent = `يجب أن لا يقل التعليق عن ${minLen} أحرف.`;
+        feedback.textContent = t('comments_min_len', { n: minLen });
         feedback.className = 'text-xs font-extrabold text-red-300';
         return;
       }
       if (cleanBody.length > maxLen) {
-        feedback.textContent = `يجب أن لا يتجاوز التعليق ${maxLen} حرفاً.`;
+        feedback.textContent = t('comments_max_len', { n: maxLen });
         feedback.className = 'text-xs font-extrabold text-red-300';
         return;
       }
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'جاري النشر...';
+      submitBtn.textContent = t('comments_submitting');
       try {
-        const displayName = currentUser.email ? currentUser.email.split('@')[0] : 'مستخدم';
+        const displayName = currentUser.email ? currentUser.email.split('@')[0] : 'User';
         const { error } = await supabase.from('game_comments').insert({
           game_id: gameId,
           user_id: currentUser.id,
@@ -157,15 +144,15 @@ export async function mountGameComments({ container, gameId }) {
         });
         if (error) throw error;
         textInput.value = '';
-        feedback.textContent = '✓ تم نشر تعليقك بنجاح!';
+        feedback.textContent = t('comments_posted');
         feedback.className = 'text-xs font-extrabold text-emerald-300';
         await loadComments();
       } catch (err) {
-        feedback.textContent = `تعذر النشر: ${err.message}`;
+        feedback.textContent = `${err.message}`;
         feedback.className = 'text-xs font-extrabold text-red-300';
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'نشر التعليق';
+        submitBtn.textContent = t('comments_submit');
       }
     });
   }
@@ -178,7 +165,7 @@ export async function mountGameComments({ container, gameId }) {
       .order('created_at', { ascending: false });
 
     if (error) {
-      listSlot.innerHTML = `<div class="text-sm font-bold text-red-300">تعذر تحميل التعليقات: ${escapeHtml(error.message)}</div>`;
+      listSlot.innerHTML = `<div class="text-sm font-bold text-red-300">${escapeHtml(error.message)}</div>`;
       return;
     }
 
@@ -189,11 +176,11 @@ export async function mountGameComments({ container, gameId }) {
       ratingSummaryText.textContent = `${avg.toFixed(1)} / 5 (${rows.length})`;
     } else {
       ratingSummaryCircles.innerHTML = renderCircles(0, false);
-      ratingSummaryText.textContent = 'لا تقييمات بعد';
+      ratingSummaryText.textContent = t('comments_no_ratings');
     }
 
     if (rows.length === 0) {
-      listSlot.innerHTML = '<div class="theme-elevated rounded-xl p-4 text-sm font-bold text-slate-300 text-center">لا توجد تعليقات بعد. كن أول من يشارك رأيه!</div>';
+      listSlot.innerHTML = `<div class="theme-elevated rounded-xl p-4 text-sm font-bold text-slate-300 text-center">${escapeHtml(t('comments_empty'))}</div>`;
       return;
     }
 
@@ -211,6 +198,7 @@ export async function mountGameComments({ container, gameId }) {
       }
     }
 
+    const locale = isEn ? 'en-US' : 'ar-SA';
     listSlot.innerHTML = rows
       .map((c) => {
         const isOwner = Boolean(currentUser && currentUser.id === c.user_id);
@@ -219,10 +207,10 @@ export async function mountGameComments({ container, gameId }) {
         const repliesHtml = replies
           .map(
             (rep) => `
-              <div class="mt-2 mr-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-accent)] p-3 space-y-1">
+              <div class="mt-2 ms-4 rounded-xl bg-[var(--bg-card)] border border-[var(--border-accent)] p-3 space-y-1">
                 <div class="flex items-center justify-between gap-2 text-xs">
-                  <span class="font-black text-[var(--accent-primary)]">👑 رد المطور (wessam alghamdy63)</span>
-                  <span class="text-slate-400 font-semibold">${new Date(rep.created_at).toLocaleString('ar-SA')}</span>
+                  <span class="font-black text-[var(--accent-primary)]">${escapeHtml(t('comments_dev_reply'))}</span>
+                  <span class="text-slate-400 font-semibold">${new Date(rep.created_at).toLocaleString(locale)}</span>
                 </div>
                 <p class="text-sm text-white whitespace-pre-wrap">${escapeHtml(rep.content)}</p>
               </div>
@@ -232,23 +220,23 @@ export async function mountGameComments({ container, gameId }) {
 
         const adminReplyHtml = isAdmin
           ? `<div class="mt-2 flex items-center gap-2">
-               <input type="text" data-reply-input="${escapeHtml(c.id)}" placeholder="اكتب رداً خاصاً/إدارياً..." class="ui-input py-1.5 text-xs flex-1" />
-               <button type="button" data-reply-btn="${escapeHtml(c.id)}" class="btn-sky py-1.5 px-3 text-xs shrink-0">رد</button>
+               <input type="text" data-reply-input="${escapeHtml(c.id)}" placeholder="${escapeHtml(t('comments_reply_placeholder'))}" class="ui-input py-1.5 text-xs flex-1" />
+               <button type="button" data-reply-btn="${escapeHtml(c.id)}" class="btn-sky py-1.5 px-3 text-xs shrink-0">${escapeHtml(t('comments_reply_btn'))}</button>
              </div>`
           : '';
 
         return `
-          <article class="theme-elevated rounded-xl p-4 space-y-2 border border-white/10">
+          <article class="theme-elevated rounded-xl p-4 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
-                <strong class="text-sm font-black text-white">${escapeHtml(c.user_name || 'لاعب')}</strong>
+                <span class="font-black text-white text-sm">${escapeHtml(c.user_name || 'User')}</span>
                 <div class="flex items-center gap-1" dir="ltr">${renderCircles(c.rating, false)}</div>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-xs text-slate-400 font-semibold">${new Date(c.created_at).toLocaleString('ar-SA')}</span>
+                <span class="text-xs text-slate-400 font-semibold">${new Date(c.created_at).toLocaleDateString(locale)}</span>
                 ${
                   canDelete
-                    ? `<button type="button" data-del-comment="${escapeHtml(c.id)}" class="text-xs font-bold text-red-300 hover:text-red-200 cursor-pointer">حذف</button>`
+                    ? `<button type="button" data-del-comment="${escapeHtml(c.id)}" class="px-2.5 py-1 rounded-lg bg-red-500/20 border border-red-400/40 text-red-200 text-xs font-extrabold hover:bg-red-500/30 cursor-pointer">${escapeHtml(t('comments_delete_btn'))}</button>`
                     : ''
                 }
               </div>
@@ -264,29 +252,30 @@ export async function mountGameComments({ container, gameId }) {
     listSlot.querySelectorAll('button[data-del-comment]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const id = btn.getAttribute('data-del-comment');
+        if (!id) return;
         const { error: delErr } = await supabase.from('game_comments').delete().eq('id', id);
         if (!delErr) await loadComments();
       });
     });
 
-    listSlot.querySelectorAll('button[data-reply-btn]').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        if (!isAdmin || !currentUser) return;
-        const cid = btn.getAttribute('data-reply-btn');
-        const input = listSlot.querySelector(`input[data-reply-input="${CSS.escape(cid)}"]`);
-        const content = shieldSanitizeText(input?.value?.trim() || '');
-        if (!content) return;
-        const { error: repErr } = await supabase.from('game_comment_replies').insert({
-          comment_id: cid,
-          user_id: currentUser.id,
-          user_email: currentUser.email,
-          content,
+    if (isAdmin) {
+      listSlot.querySelectorAll('button[data-reply-btn]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const commentId = btn.getAttribute('data-reply-btn');
+          const input = listSlot.querySelector(`input[data-reply-input="${CSS.escape(commentId)}"]`);
+          const content = shieldSanitizeText(input?.value?.trim() || '');
+          if (!content) return;
+          btn.disabled = true;
+          const { error: repErr } = await supabase.from('game_comment_replies').insert({
+            comment_id: commentId,
+            admin_email: currentUser.email,
+            content,
+          });
+          if (!repErr) await loadComments();
         });
-        if (!repErr) await loadComments();
       });
-    });
+    }
   }
 
-  renderComposer();
   await loadComments();
 }
