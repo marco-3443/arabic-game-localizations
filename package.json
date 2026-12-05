@@ -7,7 +7,8 @@
     "dev": "vite",
     "build:wasm": "wasm-pack build tools/rust-wasm-shield --target web --out-dir ../../src/wasm-shield",
     "guard": "cargo run --release --manifest-path tools/rust-guard/Cargo.toml --",
-    "build": "npm run guard && npm run build:wasm && vite build && npm run guard -- --verify-dist",
+    "guard:sign": "cargo run --release --manifest-path tools/rust-guard/Cargo.toml --",
+    "build": "npm run guard:sign && npm run build:wasm && vite build && npm run guard:sign -- --verify-dist",
     "preview": "vite preview"
   },
   "devDependencies": {

@@ -9,7 +9,10 @@ import initWasm, {
   verify_game_entry,
   verify_games_integrity,
 } from '../wasm-shield/rust_wasm_shield.js';
+import { supabase } from '../core/supabase.js';
 
+const BASE = import.meta.env.BASE_URL;
+const ADMIN_EMAIL = 'fortnite136we@gmail.com';
 let initialized = false;
 let initPromise = null;
 
@@ -19,6 +22,29 @@ function escapeSafe(str) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+function renderAdminIntegrityWarningBanner() {
+  if (document.getElementById('aglAdminIntegrityBanner')) return;
+  const banner = document.createElement('div');
+  banner.id = 'aglAdminIntegrityBanner';
+  banner.setAttribute('dir', 'rtl');
+  banner.style.cssText = [
+    'position:relative',
+    'z-index:9998',
+    'width:100%',
+    'background:#1c1608',
+    'border-bottom:1px solid rgba(217,119,6,0.45)',
+    'color:#fcd34d',
+    'font-family:"Cairo",sans-serif',
+    'font-size:0.9rem',
+    'font-weight:800',
+    'padding:0.7rem 1.25rem',
+    'text-align:center',
+  ].join(';');
+  banner.textContent =
+    '⚠️ تنبيه للمدير: يوجد تعارض في بصمة games.json — يرجى تشغيل npm run build لتحديث نواة الحماية.';
+  document.body.prepend(banner);
 }
 
 export function renderSecurityBlockScreen(reasonText) {
@@ -53,6 +79,11 @@ export function renderSecurityBlockScreen(reasonText) {
       <p style="font-size:0.85rem;font-weight:700;color:#94a3b8;margin:1.25rem 0 0;">
         الموقع الرسمي المعتمد: <span style="color:#eab308;" dir="ltr">marco-3443.github.io/arabic-game-localizations</span>
       </p>
+      <div style="margin-top:1.25rem;">
+        <a href="${BASE}auth.html" style="display:inline-flex;align-items:center;justify-content:center;gap:0.45rem;padding:0.65rem 1.2rem;border-radius:0.75rem;background:#18181b;border:1px solid #3f3f46;color:#e4e4e7;font-family:'Cairo',sans-serif;font-size:0.875rem;font-weight:800;text-decoration:none;">
+          🔑 دخول الإدارة (للمطور فقط)
+        </a>
+      </div>
     </div>
   `;
   document.body.innerHTML = '';
@@ -96,6 +127,16 @@ export async function verifyGamesJsonOrBlock(rawJsonText) {
     verify_games_integrity(rawJsonText);
     return JSON.parse(rawJsonText);
   } catch (err) {
+    try {
+      const { data } = await supabase.auth.getSession();
+      const email = String(data?.session?.user?.email || '').trim().toLowerCase();
+      if (email === ADMIN_EMAIL) {
+        renderAdminIntegrityWarningBanner();
+        return JSON.parse(rawJsonText);
+      }
+    } catch {
+      // Fall through to standard block screen if session check fails
+    }
     const msg = String(err?.message || err || 'GAMES_JSON_INTEGRITY_FAILED');
     renderSecurityBlockScreen(msg);
     throw new Error(msg);
