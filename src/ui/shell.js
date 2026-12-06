@@ -3,6 +3,7 @@ import { getSiteSettings, initSiteTheme } from '../core/theme-engine.js';
 import { autoTranslateToEn, hasArabicText } from '../lib/auto-translate.js';
 import { applyStaticI18n, getSiteLang, setSiteLang, t } from '../lib/i18n.js';
 import { renderBrandLogo } from './brand-logo.js';
+import { initSlidingPill } from './juice-engine.js';
 
 const BASE = import.meta.env.BASE_URL;
 export const PATREON_URL = 'https://www.patreon.com/cw/wessam_alghamdy63';
@@ -495,25 +496,25 @@ export async function initShell(headerId = 'siteHeader') {
         <aside
           id="siteSidebar"
           style="--tw-translate-x: 0;"
-          class="fixed top-0 bottom-0 z-50 w-72 lg:w-[var(--sidebar-width)] bg-[var(--bg-card)] border-white/[0.07] flex flex-col transition-transform duration-200 ease-out ${sidePositionCls}"
+          class="fixed top-0 bottom-0 z-50 w-72 lg:w-[var(--sidebar-width)] bg-[var(--bg-card)]/95 backdrop-blur-xl border-white/[0.06] flex flex-col transition-transform duration-200 ease-out ${sidePositionCls}"
         >
-          <div class="p-4 border-b border-white/[0.07] space-y-3">
+          <div class="px-5 pt-5 pb-4 border-b border-white/[0.06] space-y-4">
             <div class="flex items-center justify-between gap-2">
               ${renderBrandLogo({ href: BASE, compact: false })}
               <button id="sidebarCloseBtn" type="button" aria-label="${escapeHtml(t('nav_close_menu'))}" class="lg:hidden btn-ghost px-2.5 py-1.5 text-sm">✕</button>
             </div>
-            <div class="flex items-center justify-between gap-2 pt-1">
-              <span class="text-[11px] font-extrabold text-slate-400">${isEn ? 'Language' : 'اللغة'}</span>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold text-slate-400 tracking-wide">${isEn ? 'Language' : 'اللغة'}</span>
               ${renderLangSwitch()}
             </div>
           </div>
 
-          <nav class="flex-1 overflow-y-auto p-3.5 space-y-1.5" aria-label="Main Navigation">
+          <nav id="sidebarNavTrack" class="flex-1 overflow-y-auto px-4 py-5 space-y-1.5" aria-label="Main Navigation">
             ${publicLinksHtml}
             ${adminSectionHtml}
           </nav>
 
-          <div class="p-3.5 border-t border-white/[0.07] space-y-2.5">
+          <div class="px-4 py-4 border-t border-white/[0.06] space-y-3">
             ${patreonCardHtml}
             ${userCardHtml}
           </div>
@@ -542,6 +543,11 @@ export async function initShell(headerId = 'siteHeader') {
       toggleBtn?.addEventListener('click', openDrawer);
       closeBtn?.addEventListener('click', closeDrawer);
       backdrop?.addEventListener('click', closeDrawer);
+
+      const navTrack = document.getElementById('sidebarNavTrack');
+      if (navTrack) {
+        initSlidingPill(navTrack, '.sidebar-nav-link', 'active', 'juice-sidebar-pill');
+      }
     }
 
     header.querySelectorAll('[data-lang-pick]').forEach((btn) => {

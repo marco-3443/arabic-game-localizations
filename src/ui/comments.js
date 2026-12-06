@@ -3,6 +3,7 @@ import { getSiteSettings } from '../core/theme-engine.js';
 import { autoTranslateToEn, hasArabicText, translateText } from '../lib/auto-translate.js';
 import { getSiteLang, t } from '../lib/i18n.js';
 import { escapeHtml } from './shell.js';
+import { refreshPageJuice } from './juice-engine.js';
 import {
   shieldCheckRateLimit,
   shieldSanitizeText,
@@ -19,7 +20,7 @@ function renderCircles(score, interactive = false) {
         ? 'bg-[var(--accent-primary)] border-[var(--accent-primary)] shadow-sm'
         : 'bg-[var(--bg-elevated)] border-white/25 hover:border-[var(--accent-secondary)]';
       if (interactive) {
-        return `<button type="button" data-circle-val="${val}" aria-label="${val}/5" class="w-6 h-6 rounded-full border-2 transition cursor-pointer ${cls}"></button>`;
+        return `<button type="button" data-circle-val="${val}" aria-label="${val}/5" class="juice-rating-circle w-7 h-7 rounded-full border-2 cursor-pointer ${cls}"></button>`;
       }
       return `<span class="inline-block w-4 h-4 rounded-full border ${cls}" aria-hidden="true"></span>`;
     })
@@ -106,6 +107,22 @@ export async function mountGameComments({ container, gameId }) {
     `;
 
     const circlesWrap = composerSlot.querySelector('#interactiveCircles');
+    const clearCircleHover = () => {
+      circlesWrap.querySelectorAll('button[data-circle-val]').forEach((b) => {
+        b.classList.remove('is-hover-lit', 'is-hover-lead');
+      });
+    };
+    circlesWrap.addEventListener('pointerover', (e) => {
+      const btn = e.target.closest('button[data-circle-val]');
+      if (!btn) return;
+      const hoverVal = Number(btn.getAttribute('data-circle-val')) || 0;
+      circlesWrap.querySelectorAll('button[data-circle-val]').forEach((b) => {
+        const v = Number(b.getAttribute('data-circle-val')) || 0;
+        b.classList.toggle('is-hover-lit', v <= hoverVal);
+        b.classList.toggle('is-hover-lead', v === hoverVal);
+      });
+    });
+    circlesWrap.addEventListener('pointerleave', clearCircleHover);
     circlesWrap.addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-circle-val]');
       if (!btn) return;

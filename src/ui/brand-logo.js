@@ -88,9 +88,9 @@ export function renderBrandLogo({ href = BASE, compact = false } = {}) {
 
   let iconHtml = '';
   if (settings.logo_mode === 'custom_url') {
-    iconHtml = `<img src="${escapeAttr(customUrl)}" alt="${brandName}" style="width:${sizePx}px;height:${sizePx}px;" class="rounded-xl border border-white/[0.07] bg-[#08090d] p-0.5 object-contain shrink-0 group-hover:border-[var(--border-accent)] transition" />`;
+    iconHtml = `<span class="taarib-crest-glow shrink-0"><img src="${escapeAttr(customUrl)}" alt="${brandName}" style="width:${sizePx}px;height:${sizePx}px;" class="relative z-10 rounded-xl border border-white/[0.08] bg-[#08090d] p-0.5 object-contain group-hover:border-[var(--border-accent)] transition" /></span>`;
   } else if (settings.logo_mode === 'svg_crest') {
-    iconHtml = `<img src="${BASE}logo.svg" alt="${brandName}" style="width:${sizePx}px;height:${sizePx}px;" class="rounded-xl border border-white/[0.07] bg-[#08090d] p-0.5 object-contain shrink-0 group-hover:border-[var(--border-accent)] transition" />`;
+    iconHtml = `<span class="taarib-crest-glow shrink-0"><img src="${BASE}logo.svg" alt="${brandName}" style="width:${sizePx}px;height:${sizePx}px;" class="relative z-10 rounded-xl border border-white/[0.08] bg-[#08090d] p-0.5 object-contain group-hover:border-[var(--border-accent)] transition" /></span>`;
   }
 
   return `

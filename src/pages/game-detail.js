@@ -1,5 +1,6 @@
 import '../styles/theme.css';
 import { escapeHtml, initFooter, initShell } from '../ui/shell.js';
+import { refreshPageJuice } from '../ui/juice-engine.js';
 import { supabase } from '../core/supabase.js';
 import { getSiteSettings } from '../core/theme-engine.js';
 import { getSiteLang, t, translateStatus } from '../lib/i18n.js';
@@ -228,26 +229,29 @@ function renderGamePage(game) {
        </a>`;
 
   root.innerHTML = `
-    <div class="space-y-5">
-      <section class="relative rounded-2xl overflow-hidden border border-white/10 bg-[var(--bg-card)] min-h-[210px] py-5 flex flex-col justify-between">
+    <div class="space-y-6">
+      <section data-juice-stagger class="relative rounded-3xl overflow-hidden border border-white/[0.08] bg-[var(--bg-card)] min-h-[260px] sm:min-h-[300px] py-6 flex flex-col justify-between shadow-2xl">
         ${
           contain
-            ? `<img src="${escapeHtml(coverUrl)}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-15 blur-xl scale-110" />
-               <img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(game.title_en)}" class="relative z-0 mx-auto max-h-[140px] w-auto object-contain px-6" />`
-            : `<img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(game.title_en)}" class="absolute inset-0 w-full h-full object-cover object-center opacity-50" />`
+            ? `<img src="${escapeHtml(coverUrl)}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-25 blur-2xl scale-125 pointer-events-none" />
+               <div class="relative z-10 flex justify-center px-6 pt-2">
+                 <img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(game.title_en)}" class="max-h-[160px] w-auto object-contain rounded-2xl drop-shadow-2xl" />
+               </div>`
+            : `<img src="${escapeHtml(coverUrl)}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-30 blur-2xl scale-125 pointer-events-none" />
+               <img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(game.title_en)}" class="absolute inset-0 w-full h-full object-cover object-center opacity-55" />`
         }
-        <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg-main)] via-[var(--bg-main)]/70 to-[var(--bg-main)]/35"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg-main)] via-[var(--bg-main)]/75 to-[var(--bg-main)]/35 pointer-events-none"></div>
 
-        <div class="relative z-10 px-5 flex items-center justify-between gap-3">
-          <a href="${escapeHtml(BASE)}" class="btn-ghost py-1.5 px-3.5 text-sm">${escapeHtml(t('game_back_home'))}</a>
-          <span class="px-3.5 py-1 rounded-lg text-sm font-black ${statusBadgeCls}">
+        <div class="relative z-10 px-6 flex items-center justify-between gap-3">
+          <a href="${escapeHtml(BASE)}" class="btn-ghost py-1.5 px-4 text-sm backdrop-blur-md bg-black/40">${escapeHtml(t('game_back_home'))}</a>
+          <span class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-black shadow-lg ${statusBadgeCls}">
             ${heroStatusLabel}
           </span>
         </div>
 
-        <div class="relative z-10 px-5 pt-4 space-y-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-3 py-0.5 rounded-lg text-sm font-extrabold bg-[var(--bg-main)]/90 text-white border border-white/10">
+        <div class="relative z-10 px-6 pt-5 space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold text-slate-300">
+            <span class="px-3 py-1 rounded-full font-extrabold bg-[#08090d]/85 backdrop-blur-md text-white border border-white/10">
               ${escapeHtml(game.type === 'برنامج' || game.type === 'أداة تعديل' ? t('home_type_app') : t('home_type_game'))}
             </span>
             <span class="px-3 py-0.5 rounded-lg text-sm font-extrabold bg-[var(--bg-main)]/90 text-[var(--accent-secondary)] border border-white/10">
@@ -307,25 +311,25 @@ function renderGamePage(game) {
             </div>`
           : `<div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
               <div class="lg:col-span-8 space-y-5">
-                <section class="surface-card rounded-2xl p-5 space-y-3">
+                <section data-juice-stagger class="surface-card rounded-2xl p-6 space-y-3">
                   <h2 class="text-xl font-black text-white">📖 ${escapeHtml(t('game_desc_title'))}</h2>
-                  <p class="text-base text-white">${escapeHtml(descriptionText)}</p>
-                  <div class="rounded-xl bg-[var(--bg-elevated)] border border-white/10 px-4 py-2.5 text-sm sm:text-base font-extrabold text-[var(--accent-secondary)]">
+                  <p class="text-base text-white leading-relaxed">${escapeHtml(descriptionText)}</p>
+                  <div class="rounded-xl bg-[var(--bg-elevated)] border border-white/[0.07] px-4 py-2.5 text-sm sm:text-base font-extrabold text-[var(--accent-secondary)]">
                     ✨ ${isEn ? 'Professionally localized with AI & full linguistic proofreading and RTL font engineering.' : 'مُعرَّب باحترافية باستخدام الذكاء الاصطناعي مع التدقيق الشامل وضبط الخطوط'}
                   </div>
                 </section>
 
-                <section class="surface-card rounded-2xl p-5 space-y-3">
+                <section data-juice-stagger class="surface-card rounded-2xl p-6 space-y-3">
                   <h3 class="text-xl font-black text-white">⚡ ${escapeHtml(t('game_features_title'))}</h3>
                   <ul class="space-y-2">${featuresHtml}</ul>
                 </section>
 
-                <section class="surface-card rounded-2xl p-5 space-y-3">
+                <section data-juice-stagger class="surface-card rounded-2xl p-6 space-y-3">
                   <h3 class="text-xl font-black text-white">🛠️ ${escapeHtml(t('game_install_title'))}</h3>
                   <ol class="space-y-2.5">${stepsHtml}</ol>
                 </section>
 
-                <section class="surface-card rounded-2xl p-5 space-y-3">
+                <section data-juice-stagger class="surface-card rounded-2xl p-6 space-y-3">
                   <h3 class="text-xl font-black text-white">📝 ${escapeHtml(t('game_changelog_title'))}</h3>
                   <ul class="space-y-2.5">${changelogHtml}</ul>
                   ${
@@ -365,8 +369,8 @@ function renderGamePage(game) {
                         <span class="truncate text-slate-200">${escapeHtml(stageNoteText)}</span>
                         <strong class="text-[var(--accent-primary)] font-black shrink-0">${Number(game.progress)}%</strong>
                       </div>
-                      <div class="h-2.5 rounded-full bg-[var(--bg-elevated)] overflow-hidden border border-white/10">
-                        <div class="h-full rounded-full theme-progress-fill" style="width: ${Number(game.progress)}%"></div>
+                      <div class="h-2.5 bg-[var(--bg-elevated)] border border-white/10 juice-liquid-bar">
+                        <div class="h-full juice-liquid-fill" style="width: ${Number(game.progress)}%"></div>
                       </div>
                     </div>
 
@@ -425,6 +429,7 @@ function renderGamePage(game) {
   `;
 
   const copyBtn = document.getElementById('copyGameLinkBtn');
+  refreshPageJuice(root);
   copyBtn?.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);

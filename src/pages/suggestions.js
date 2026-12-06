@@ -4,6 +4,7 @@ import { getSiteSettings } from '../core/theme-engine.js';
 import { autoTranslateToEn, hasArabicText, translateText } from '../lib/auto-translate.js';
 import { getSiteLang, t } from '../lib/i18n.js';
 import { escapeHtml, initFooter, initShell } from '../ui/shell.js';
+import { initSlidingPill, refreshPageJuice, triggerPop } from '../ui/juice-engine.js';
 import {
   getRequestShieldToken,
   initShield,
@@ -352,7 +353,7 @@ function renderSuggestions() {
           : '';
 
       return `
-        <article class="surface-card-hover rounded-2xl overflow-hidden flex flex-col">
+        <article data-juice-tilt data-juice-stagger class="surface-card-hover rounded-2xl overflow-hidden flex flex-col">
           <div class="relative aspect-video w-full bg-[var(--bg-elevated)] border-b border-white/10 overflow-hidden">
             ${
               s.header_image
@@ -449,8 +450,13 @@ function renderSuggestions() {
   });
 
   suggestionsGrid.querySelectorAll('button[data-vote-id]').forEach((btn) => {
-    btn.addEventListener('click', () => toggleVote(btn.getAttribute('data-vote-id')));
+    btn.addEventListener('click', () => {
+      triggerPop(btn);
+      toggleVote(btn.getAttribute('data-vote-id'));
+    });
   });
+
+  refreshPageJuice(suggestionsGrid);
 
   suggestionsGrid.querySelectorAll('button[data-del-suggestion]').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -517,12 +523,19 @@ async function loadSuggestions() {
   renderSuggestions();
 }
 
+const syncSuggestionFilterPill = initSlidingPill(
+  suggestionFilterPills,
+  'button[data-status-filter]',
+  'active'
+);
+
 suggestionFilterPills.addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-status-filter]');
   if (!btn) return;
   activeStatusFilter = btn.getAttribute('data-status-filter') || 'all';
   suggestionFilterPills.querySelectorAll('button[data-status-filter]').forEach((b) => b.classList.remove('active'));
   btn.classList.add('active');
+  syncSuggestionFilterPill();
   renderSuggestions();
 });
 

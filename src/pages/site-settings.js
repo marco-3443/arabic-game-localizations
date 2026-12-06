@@ -1,5 +1,6 @@
 import '../styles/theme.css';
 import { isAdminUser, supabase } from '../core/supabase.js';
+import { initSlidingPill } from '../ui/juice-engine.js';
 import { autoTranslateToEn } from '../lib/auto-translate.js';
 import { escapeHtml, initFooter, initShell } from '../ui/shell.js';
 import {
@@ -156,6 +157,8 @@ function setStatus(el, msg, ok = true) {
     : 'text-xs sm:text-sm font-extrabold text-red-300';
 }
 
+const syncSettingsTabPill = initSlidingPill(tabsNav, 'button[data-tab]', 'active');
+
 tabsNav?.addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-tab]');
   if (!btn) return;
@@ -164,10 +167,29 @@ tabsNav?.addEventListener('click', (e) => {
 
   tabsNav.querySelectorAll('button[data-tab]').forEach((b) => b.classList.remove('active'));
   btn.classList.add('active');
+  syncSettingsTabPill();
 
   tabPanels.forEach((panel) => {
     panel.classList.toggle('hidden', panel.id !== targetId);
   });
+});
+
+const floatingSaveBar = document.getElementById('floatingSaveBar');
+const floatingSaveBtn = document.getElementById('floatingSaveBtn');
+document.querySelectorAll('.settings-tab-panel input, .settings-tab-panel select, .settings-tab-panel textarea').forEach((el) => {
+  el.addEventListener('input', () => {
+    floatingSaveBar?.classList.remove('hidden');
+  });
+  el.addEventListener('change', () => {
+    floatingSaveBar?.classList.remove('hidden');
+  });
+});
+floatingSaveBtn?.addEventListener('click', () => {
+  saveSiteSettingsBtn?.click();
+  floatingSaveBar?.classList.add('hidden');
+});
+saveSiteSettingsBtn?.addEventListener('click', () => {
+  floatingSaveBar?.classList.add('hidden');
 });
 
 function syncRangeReadouts() {
