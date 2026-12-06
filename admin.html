@@ -5,70 +5,62 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://zggsutzcdmaixthxgpih.supabase.co wss://zggsutzcdmaixthxgpih.supabase.co https://store.steampowered.com https://translate.googleapis.com https://corsproxy.io https://api.allorigins.win https://github.com https://*.githubusercontent.com; object-src 'none'; base-uri 'self';" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <title>لوحة إدارة البلاغات — تعريب | wessam alghamdy63</title>
+  <title>إدارة البلاغات — تعريب | wessam alghamdy63</title>
   <script src="./early-lang.js"></script>
 </head>
 <body class="min-h-screen flex flex-col">
   <header id="siteHeader"></header>
 
-  <main id="adminRoot" class="hidden site-container py-6 space-y-5 flex-1">
-    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div class="surface-card rounded-2xl p-4 flex items-center justify-between">
-        <div>
-          <span class="text-sm font-bold text-slate-300 block">إجمالي البلاغات</span>
-          <strong id="adminStatTotal" class="text-3xl font-black text-white mt-0.5 block">0</strong>
-        </div>
-        <span class="w-11 h-11 rounded-xl bg-[var(--bg-elevated)] border border-white/10 grid place-items-center text-xl">📋</span>
+  <main class="site-container py-8 space-y-6 flex-1">
+    <section class="bento-card p-6 flex flex-wrap items-center justify-between gap-4">
+      <div class="space-y-1">
+        <h1 class="text-2xl sm:text-3xl font-black text-white" data-i18n="admin_title">🛠️ لوحة إدارة البلاغات والتذاكر</h1>
+        <p class="text-xs sm:text-sm text-zinc-400 font-bold" data-i18n="admin_subtitle">إدارة محصورة على حساب المدير الموثق.</p>
       </div>
-      <div class="surface-card rounded-2xl p-4 flex items-center justify-between border-[var(--border-accent)]">
-        <div>
-          <span class="text-sm font-bold text-[var(--accent-primary)] block">قيد المراجعة</span>
-          <strong id="adminStatPending" class="text-3xl font-black text-[var(--accent-primary)] mt-0.5 block">0</strong>
+      <div class="grid grid-cols-3 gap-2.5 text-center">
+        <div class="theme-elevated px-3.5 py-2">
+          <span class="block text-[11px] font-bold text-zinc-400" data-i18n="admin_stat_total">الإجمالي</span>
+          <strong id="adminStatTotal" class="text-lg font-black text-white">0</strong>
         </div>
-        <span class="w-11 h-11 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-accent)] grid place-items-center text-xl">⏳</span>
-      </div>
-      <div class="surface-card rounded-2xl p-4 flex items-center justify-between border-emerald-400/40">
-        <div>
-          <span class="text-sm font-bold text-emerald-300 block">تم الحل</span>
-          <strong id="adminStatResolved" class="text-3xl font-black text-emerald-300 mt-0.5 block">0</strong>
+        <div class="theme-elevated px-3.5 py-2">
+          <span class="block text-[11px] font-bold text-amber-300" data-i18n="admin_stat_pending">قيد المراجعة</span>
+          <strong id="adminStatPending" class="text-lg font-black text-amber-300">0</strong>
         </div>
-        <span class="w-11 h-11 rounded-xl bg-[var(--bg-elevated)] border border-emerald-400/40 grid place-items-center text-xl">✅</span>
+        <div class="theme-elevated px-3.5 py-2">
+          <span class="block text-[11px] font-bold text-emerald-300" data-i18n="admin_stat_resolved">تم الحل</span>
+          <strong id="adminStatResolved" class="text-lg font-black text-emerald-300">0</strong>
+        </div>
       </div>
     </section>
 
-    <div class="surface-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <h1 class="text-2xl font-black text-white">🛠️ إدارة بلاغات المستخدمين</h1>
-        <p class="text-sm sm:text-base text-slate-200 mt-0.5">مرتبة من الأحدث للأقدم مع دعم المحادثة الفورية وتغيير الحالة.</p>
-      </div>
-      <div class="flex flex-wrap gap-3">
-        <div class="min-w-[220px]">
-          <select id="adminFilterGame" class="ui-select">
-            <option value="all">كل المشاريع</option>
-          </select>
-        </div>
-        <div class="min-w-[180px]">
-          <select id="adminFilterStatus" class="ui-select">
-            <option value="all">كل الحالات</option>
-            <option value="قيد المراجعة">قيد المراجعة</option>
-            <option value="تم الحل">تم الحل</option>
-            <option value="مغلق">مغلق</option>
-          </select>
-        </div>
-      </div>
-    </div>
+    <section id="adminDenied" class="hidden bento-card p-7 text-center space-y-3 border-red-500/35">
+      <p class="text-base font-black text-red-300" data-i18n="admin_denied">⛔ الوصول محصور على حساب المدير فقط.</p>
+      <a href="./auth.html?redirect=admin.html" class="btn-primary text-sm" data-i18n="sign_in_btn">تسجيل الدخول</a>
+    </section>
 
-    <div id="adminReportsList" class="space-y-4">
-      <div class="surface-card rounded-2xl p-8 text-center text-base font-bold text-white">جاري تحميل البلاغات...</div>
-    </div>
+    <section id="adminPanel" class="hidden space-y-5">
+      <div class="bento-card p-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+        <select id="adminFilterGame" class="ui-select text-sm">
+          <option value="all" data-i18n="admin_all_games">كل الألعاب</option>
+        </select>
+        <select id="adminFilterStatus" class="ui-select text-sm">
+          <option value="all" data-i18n="admin_all_statuses">كل الحالات</option>
+          <option value="قيد المراجعة">قيد المراجعة</option>
+          <option value="تم الحل">تم الحل</option>
+          <option value="مغلق">مغلق</option>
+        </select>
+      </div>
+
+      <div id="adminReportsList" class="space-y-4"></div>
+    </section>
   </main>
 
-  <footer id="siteFooter"></footer>
-
-  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4">
-    <button id="lightboxClose" type="button" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-[var(--bg-card)] border border-white/10 text-white font-black cursor-pointer">✕</button>
-    <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain" />
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-black/90 items-center justify-center p-4">
+    <button id="lightboxClose" type="button" class="absolute top-4 end-4 btn-ghost px-3 py-1.5 text-sm">✕</button>
+    <img id="lightboxImg" src="" alt="" class="max-w-full max-h-[90vh] rounded-xl border border-white/10" />
   </div>
+
+  <footer id="siteFooter"></footer>
 
   <script type="module" src="/src/pages/admin.js"></script>
 </body>

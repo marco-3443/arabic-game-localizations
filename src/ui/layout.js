@@ -2,11 +2,12 @@ import { isAdminUser, supabase } from '../core/supabase.js';
 import { getSiteSettings, initSiteTheme } from '../core/theme-engine.js';
 import { autoTranslateToEn, hasArabicText } from '../lib/auto-translate.js';
 import { applyStaticI18n, getSiteLang, setSiteLang, t } from '../lib/i18n.js';
-import { renderBrandLogo } from './brand-logo.js';
-import { initSlidingPill } from './juice-engine.js';
+import { getPerfBadgeText, initPerfWatchdog } from '../lib/perf-watchdog.js';
 
 const BASE = import.meta.env.BASE_URL;
 export const PATREON_URL = 'https://www.patreon.com/cw/wessam_alghamdy63';
+
+initPerfWatchdog();
 
 export function escapeHtml(value) {
   return String(value ?? '')
@@ -14,6 +15,38 @@ export function escapeHtml(value) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+export function renderBrandLogo({ href = BASE, compact = false } = {}) {
+  const settings = getSiteSettings();
+  const isEn = getSiteLang() === 'en';
+  const defaultBrand = t('brand_default');
+  const brandName = escapeHtml(
+    isEn && settings.site_brand_name === 'تعريب' ? defaultBrand : settings.site_brand_name || defaultBrand
+  );
+  const devTag = escapeHtml(settings.site_developer_tag || 'wessam alghamdy63');
+  const sizePx = compact ? Math.min(36, settings.logo_size_px || 40) : Math.min(44, settings.logo_size_px || 44);
+
+  const customUrl = /^https?:\/\//i.test(settings.custom_logo_url || '')
+    ? settings.custom_logo_url
+    : `${BASE}logo.svg`;
+
+  let iconHtml = '';
+  if (settings.logo_mode === 'custom_url') {
+    iconHtml = `<img src="${escapeHtml(customUrl)}" alt="${brandName}" style="width:${sizePx}px;height:${sizePx}px;" class="rounded-lg border border-white/10 bg-[#09090b] p-0.5 object-contain shrink-0" />`;
+  } else if (settings.logo_mode === 'svg_crest') {
+    iconHtml = `<img src="${BASE}logo.svg" alt="${brandName}" style="width:${sizePx}px;height:${sizePx}px;" class="rounded-lg border border-white/10 bg-[#09090b] p-0.5 object-contain shrink-0" />`;
+  }
+
+  return `
+    <a href="${href}" class="inline-flex items-center gap-2.5 group shrink-0">
+      ${iconHtml}
+      <span class="whitespace-nowrap text-start">
+        <span class="block text-base font-black tracking-tight text-white group-hover:text-[var(--accent-secondary)] transition leading-tight">${brandName}</span>
+        <span class="block text-[11px] font-bold text-zinc-400 leading-tight">${devTag}</span>
+      </span>
+    </a>
+  `;
 }
 
 export function renderLangSwitch() {
@@ -56,10 +89,10 @@ function applyAnnouncementBanner(settings, isAdmin) {
   if (!showMaintAdminNotice && !showAnnouncement) return;
 
   const typeStyles = {
-    info: 'bg-[var(--accent-primary)]/15 border-[var(--border-accent)] text-slate-100',
-    success: 'bg-emerald-500/15 border-emerald-500/35 text-emerald-100',
-    warning: 'bg-amber-500/15 border-amber-500/35 text-amber-100',
-    urgent: 'bg-rose-500/15 border-rose-500/40 text-rose-100',
+    info: 'bg-[var(--accent-primary)]/10 border-[var(--border-accent)] text-zinc-100',
+    success: 'bg-emerald-500/10 border-emerald-500/35 text-emerald-100',
+    warning: 'bg-amber-500/10 border-amber-500/35 text-amber-100',
+    urgent: 'bg-rose-500/10 border-rose-500/40 text-rose-100',
   };
   const typeIcons = {
     info: '📢',
@@ -75,7 +108,7 @@ function applyAnnouncementBanner(settings, isAdmin) {
   let html = '';
   if (showMaintAdminNotice) {
     html += `
-      <div class="rounded-xl px-4 py-2.5 border border-amber-500/40 bg-amber-500/15 text-amber-100 text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-between gap-2">
+      <div class="rounded-lg px-4 py-2.5 border border-amber-500/40 bg-amber-500/10 text-amber-100 text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-between gap-2">
         <span>${escapeHtml(t('maint_admin_notice'))}</span>
         <a href="${BASE}site-settings.html" class="underline hover:text-white">${escapeHtml(t('maint_manage_link'))}</a>
       </div>
@@ -94,7 +127,7 @@ function applyAnnouncementBanner(settings, isAdmin) {
       ? settings.banner_text_en || (hasArabicText(settings.banner_text) ? '' : settings.banner_text)
       : settings.banner_text;
     html += `
-      <div class="rounded-xl px-4 py-3 border ${cls} text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-between gap-3">
+      <div class="rounded-lg px-4 py-2.5 border ${cls} text-xs sm:text-sm font-extrabold flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2 min-w-0">
           <span aria-hidden="true">${icon}</span>
           <span data-live-banner-text>${escapeHtml(bannerMsg || settings.banner_text)}</span>
@@ -102,12 +135,12 @@ function applyAnnouncementBanner(settings, isAdmin) {
         <div class="flex items-center gap-2 shrink-0">
           ${
             safeHref
-              ? `<a href="${escapeHtml(safeHref)}" class="px-3 py-1 rounded-lg bg-black/25 hover:bg-black/40 border border-white/15 text-xs font-black transition">${escapeHtml(linkLabel)}</a>`
+              ? `<a href="${escapeHtml(safeHref)}" class="px-3 py-1 rounded-md bg-black/30 hover:bg-black/50 border border-white/10 text-xs font-black transition">${escapeHtml(linkLabel)}</a>`
               : ''
           }
           ${
             settings.banner_dismissible
-              ? '<button type="button" data-dismiss-banner aria-label="Close" class="px-2 py-1 rounded-lg bg-black/20 hover:bg-black/40 text-xs font-black cursor-pointer">✕</button>'
+              ? '<button type="button" data-dismiss-banner aria-label="Close" class="px-2 py-1 rounded-md bg-black/25 hover:bg-black/45 text-xs font-black cursor-pointer">✕</button>'
               : ''
           }
         </div>
@@ -163,16 +196,16 @@ function applyWelcomeModal(settings) {
   const modal = document.createElement('div');
   modal.id = 'siteWelcomeModal';
   modal.setAttribute('dir', isEn ? 'ltr' : 'rtl');
-  modal.className = 'fixed inset-0 z-[80] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4';
+  modal.className = 'fixed inset-0 z-[80] bg-black/80 flex items-center justify-center p-4';
   modal.innerHTML = `
-    <div class="max-w-lg w-full surface-card rounded-2xl p-6 sm:p-7 space-y-4 border-[var(--border-accent)]">
+    <div class="max-w-lg w-full bento-card p-6 space-y-4 border-[var(--border-accent)]">
       <div class="flex items-start justify-between gap-3">
-        <h2 class="text-xl sm:text-2xl font-black text-white">${escapeHtml(modalTitle || '')}</h2>
-        <button type="button" data-close-welcome class="btn-ghost px-2.5 py-1 text-sm">✕</button>
+        <h2 class="text-xl font-black text-white">${escapeHtml(modalTitle || '')}</h2>
+        <button type="button" data-close-welcome class="btn-ghost px-2.5 py-1 text-xs">✕</button>
       </div>
-      <p data-live-welcome-body class="text-sm sm:text-base text-slate-200 font-bold leading-relaxed whitespace-pre-wrap">${escapeHtml(modalBody || settings.welcome_modal_body)}</p>
+      <p data-live-welcome-body class="text-sm text-zinc-200 font-bold leading-relaxed whitespace-pre-wrap">${escapeHtml(modalBody || settings.welcome_modal_body)}</p>
       <div class="pt-2 flex justify-end">
-        <button type="button" data-close-welcome class="btn-gold text-sm px-5 py-2">${escapeHtml(t('welcome_continue'))}</button>
+        <button type="button" data-close-welcome class="btn-primary text-sm px-5 py-2">${escapeHtml(t('welcome_continue'))}</button>
       </div>
     </div>
   `;
@@ -224,14 +257,14 @@ function applyMaintenanceGate(settings, isAdmin) {
   const overlay = document.createElement('div');
   overlay.id = 'siteMaintenanceOverlay';
   overlay.setAttribute('dir', isEn ? 'ltr' : 'rtl');
-  overlay.className = 'fixed inset-0 z-[90] bg-[#08090d]/98 backdrop-blur-md flex items-center justify-center p-5';
+  overlay.className = 'fixed inset-0 z-[90] bg-[#09090b] flex items-center justify-center p-5';
   overlay.innerHTML = `
-    <div class="max-w-lg w-full surface-card rounded-2xl p-7 text-center space-y-4 border-[var(--border-accent)]">
-      <div class="w-16 h-16 mx-auto rounded-2xl bg-[var(--accent-primary)]/15 border border-[var(--border-accent)] grid place-items-center text-3xl">
+    <div class="max-w-lg w-full bento-card p-7 text-center space-y-4 border-[var(--border-accent)]">
+      <div class="w-14 h-14 mx-auto rounded-xl bg-[var(--accent-primary)]/15 border border-[var(--border-accent)] grid place-items-center text-2xl">
         🛠️
       </div>
       <h1 data-maint-title class="text-2xl font-black text-white">${escapeHtml(maintTitle)}</h1>
-      <p data-maint-msg class="text-sm sm:text-base text-slate-300 font-bold leading-relaxed">
+      <p data-maint-msg class="text-sm sm:text-base text-zinc-300 font-bold leading-relaxed">
         ${escapeHtml(maintMessage)}
       </p>
       <div class="pt-2">
@@ -274,7 +307,8 @@ export function initFooter(footerId = 'siteFooter') {
   if (!footer) return;
 
   const settings = getSiteSettings();
-  const isEn = getSiteLang() === 'en';
+  const lang = getSiteLang();
+  const isEn = lang === 'en';
   const copyrightText = isEn
     ? settings.footer_copyright_en || 'Taarib © 2026 — wessam alghamdy63'
     : settings.footer_copyright;
@@ -287,19 +321,22 @@ export function initFooter(footerId = 'siteFooter') {
       ? t('patreon_btn_default')
       : settings.patreon_btn_label || t('patreon_btn_default');
 
-  footer.className = 'border-t border-white/[0.07] bg-[var(--bg-main)] py-6 text-sm text-white mt-auto';
+  footer.className = 'border-t border-white/[0.08] bg-[#09090b] py-6 text-sm text-white mt-auto';
   footer.innerHTML = `
     <div class="site-container flex flex-wrap items-center justify-between gap-4">
-      <div class="space-y-1 max-w-2xl">
+      <div class="space-y-1.5 max-w-2xl">
         <div class="font-extrabold text-white flex flex-wrap items-center gap-2">
           <span>${escapeHtml(copyrightText)}</span>
           ${
             settings.show_security_badge
-              ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-black bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${escapeHtml(t('security_badge'))}</span>`
+              ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-black bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">${escapeHtml(t('security_badge'))}</span>`
               : ''
           }
+          <span id="perfStatusBadge" class="px-2 py-0.5 rounded-md text-[11px] font-black bg-zinc-900 text-zinc-300 border border-white/10">
+            ${escapeHtml(getPerfBadgeText(lang))}
+          </span>
         </div>
-        <p class="text-xs sm:text-sm text-slate-400 font-bold leading-relaxed">${escapeHtml(descText)}</p>
+        <p class="text-xs text-zinc-400 font-bold leading-relaxed">${escapeHtml(descText)}</p>
       </div>
       ${
         settings.nav_show_patreon
@@ -307,7 +344,7 @@ export function initFooter(footerId = 'siteFooter') {
               href="${PATREON_URL}"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-200 border border-rose-400/30 text-xs sm:text-sm font-extrabold transition shrink-0"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-200 border border-rose-400/30 text-xs sm:text-sm font-extrabold transition shrink-0"
             >
               <span aria-hidden="true">❤️</span>
               <span>${escapeHtml(patreonLabel)}</span>
@@ -318,13 +355,19 @@ export function initFooter(footerId = 'siteFooter') {
   `;
 }
 
+if (typeof window !== 'undefined') {
+  window.addEventListener('agl:perf-mode-changed', () => {
+    const badge = document.getElementById('perfStatusBadge');
+    if (badge) badge.textContent = getPerfBadgeText(getSiteLang());
+  });
+}
+
 export async function initShell(headerId = 'siteHeader') {
-  document.body.classList.add('has-sidebar');
   applyStaticI18n(document);
   const header = document.getElementById(headerId);
   if (!header) return null;
 
-  header.className = 'contents';
+  header.className = 'sticky top-0 z-40';
 
   const currentPath = window.location.pathname;
   const isHome = currentPath === BASE || currentPath.endsWith('/index.html');
@@ -337,13 +380,24 @@ export async function initShell(headerId = 'siteHeader') {
 
   let latestUser = null;
 
-  const navLink = (href, icon, label, active, badgeKey = '') => `
-    <a href="${href}" class="sidebar-nav-link ${active ? 'active' : ''}">
-      <span class="text-base shrink-0" aria-hidden="true">${icon}</span>
-      <span class="flex-1 truncate">${label}</span>
+  const navLink = (href, label, active, badgeKey = '') => `
+    <a href="${href}" class="top-nav-link ${active ? 'active' : ''}">
+      <span>${escapeHtml(label)}</span>
       ${
         badgeKey
-          ? `<span data-ticket-badge="${badgeKey}" class="hidden px-2 py-0.5 rounded-full text-xs font-black bg-[var(--accent-secondary)] text-[#08090d] leading-none">0</span>`
+          ? `<span data-ticket-badge="${badgeKey}" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-black bg-[var(--accent-secondary)] text-[#09090b] leading-none">0</span>`
+          : ''
+      }
+    </a>
+  `;
+
+  const adminSubLink = (href, icon, label, active, badgeKey = '') => `
+    <a href="${href}" class="admin-subnav-link ${active ? 'active' : ''}">
+      <span aria-hidden="true">${icon}</span>
+      <span>${escapeHtml(label)}</span>
+      ${
+        badgeKey
+          ? `<span data-ticket-badge="${badgeKey}" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-black bg-[var(--accent-secondary)] text-[#09090b] leading-none">0</span>`
           : ''
       }
     </a>
@@ -374,181 +428,103 @@ export async function initShell(headerId = 'siteHeader') {
     const isEn = getSiteLang() === 'en';
     const admin = isAdminUser(user);
 
-    const publicLinksHtml = `
-      ${navLink(BASE, '🏠', t('nav_library'), isHome)}
-      ${settings.nav_show_methodology ? navLink(`${BASE}methodology.html`, '📖', t('nav_methodology'), isMethodology) : ''}
-      ${settings.nav_show_suggestions ? navLink(`${BASE}suggestions.html`, '💡', t('nav_suggestions'), isSuggestions) : ''}
-      ${settings.nav_show_reports ? navLink(`${BASE}reports.html`, '🛠️', t('nav_reports'), isReports) : ''}
-      ${!admin && user ? navLink(`${BASE}tickets.html`, '💬', t('nav_tickets'), isTickets, 'user') : ''}
+    const primaryLinksHtml = `
+      ${navLink(BASE, t('nav_library'), isHome)}
+      ${settings.nav_show_methodology ? navLink(`${BASE}methodology.html`, t('nav_methodology'), isMethodology) : ''}
+      ${settings.nav_show_suggestions ? navLink(`${BASE}suggestions.html`, t('nav_suggestions'), isSuggestions) : ''}
+      ${settings.nav_show_reports ? navLink(`${BASE}reports.html`, t('nav_reports'), isReports) : ''}
+      ${!admin && user ? navLink(`${BASE}tickets.html`, t('nav_tickets'), isTickets, 'user') : ''}
     `;
-
-    const adminSectionHtml = admin
-      ? `
-        <div class="pt-4 mt-4 border-t border-white/[0.07] space-y-1.5">
-          <div class="px-3 pb-1 flex items-center justify-between text-xs font-black text-[var(--accent-secondary)] tracking-wide">
-            <span>${escapeHtml(t('nav_admin_section'))}</span>
-            <span aria-hidden="true">👑</span>
-          </div>
-          ${navLink(`${BASE}tickets.html`, '💬', t('nav_tickets'), isTickets, 'admin')}
-          ${navLink(`${BASE}admin.html`, '🛠️', t('nav_admin_reports'), isAdminPage)}
-          ${navLink(`${BASE}site-settings.html`, '⚙️', t('nav_site_settings'), isSiteSettingsPage)}
-        </div>
-      `
-      : '';
 
     const patreonLabel =
       isEn && settings.patreon_btn_label === 'ادعمنا على Patreon'
         ? t('patreon_btn_default')
         : settings.patreon_btn_label || t('patreon_btn_default');
 
-    const patreonCardHtml = settings.nav_show_patreon
-      ? `
-        <a
+    const patreonBtnHtml = settings.nav_show_patreon
+      ? `<a
           href="${PATREON_URL}"
           target="_blank"
           rel="noopener noreferrer"
-          class="block rounded-xl p-3 bg-rose-500/10 hover:bg-rose-500/15 border border-rose-400/25 transition group"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-200 border border-rose-400/30 text-xs font-extrabold transition shrink-0"
         >
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 text-xs font-black text-rose-200">
-              <span aria-hidden="true">❤️</span>
-              <span>${escapeHtml(patreonLabel)}</span>
+          <span aria-hidden="true">❤️</span>
+          <span>${escapeHtml(patreonLabel)}</span>
+        </a>`
+      : '';
+
+    const accountHtml = user
+      ? `<div class="flex items-center gap-1.5">
+           <a href="${BASE}auth.html" title="${escapeHtml(user.email)}" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#18181b] border border-white/10 hover:border-white/25 text-xs font-extrabold text-zinc-200 transition max-w-[160px]">
+             <span aria-hidden="true">${admin ? '👑' : '👤'}</span>
+             <span class="truncate">${escapeHtml(user.email.split('@')[0])}</span>
+           </a>
+           <button type="button" data-signout class="px-2.5 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-400/25 text-xs font-extrabold text-red-200 transition cursor-pointer">
+             ${escapeHtml(t('sign_out_short'))}
+           </button>
+         </div>`
+      : `<a href="${BASE}auth.html" class="btn-primary text-xs py-1.5 px-3.5 shrink-0">${escapeHtml(t('sign_in_btn'))}</a>`;
+
+    const adminBarHtml = admin
+      ? `
+        <div class="border-b border-white/[0.08] bg-[#0e0e11]">
+          <div class="site-container py-1.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-[11px] font-black text-[var(--accent-secondary)]">
+              <span aria-hidden="true">👑</span>
+              <span>${escapeHtml(t('nav_admin_section'))}</span>
             </div>
-            <span class="text-xs text-rose-300 transition">↗</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${adminSubLink(`${BASE}tickets.html`, '💬', t('nav_tickets'), isTickets, 'admin')}
+              ${adminSubLink(`${BASE}admin.html`, '🛠️', t('nav_admin_reports'), isAdminPage)}
+              ${adminSubLink(`${BASE}site-settings.html`, '⚙️', t('nav_site_settings'), isSiteSettingsPage)}
+            </div>
           </div>
-          <div class="text-[11px] text-rose-200/75 font-bold mt-1">Patreon • wessam_alghamdy63</div>
-        </a>
+        </div>
       `
       : '';
 
-    const userCardHtml = user
-      ? `
-        <div class="rounded-xl p-3 bg-[var(--bg-elevated)] border border-white/[0.07] space-y-2.5">
-          <a href="${BASE}auth.html" class="flex items-center gap-2.5 min-w-0 group" title="${escapeHtml(user.email)}">
-            <span class="w-8 h-8 rounded-lg bg-[var(--accent-primary)]/20 border border-[var(--border-accent)] grid place-items-center text-xs font-black text-[var(--accent-secondary)] shrink-0">
-              ${admin ? '👑' : '👤'}
-            </span>
-            <span class="min-w-0">
-              <span class="block text-xs font-black text-white truncate group-hover:text-[var(--accent-secondary)] transition">${escapeHtml(user.email)}</span>
-              <span class="block text-[11px] font-bold text-slate-400">${escapeHtml(admin ? t('role_admin') : t('role_member'))}</span>
-            </span>
-          </a>
-          <button
-            type="button"
-            data-signout
-            class="w-full py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-400/30 text-xs font-extrabold text-red-200 transition cursor-pointer"
-          >
-            ${escapeHtml(t('sign_out'))}
-          </button>
-        </div>
-      `
-      : `
-        <a href="${BASE}auth.html" class="btn-gold w-full text-sm py-2.5">
-          <span>${escapeHtml(t('sign_in_account'))}</span>
-        </a>
-      `;
-
-    if (settings.layout_mode === 'topbar') {
-      header.innerHTML = `
-        <div class="sticky top-0 z-30 border-b border-white/[0.07] bg-[var(--bg-card)]/95 backdrop-blur-md">
-          <div class="site-container py-3 flex flex-wrap items-center justify-between gap-3">
+    header.innerHTML = `
+      <div class="h-16 border-b border-white/[0.08] bg-[#09090b]/95 flex items-center">
+        <div class="site-container flex items-center justify-between gap-3">
+          <div class="flex items-center gap-5 min-w-0">
             ${renderBrandLogo({ href: BASE, compact: true })}
-            <nav class="flex flex-wrap items-center gap-1.5">${publicLinksHtml}</nav>
-            <div class="flex items-center gap-2.5">
-              ${renderLangSwitch()}
-              ${admin ? `<a href="${BASE}site-settings.html" class="btn-sky text-xs py-2 px-3">⚙️ ${escapeHtml(t('nav_site_settings'))}</a>` : ''}
-              ${
-                user
-                  ? `<button type="button" data-signout class="btn-ghost text-xs py-2 px-3 text-red-200">${escapeHtml(t('sign_out_short'))}</button>`
-                  : `<a href="${BASE}auth.html" class="btn-gold text-xs py-2 px-3.5">${escapeHtml(t('sign_in_btn'))}</a>`
-              }
-            </div>
+            <nav class="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
+              ${primaryLinksHtml}
+            </nav>
           </div>
-        </div>
-      `;
-    } else {
-      const isEndSide = settings.layout_mode === 'sidebar_left';
-      const drawerHiddenCls = isEndSide
-        ? isEn
-          ? 'translate-x-full'
-          : '-translate-x-full'
-        : isEn
-          ? '-translate-x-full'
-          : 'translate-x-full';
-      const sidePositionCls = isEndSide
-        ? `end-0 border-s ${drawerHiddenCls} lg:translate-x-0`
-        : `start-0 border-e ${drawerHiddenCls} lg:translate-x-0`;
 
-      header.innerHTML = `
-        <div class="lg:hidden sticky top-0 z-30 border-b border-white/[0.07] bg-[var(--bg-card)]/95 backdrop-blur-md px-4 py-3 flex items-center justify-between gap-3">
-          ${renderBrandLogo({ href: BASE, compact: true })}
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 shrink-0">
             ${renderLangSwitch()}
-            <button id="navMobileToggle" type="button" aria-label="${escapeHtml(t('nav_open_menu'))}" class="btn-ghost px-3 py-2 text-sm">
+            ${patreonBtnHtml}
+            <div class="hidden md:flex items-center">${accountHtml}</div>
+            <button id="navMobileToggle" type="button" aria-label="${escapeHtml(t('nav_open_menu'))}" class="lg:hidden btn-ghost px-2.5 py-1.5 text-xs">
               <span>☰</span>
-              <span>${escapeHtml(t('nav_menu'))}</span>
             </button>
           </div>
         </div>
+      </div>
+      ${adminBarHtml}
 
-        <div id="sidebarBackdrop" class="hidden fixed inset-0 z-40 bg-black/65 backdrop-blur-sm lg:hidden"></div>
+      <div id="mobileNavPanel" class="hidden lg:hidden border-b border-white/[0.08] bg-[#111114] px-4 py-3 space-y-2.5">
+        <nav class="flex flex-col gap-1" aria-label="Mobile Navigation">
+          ${primaryLinksHtml}
+        </nav>
+        <div class="pt-2 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2">
+          ${
+            settings.nav_show_patreon
+              ? `<a href="${PATREON_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/10 text-rose-200 border border-rose-400/30 text-xs font-extrabold">❤️ ${escapeHtml(patreonLabel)}</a>`
+              : '<span></span>'
+          }
+          ${accountHtml}
+        </div>
+      </div>
+    `;
 
-        <aside
-          id="siteSidebar"
-          style="--tw-translate-x: 0;"
-          class="fixed top-0 bottom-0 z-50 w-72 lg:w-[var(--sidebar-width)] bg-[var(--bg-card)]/95 backdrop-blur-xl border-white/[0.06] flex flex-col transition-transform duration-200 ease-out ${sidePositionCls}"
-        >
-          <div class="px-5 pt-5 pb-4 border-b border-white/[0.06] space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              ${renderBrandLogo({ href: BASE, compact: false })}
-              <button id="sidebarCloseBtn" type="button" aria-label="${escapeHtml(t('nav_close_menu'))}" class="lg:hidden btn-ghost px-2.5 py-1.5 text-sm">✕</button>
-            </div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-extrabold text-slate-400 tracking-wide">${isEn ? 'Language' : 'اللغة'}</span>
-              ${renderLangSwitch()}
-            </div>
-          </div>
-
-          <nav id="sidebarNavTrack" class="flex-1 overflow-y-auto px-4 py-5 space-y-1.5" aria-label="Main Navigation">
-            ${publicLinksHtml}
-            ${adminSectionHtml}
-          </nav>
-
-          <div class="px-4 py-4 border-t border-white/[0.06] space-y-3">
-            ${patreonCardHtml}
-            ${userCardHtml}
-          </div>
-        </aside>
-      `;
-
-      const sidebar = document.getElementById('siteSidebar');
-      const backdrop = document.getElementById('sidebarBackdrop');
-      const toggleBtn = document.getElementById('navMobileToggle');
-      const closeBtn = document.getElementById('sidebarCloseBtn');
-
-      if (window.innerWidth < 1024) {
-        sidebar?.style.removeProperty('--tw-translate-x');
-      }
-
-      const openDrawer = () => {
-        sidebar?.classList.remove(drawerHiddenCls);
-        backdrop?.classList.remove('hidden');
-      };
-
-      const closeDrawer = () => {
-        sidebar?.classList.add(drawerHiddenCls);
-        backdrop?.classList.add('hidden');
-      };
-
-      toggleBtn?.addEventListener('click', openDrawer);
-      closeBtn?.addEventListener('click', closeDrawer);
-      backdrop?.addEventListener('click', closeDrawer);
-
-      const navTrack = document.getElementById('sidebarNavTrack');
-      if (navTrack) {
-        initSlidingPill(navTrack, '.sidebar-nav-link', 'active', 'juice-sidebar-pill');
-      }
-    }
+    const mobileToggle = document.getElementById('navMobileToggle');
+    const mobilePanel = document.getElementById('mobileNavPanel');
+    mobileToggle?.addEventListener('click', () => {
+      mobilePanel?.classList.toggle('hidden');
+    });
 
     header.querySelectorAll('[data-lang-pick]').forEach((btn) => {
       btn.addEventListener('click', () => {

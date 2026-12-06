@@ -5,56 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://zggsutzcdmaixthxgpih.supabase.co wss://zggsutzcdmaixthxgpih.supabase.co https://store.steampowered.com https://translate.googleapis.com https://corsproxy.io https://api.allorigins.win https://github.com https://*.githubusercontent.com; object-src 'none'; base-uri 'self';" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <title>تسجيل الدخول وحسابي — تعريب | wessam alghamdy63</title>
+  <title>تسجيل الدخول — تعريب | wessam alghamdy63</title>
   <script src="./early-lang.js"></script>
 </head>
 <body class="min-h-screen flex flex-col">
   <header id="siteHeader"></header>
 
-  <main class="site-container py-10 flex-1">
-    <div id="authCard" class="max-w-xl mx-auto surface-card rounded-2xl p-6 space-y-5">
-      <div class="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
-        <div id="authBrandSlot"></div>
-        <span class="px-3 py-1 rounded-lg text-xs font-black bg-[var(--bg-elevated)] border border-white/10 text-[var(--accent-secondary)]">حساب آمن</span>
-      </div>
+  <main class="site-container py-10 flex-1 flex items-center justify-center">
+    <section class="w-full max-w-md bento-card p-6 sm:p-7 space-y-5">
+      <div id="authBrandSlot" class="flex justify-center"></div>
 
-      <div class="space-y-1">
-        <h1 class="text-2xl font-black text-white" data-i18n="auth_title">🔐 حساب المستخدم</h1>
-        <p class="text-sm sm:text-base text-slate-300" data-i18n="auth_subtitle">سجّل دخولك أو أنشئ حساباً جديداً لإرسال البلاغات والاقتراحات والتقييمات.</p>
-      </div>
+      <div id="authUserBox" class="hidden space-y-4 text-center">
+        <div class="theme-elevated p-4 space-y-1">
+          <p class="text-xs font-bold text-zinc-400" data-i18n="auth_signed_in_as">تم تسجيل الدخول بالحساب:</p>
+          <p id="authUserEmail" dir="ltr" class="text-sm font-black text-white break-all"></p>
+        </div>
 
-      <div id="authUserBox" class="hidden theme-elevated rounded-xl p-4 space-y-3 border-[var(--border-accent)]">
-        <div class="text-sm font-bold text-slate-300">مسجل الدخول حالياً باسم:</div>
-        <div id="authUserEmail" dir="ltr" class="text-lg font-black text-white"></div>
-        <div class="flex flex-wrap gap-2.5 pt-1">
-          <a href="./" class="btn-sky text-sm" data-i18n="nav_library">🏠 المكتبة</a>
-          <a id="authAdminLink" href="./admin.html" class="hidden btn-gold text-sm" data-i18n="nav_admin_reports">🛠️ إدارة البلاغات</a>
-          <a id="authSettingsLink" href="./site-settings.html" class="hidden btn-ghost text-sm" data-i18n="nav_site_settings">⚙️ إدارة الموقع</a>
-          <button id="authSignOutBtn" type="button" class="px-4 py-2 rounded-xl bg-red-500/20 border border-red-400/50 text-red-200 text-sm font-extrabold cursor-pointer" data-i18n="sign_out_short">خروج</button>
+        <div class="flex flex-col gap-2">
+          <a id="authAdminLink" href="./admin.html" class="hidden btn-primary text-sm" data-i18n="nav_admin_reports">🛠️ إدارة البلاغات</a>
+          <a id="authSettingsLink" href="./site-settings.html" class="hidden btn-sky text-sm" data-i18n="nav_site_settings">⚙️ إدارة الموقع</a>
+          <a href="./" class="btn-ghost text-sm" data-i18n="game_back_home">← العودة للمكتبة</a>
+          <button id="authSignOutBtn" type="button" class="py-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-400/30 text-xs font-extrabold text-red-200 transition cursor-pointer" data-i18n="sign_out">
+            تسجيل الخروج
+          </button>
         </div>
       </div>
 
       <form id="authForm" class="space-y-4">
-        <div class="flex gap-2 p-1 rounded-xl bg-black/35 border border-white/10">
-          <button id="tabSignIn" type="button" class="filter-btn active flex-1">تسجيل الدخول</button>
-          <button id="tabSignUp" type="button" class="filter-btn flex-1">إنشاء حساب جديد</button>
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-lg bg-[#09090b] border border-white/[0.08]">
+          <button id="tabSignIn" type="button" class="filter-btn active py-2 text-xs sm:text-sm" data-i18n="auth_tab_signin">تسجيل الدخول</button>
+          <button id="tabSignUp" type="button" class="filter-btn py-2 text-xs sm:text-sm" data-i18n="auth_tab_signup">حساب جديد</button>
         </div>
 
-        <div>
-          <label for="emailInput" class="block text-sm font-extrabold text-white mb-1">البريد الإلكتروني</label>
-          <input id="emailInput" type="email" dir="ltr" required placeholder="name@example.com" class="ui-input" />
+        <div class="space-y-1.5">
+          <label for="emailInput" class="block text-xs font-extrabold text-zinc-300" data-i18n="auth_email">البريد الإلكتروني</label>
+          <input id="emailInput" type="email" dir="ltr" required placeholder="name@example.com" class="ui-input text-sm" />
         </div>
 
-        <div>
-          <label for="passwordInput" class="block text-sm font-extrabold text-white mb-1">كلمة المرور</label>
-          <input id="passwordInput" type="password" dir="ltr" required minlength="6" placeholder="••••••••" class="ui-input" />
+        <div class="space-y-1.5">
+          <label for="passwordInput" class="block text-xs font-extrabold text-zinc-300" data-i18n="auth_password">كلمة المرور</label>
+          <input id="passwordInput" type="password" dir="ltr" required minlength="6" placeholder="••••••••" class="ui-input text-sm" />
         </div>
 
-        <div id="authFeedback" class="hidden text-sm font-extrabold"></div>
+        <p id="authFeedback" class="hidden text-xs font-extrabold"></p>
 
-        <button id="authSubmitBtn" type="submit" class="btn-gold w-full">تسجيل الدخول</button>
+        <button id="authSubmitBtn" type="submit" class="btn-primary w-full py-2.5 text-sm" data-i18n="auth_submit_signin">
+          تسجيل الدخول
+        </button>
       </form>
-    </div>
+    </section>
   </main>
 
   <footer id="siteFooter"></footer>

@@ -1,7 +1,11 @@
-import '../styles/theme.css';
-import { initFooter, initShell } from '../ui/shell.js';
+import '../styles/platform.css';
+import { initFooter, initShell } from '../ui/layout.js';
 import { initShield } from '../security/shield.js';
 
-void initShield();
-void initShell();
-initFooter();
+async function init() {
+  void initShell();
+  initFooter();
+  await initShield();
+}
+
+init();

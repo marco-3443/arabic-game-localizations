@@ -12,41 +12,50 @@
 <body class="min-h-screen flex flex-col">
   <header id="siteHeader"></header>
 
-  <main class="site-container py-6 space-y-6 flex-1">
-    <!-- Top Page Title + Compact Stats -->
-    <section class="flex flex-wrap items-center justify-between gap-4">
-      <div class="space-y-1">
-        <h1 id="heroTitle" class="text-2xl sm:text-3xl font-black text-white">مكتبة التعريبات العربية</h1>
-        <p id="heroSubtitle" class="text-sm sm:text-base text-slate-400 font-bold">تعريبات احترافية عالية الجودة للألعاب والبرامج بالذكاء الاصطناعي والهندسة العكسية</p>
+  <main class="site-container py-8 space-y-7 flex-1">
+    <!-- Editorial Hero & Bento Metrics -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <div class="lg:col-span-7 bento-card p-6 sm:p-7 flex flex-col justify-between gap-4">
+        <div class="space-y-2.5">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#18181b] border border-white/[0.08] text-[11px] font-black text-[var(--accent-secondary)] uppercase tracking-wider">
+            <span>TAARIB PLATFORM</span>
+            <span class="text-zinc-500">·</span>
+            <span>wessam alghamdy63</span>
+          </div>
+          <h1 id="heroTitle" class="text-2xl sm:text-4xl font-black text-white leading-tight">مكتبة التعريبات العربية</h1>
+          <p id="heroSubtitle" class="text-sm sm:text-base text-zinc-400 font-bold leading-relaxed max-w-2xl">
+            تعريبات احترافية عالية الجودة للألعاب والبرامج بالذكاء الاصطناعي والهندسة العكسية
+          </p>
+        </div>
       </div>
 
-      <div id="statsBar" class="flex flex-wrap items-center gap-2">
-        <div class="px-3 py-1.5 rounded-xl bg-[var(--bg-card)] border border-white/[0.07] flex items-center gap-2 text-xs sm:text-sm">
-          <span class="text-slate-400 font-bold" data-i18n="home_stat_total">الإجمالي:</span>
-          <strong id="statTotal" class="font-black text-white">0</strong>
+      <div id="statsBar" class="lg:col-span-5 grid grid-cols-2 gap-3">
+        <div class="bento-card p-4 flex flex-col justify-between">
+          <span class="text-xs font-extrabold text-zinc-400" data-i18n="home_stat_total">الإجمالي:</span>
+          <strong id="statTotal" class="text-2xl sm:text-3xl font-black text-white mt-2">0</strong>
         </div>
-        <div class="px-3 py-1.5 rounded-xl bg-[var(--bg-card)] border border-emerald-500/30 flex items-center gap-2 text-xs sm:text-sm">
-          <span class="text-emerald-300 font-bold" data-i18n="home_stat_completed">مكتمل:</span>
-          <strong id="statCompleted" class="font-black text-emerald-300">0</strong>
+        <div class="bento-card p-4 flex flex-col justify-between border-emerald-500/25">
+          <span class="text-xs font-extrabold text-emerald-300" data-i18n="home_stat_completed">مكتمل:</span>
+          <strong id="statCompleted" class="text-2xl sm:text-3xl font-black text-emerald-300 mt-2">0</strong>
         </div>
-        <div class="px-3 py-1.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-accent)] flex items-center gap-2 text-xs sm:text-sm">
-          <span class="theme-secondary-text font-bold" data-i18n="home_stat_in_progress">قيد التطوير:</span>
-          <strong id="statInProgress" class="font-black theme-secondary-text">0</strong>
+        <div class="bento-card p-4 flex flex-col justify-between border-[var(--border-accent)]">
+          <span class="text-xs font-extrabold theme-secondary-text" data-i18n="home_stat_in_progress">قيد التطوير:</span>
+          <strong id="statInProgress" class="text-2xl sm:text-3xl font-black theme-secondary-text mt-2">0</strong>
         </div>
-        <div class="px-3 py-1.5 rounded-xl bg-[var(--bg-card)] border border-white/[0.07] flex items-center gap-2 text-xs sm:text-sm">
-          <span class="text-slate-400 font-bold" data-i18n="home_stat_upcoming">قريباً:</span>
-          <strong id="statUpcoming" class="font-black text-white">0</strong>
+        <div class="bento-card p-4 flex flex-col justify-between">
+          <span class="text-xs font-extrabold text-zinc-400" data-i18n="home_stat_upcoming">قريباً:</span>
+          <strong id="statUpcoming" class="text-2xl sm:text-3xl font-black text-white mt-2">0</strong>
         </div>
       </div>
     </section>
 
-    <!-- Hero Spotlight Banner -->
-    <section id="heroSpotlight" class="hidden surface-card rounded-2xl overflow-hidden"></section>
+    <!-- Featured Release Spotlight (60% Cover / 40% Details) -->
+    <section id="heroSpotlight" class="hidden bento-card overflow-hidden"></section>
 
-    <!-- Compact Top Control & Filter Bar -->
-    <section id="gamesCatalog" class="surface-card rounded-2xl p-4 sm:p-5 space-y-4" aria-label="Search and Filter">
-      <div id="searchBarWrapper" class="flex items-center gap-3 rounded-xl theme-elevated px-4 py-2.5 focus-within:border-[var(--accent-primary)] transition">
-        <svg class="theme-secondary-text shrink-0" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4">
+    <!-- Search & Separated Filter Groups -->
+    <section id="gamesCatalog" class="bento-card p-4 sm:p-5 space-y-4" aria-label="Search and Filter">
+      <div id="searchBarWrapper" class="flex items-center gap-3 rounded-lg theme-elevated px-3.5 py-2.5 focus-within:border-[var(--accent-primary)] transition">
+        <svg class="theme-secondary-text shrink-0" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
         </svg>
         <input
@@ -55,25 +64,25 @@
           data-i18n-placeholder="home_search_placeholder"
           placeholder="ابحث باسم اللعبة أو البرنامج أو المحرك أو الوسم..."
           autocomplete="off"
-          class="w-full bg-transparent text-base font-bold text-white placeholder:text-slate-400 focus:outline-none"
+          class="w-full bg-transparent text-sm sm:text-base font-bold text-white placeholder:text-zinc-500 focus:outline-none"
         />
       </div>
 
-      <div id="filtersRow" class="flex flex-col md:flex-row md:flex-wrap items-start md:items-center gap-3 md:gap-5 pt-1">
-        <div id="typeFilterWrapper" class="flex flex-wrap items-center gap-2">
-          <span class="text-xs sm:text-sm font-extrabold text-slate-400 shrink-0" data-i18n="home_filter_type">النوع:</span>
-          <div id="typeFilterPills" class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#08090d] border border-white/[0.07]" role="tablist" aria-label="Type filter">
+      <div id="filtersRow" class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1 border-t border-white/[0.06]">
+        <div id="typeFilterWrapper" class="flex flex-wrap items-center gap-2 pt-2 lg:pt-0">
+          <span class="text-xs font-extrabold text-zinc-400 shrink-0" data-i18n="home_filter_type">النوع:</span>
+          <div id="typeFilterPills" class="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#09090b] border border-white/[0.08]" role="tablist" aria-label="Type filter">
             <button type="button" data-type-filter="all" class="filter-btn active" data-i18n="home_filter_all">الكل</button>
             <button type="button" data-type-filter="لعبة" class="filter-btn" data-i18n="home_filter_games">ألعاب</button>
             <button type="button" data-type-filter="برنامج" class="filter-btn" data-i18n="home_filter_apps">برامج</button>
           </div>
         </div>
 
-        <div id="filterDivider" class="hidden md:block w-px h-7 bg-white/[0.08] shrink-0" aria-hidden="true"></div>
+        <div id="filterDivider" class="hidden lg:block w-px h-6 bg-white/[0.08] shrink-0" aria-hidden="true"></div>
 
         <div id="statusFilterWrapper" class="flex flex-wrap items-center gap-2">
-          <span class="text-xs sm:text-sm font-extrabold text-slate-400 shrink-0" data-i18n="home_filter_status">الحالة:</span>
-          <div id="filterPills" class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#08090d] border border-white/[0.07]" role="tablist" aria-label="Status filter">
+          <span class="text-xs font-extrabold text-zinc-400 shrink-0" data-i18n="home_filter_status">الحالة:</span>
+          <div id="filterPills" class="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#09090b] border border-white/[0.08]" role="tablist" aria-label="Status filter">
             <button type="button" data-filter="all" class="filter-btn active" data-i18n="home_filter_all_statuses">كل الحالات</button>
             <button type="button" data-filter="مكتمل" class="filter-btn" data-i18n="home_filter_completed">مكتمل 100%</button>
             <button type="button" data-filter="قيد التطوير" class="filter-btn" data-i18n="home_filter_in_progress">قيد التطوير</button>
@@ -83,13 +92,13 @@
       </div>
     </section>
 
-    <!-- Modern Store Cards Grid -->
+    <!-- Bento Game Cards Grid -->
     <section
       id="gamesGrid"
-      class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 pb-4"
+      class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 pb-4"
       aria-live="polite"
     >
-      <div class="col-span-full text-center py-12 surface-card rounded-2xl text-lg font-bold text-white" data-i18n="home_loading">
+      <div class="col-span-full text-center py-12 bento-card text-base font-bold text-zinc-300" data-i18n="home_loading">
         جاري تحميل قائمة التعريبات...
       </div>
     </section>

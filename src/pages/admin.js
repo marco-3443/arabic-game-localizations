@@ -1,23 +1,20 @@
-import '../styles/theme.css';
+import '../styles/platform.css';
 import { isAdminUser, supabase } from '../core/supabase.js';
-import { escapeHtml, initFooter, initShell } from '../ui/shell.js';
-import {
-  fetchMessagesGrouped,
-  mountTicketChat,
-  subscribeReportMessages,
-} from '../ui/ticket-chat.js';
-import { guardAdminEnvironment } from '../security/shield.js';
+import { getSiteLang } from '../lib/i18n.js';
+import { escapeHtml, initFooter, initShell } from '../ui/layout.js';
+import { fetchMessagesGrouped, mountTicketChat, subscribeReportMessages } from '../ui/ticket-chat.js';
+import { guardAdminEnvironment, initShield } from '../security/shield.js';
 
 const BASE = import.meta.env.BASE_URL;
 
-const adminRoot = document.getElementById('adminRoot');
+const adminDenied = document.getElementById('adminDenied');
+const adminPanel = document.getElementById('adminPanel');
 const adminFilterGame = document.getElementById('adminFilterGame');
 const adminFilterStatus = document.getElementById('adminFilterStatus');
 const adminReportsList = document.getElementById('adminReportsList');
 const adminStatTotal = document.getElementById('adminStatTotal');
 const adminStatPending = document.getElementById('adminStatPending');
 const adminStatResolved = document.getElementById('adminStatResolved');
-
 const lightboxModal = document.getElementById('lightboxModal');
 const lightboxImg = document.getElementById('lightboxImg');
 const lightboxClose = document.getElementById('lightboxClose');
@@ -26,29 +23,26 @@ let currentAdmin = null;
 let allReports = [];
 let messagesByReport = new Map();
 
-function openLightbox(src) {
-  lightboxImg.src = src;
+function openLightbox(url) {
+  lightboxImg.src = url;
   lightboxModal.classList.remove('hidden');
   lightboxModal.classList.add('flex');
 }
 
-function closeLightbox() {
+lightboxClose?.addEventListener('click', () => {
   lightboxModal.classList.add('hidden');
   lightboxModal.classList.remove('flex');
-}
-
-lightboxClose.addEventListener('click', closeLightbox);
-lightboxModal.addEventListener('click', (e) => {
-  if (e.target === lightboxModal) closeLightbox();
 });
 
-function statusBadgeClass(status) {
-  if (status === 'تم الحل') return 'bg-emerald-500 text-[#09090b]';
-  if (status === 'مغلق') return 'bg-slate-600 text-white';
-  return 'bg-[var(--accent-primary)] text-[var(--accent-contrast)]';
-}
+lightboxModal?.addEventListener('click', (e) => {
+  if (e.target === lightboxModal) {
+    lightboxModal.classList.add('hidden');
+    lightboxModal.classList.remove('flex');
+  }
+});
 
 function renderReports() {
+  const isEn = getSiteLang() === 'en';
   const gameFilter = adminFilterGame.value;
   const statusFilter = adminFilterStatus.value;
 
@@ -59,8 +53,9 @@ function renderReports() {
   });
 
   if (filtered.length === 0) {
-    adminReportsList.innerHTML =
-      '<div class="surface-card rounded-2xl p-8 text-center text-base font-bold text-white">لا توجد بلاغات مطابقة للفلترة الحالية.</div>';
+    adminReportsList.innerHTML = `<div class="bento-card p-6 text-center text-zinc-400 font-bold">${escapeHtml(
+      isEn ? 'No matching reports.' : 'لا توجد بلاغات مطابقة للفلتر.'
+    )}</div>`;
     return;
   }
 
@@ -68,46 +63,36 @@ function renderReports() {
     .map((r) => {
       const imgs = Array.isArray(r.image_urls) ? r.image_urls : [];
       const imgsHtml = imgs.length
-        ? `<div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-2">
-            ${imgs
-              .map(
-                (u) =>
-                  `<img src="${escapeHtml(u)}" data-lightbox="${escapeHtml(u)}" class="rounded-xl border border-white/10 aspect-video object-cover cursor-pointer hover:opacity-90" />`
-              )
-              .join('')}
+        ? `<div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            ${imgs.map((u) => `<img src="${escapeHtml(u)}" data-lightbox="${escapeHtml(u)}" class="rounded-lg border border-white/10 aspect-video object-cover cursor-pointer" />`).join('')}
           </div>`
         : '';
 
       return `
-        <article class="surface-card rounded-2xl p-5 space-y-3" data-report-id="${escapeHtml(r.id)}">
-          <div class="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <div class="flex flex-wrap items-center gap-2 text-sm">
-                <span class="font-extrabold text-[var(--accent-secondary)]" dir="ltr">${escapeHtml(r.game_title || r.game_id)}</span>
-                <span class="text-slate-400">•</span>
-                <span class="text-white font-bold" dir="ltr">${escapeHtml(r.user_email || r.user_id)}</span>
-                <span class="text-slate-400">•</span>
-                <span class="text-slate-300 font-semibold">${new Date(r.created_at).toLocaleString('ar-SA')}</span>
+        <article class="bento-card p-5 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-white/[0.08] pb-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-black">
+                <span class="text-[var(--accent-secondary)]" dir="ltr">${escapeHtml(r.game_title || r.game_id)}</span>
+                <span class="text-zinc-500">·</span>
+                <span class="text-zinc-400" dir="ltr">${escapeHtml(r.user_email || '')}</span>
               </div>
-              <h2 class="text-xl font-black text-white mt-1">${escapeHtml(r.title)}</h2>
+              <h2 class="text-lg font-black text-white">${escapeHtml(r.title)}</h2>
             </div>
 
             <div class="flex items-center gap-2">
-              <span class="px-3 py-1 rounded-lg text-xs font-black ${statusBadgeClass(r.status)}">
-                ${escapeHtml(r.status)}
-              </span>
-              <select data-status-select="${escapeHtml(r.id)}" class="ui-select py-1 text-xs w-36">
+              <select data-status-select="${escapeHtml(r.id)}" class="ui-select text-xs py-1.5">
                 <option value="قيد المراجعة" ${r.status === 'قيد المراجعة' ? 'selected' : ''}>قيد المراجعة</option>
                 <option value="تم الحل" ${r.status === 'تم الحل' ? 'selected' : ''}>تم الحل</option>
                 <option value="مغلق" ${r.status === 'مغلق' ? 'selected' : ''}>مغلق</option>
               </select>
-              <button type="button" data-del-report="${escapeHtml(r.id)}" class="px-3 py-1.5 rounded-xl bg-red-500/20 border border-red-400/50 text-red-200 text-xs font-extrabold cursor-pointer">
-                حذف
+              <button type="button" data-del-report="${escapeHtml(r.id)}" class="px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-400/30 text-xs font-extrabold text-red-200 cursor-pointer">
+                🗑️
               </button>
             </div>
           </div>
 
-          <p class="text-sm sm:text-base text-slate-200 whitespace-pre-wrap">${escapeHtml(r.description)}</p>
+          <p class="text-sm text-zinc-200 whitespace-pre-wrap">${escapeHtml(r.description)}</p>
           ${imgsHtml}
 
           <div data-admin-chat-slot="${escapeHtml(r.id)}"></div>
@@ -129,7 +114,7 @@ function renderReports() {
         .update({ status: nextStatus, updated_at: new Date().toISOString() })
         .eq('id', id);
       if (error) {
-        alert(`تعذر تحديث الحالة: ${error.message}`);
+        alert(`${isEn ? 'Update failed:' : 'تعذر تحديث الحالة:'} ${error.message}`);
       } else {
         await fetchReports();
       }
@@ -139,7 +124,7 @@ function renderReports() {
   adminReportsList.querySelectorAll('button[data-del-report]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const id = btn.getAttribute('data-del-report');
-      if (!confirm('هل تريد حذف هذا البلاغ نهائياً؟')) return;
+      if (!confirm(isEn ? 'Delete this report permanently?' : 'هل تريد حذف هذا البلاغ نهائياً؟')) return;
       const { error } = await supabase.from('reports').delete().eq('id', id);
       if (!error) await fetchReports();
     });
@@ -184,7 +169,7 @@ async function fetchReports() {
     .order('created_at', { ascending: false });
 
   if (error) {
-    adminReportsList.innerHTML = `<div class="surface-card border-red-400/50 rounded-2xl p-6 text-base text-red-200 font-bold">تعذر جلب البلاغات: ${escapeHtml(error.message)}</div>`;
+    adminReportsList.innerHTML = `<div class="bento-card border-red-400/50 p-6 text-sm text-red-200 font-bold">${escapeHtml(error.message)}</div>`;
     return;
   }
   allReports = data || [];
@@ -203,23 +188,22 @@ adminFilterGame.addEventListener('change', renderReports);
 adminFilterStatus.addEventListener('change', renderReports);
 
 async function init() {
+  await initShield();
   initFooter();
-  const { data } = await supabase.auth.getUser();
-  const user = data?.user ?? null;
-  if (!isAdminUser(user)) {
-    window.location.replace(BASE);
+  const user = await initShell();
+
+  if (!user || !isAdminUser(user)) {
+    adminDenied.classList.remove('hidden');
     return;
   }
 
-  const envSafe = await guardAdminEnvironment();
-  if (!envSafe) return;
+  const verified = await guardAdminEnvironment(user.email);
+  if (!verified) return;
 
   currentAdmin = user;
-  adminRoot.classList.remove('hidden');
-  void initShell();
+  adminPanel.classList.remove('hidden');
   await loadGamesFilter();
   await fetchReports();
-
   subscribeReportMessages(() => {
     void fetchReports();
   });

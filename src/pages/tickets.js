@@ -1,20 +1,15 @@
-import '../styles/theme.css';
+import '../styles/platform.css';
 import { supabase } from '../core/supabase.js';
-import { getSiteLang, t, translateStatus } from '../lib/i18n.js';
-import { escapeHtml, initFooter, initShell } from '../ui/shell.js';
-import {
-  fetchMessagesGrouped,
-  mountTicketChat,
-  subscribeReportMessages,
-} from '../ui/ticket-chat.js';
+import { getSiteLang, translateStatus } from '../lib/i18n.js';
+import { escapeHtml, initFooter, initShell } from '../ui/layout.js';
+import { fetchMessagesGrouped, mountTicketChat, subscribeReportMessages } from '../ui/ticket-chat.js';
 import { initShield } from '../security/shield.js';
 
 const ticketsLoadingBox = document.getElementById('ticketsLoadingBox');
 const ticketsLoginBox = document.getElementById('ticketsLoginBox');
-const ticketsSection = document.getElementById('ticketsSection');
+const ticketsWorkspace = document.getElementById('ticketsWorkspace');
 const ticketsList = document.getElementById('ticketsList');
 const ticketChatPanel = document.getElementById('ticketChatPanel');
-
 const lightboxModal = document.getElementById('lightboxModal');
 const lightboxImg = document.getElementById('lightboxImg');
 const lightboxClose = document.getElementById('lightboxClose');
@@ -24,16 +19,15 @@ let loadedReports = [];
 let loadedMsgsMap = new Map();
 let activeTicketId = null;
 
-function openLightbox(src) {
-  if (!lightboxModal || !lightboxImg) return;
-  lightboxImg.src = src;
+function openLightbox(url) {
+  lightboxImg.src = url;
   lightboxModal.classList.remove('hidden');
   lightboxModal.classList.add('flex');
 }
 
 lightboxClose?.addEventListener('click', () => {
-  lightboxModal?.classList.add('hidden');
-  lightboxModal?.classList.remove('flex');
+  lightboxModal.classList.add('hidden');
+  lightboxModal.classList.remove('flex');
 });
 
 lightboxModal?.addEventListener('click', (e) => {
@@ -43,134 +37,94 @@ lightboxModal?.addEventListener('click', (e) => {
   }
 });
 
-function formatDateLabel(dateValue) {
-  if (!dateValue) return '—';
-  const parsed = new Date(dateValue);
-  if (Number.isNaN(parsed.getTime())) return String(dateValue);
-  return parsed.toLocaleDateString(getSiteLang() === 'en' ? 'en-US' : 'ar-SA', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  });
-}
-
-function getStatusBadgeClass(status) {
-  if (status === 'مغلق' || status === 'تم الحل') {
-    return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
-  }
-  if (status === 'قيد المراجعة' || status === 'تم الرد') {
-    return 'bg-[var(--accent-primary)]/15 text-[var(--accent-secondary)] border-[var(--border-accent)]';
-  }
-  return 'bg-[var(--bg-elevated)] text-slate-200 border-white/10';
-}
-
 function renderActiveTicketChat() {
-  if (!ticketChatPanel) return;
-
-  const report = loadedReports.find((r) => String(r.id) === String(activeTicketId));
-  if (!report) {
-    ticketChatPanel.innerHTML = `
-      <div class="py-12 text-center space-y-2">
-        <div class="text-3xl" aria-hidden="true">💬</div>
-        <h2 class="text-lg font-black text-white">${escapeHtml(t('tkt_choose_title'))}</h2>
-        <p class="text-sm text-slate-400 font-bold">
-          ${escapeHtml(t('tkt_choose_desc'))}
-        </p>
-      </div>
-    `;
+  const isEn = getSiteLang() === 'en';
+  const report = loadedReports.find((r) => String(r.id) === String(activeTicketId)) || loadedReports[0];
+  if (!report || !ticketChatPanel) {
+    if (ticketChatPanel) {
+      ticketChatPanel.innerHTML = `<div class="text-sm font-bold text-zinc-400 text-center py-8">${escapeHtml(
+        isEn ? 'Select a ticket to view the conversation.' : 'اختر تذكرة لعرض المحادثة.'
+      )}</div>`;
+    }
     return;
   }
 
   const msgs = loadedMsgsMap.get(report.id) || [];
-  const updatedLabel = formatDateLabel(report.updated_at || report.created_at);
+  const imgs = Array.isArray(report.image_urls) ? report.image_urls : [];
 
   ticketChatPanel.innerHTML = `
     <div class="space-y-4">
-      <div class="pb-4 border-b border-white/[0.07] space-y-2">
+      <div class="border-b border-white/[0.08] pb-3 space-y-1">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-black text-[var(--accent-secondary)]" dir="ltr">
-            ${escapeHtml(report.game_title || report.game_id || 'General')}
-          </span>
-          <span class="px-3 py-1 rounded-lg text-xs font-black border ${getStatusBadgeClass(report.status)}">
-            ${escapeHtml(translateStatus(report.status || 'مفتوح'))}
+          <span class="text-xs font-black text-[var(--accent-secondary)]" dir="ltr">${escapeHtml(report.game_title || report.game_id)}</span>
+          <span class="px-2.5 py-0.5 rounded-md text-xs font-black bg-[var(--bg-elevated)] border border-white/10 text-[var(--accent-primary)]">
+            ${escapeHtml(translateStatus(report.status))}
           </span>
         </div>
-        <h2 class="text-xl font-black text-white">${escapeHtml(report.title)}</h2>
-        <div class="text-xs font-bold text-slate-400">${escapeHtml(t('tkt_last_update'))} ${escapeHtml(updatedLabel)}</div>
-        <p class="text-sm text-slate-200 whitespace-pre-wrap rounded-xl bg-[#08090d] border border-white/[0.07] p-3.5">
-          ${escapeHtml(report.description)}
-        </p>
+        <h2 class="text-lg font-black text-white">${escapeHtml(report.title)}</h2>
+        <p class="text-sm text-zinc-300 whitespace-pre-wrap">${escapeHtml(report.description)}</p>
+        ${
+          imgs.length
+            ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
+                ${imgs.map((u) => `<img src="${escapeHtml(u)}" data-ticket-img="${escapeHtml(u)}" class="rounded-lg border border-white/10 aspect-video object-cover cursor-pointer" />`).join('')}
+              </div>`
+            : ''
+        }
       </div>
-
-      <div id="activeTicketChatMount"></div>
+      <div id="activeTicketChatSlot"></div>
     </div>
   `;
 
-  const mountEl = document.getElementById('activeTicketChatMount');
-  if (mountEl) {
-    mountTicketChat({
-      container: mountEl,
-      report,
-      initialMessages: msgs,
-      currentUser,
-      isAdmin: false,
-      onOpenLightbox: openLightbox,
-      onMessageSent: loadTickets,
-    });
-  }
+  ticketChatPanel.querySelectorAll('img[data-ticket-img]').forEach((img) => {
+    img.addEventListener('click', () => openLightbox(img.getAttribute('data-ticket-img')));
+  });
+
+  const slot = document.getElementById('activeTicketChatSlot');
+  mountTicketChat({
+    container: slot,
+    report,
+    initialMessages: msgs,
+    currentUser,
+    isAdmin: false,
+    onOpenLightbox: openLightbox,
+    onMessageSent: loadTickets,
+  });
 }
 
 function renderTicketsList() {
-  if (!ticketsList) return;
-
+  const isEn = getSiteLang() === 'en';
   if (loadedReports.length === 0) {
-    ticketsList.innerHTML = `
-      <div class="surface-card rounded-2xl p-8 text-center space-y-3">
-        <div class="text-2xl" aria-hidden="true">📭</div>
-        <div class="text-base font-extrabold text-white">${escapeHtml(t('tkt_empty'))}</div>
-        <p class="text-xs sm:text-sm text-slate-400 font-bold">
-          ${escapeHtml(t('tkt_empty_desc'))}
-        </p>
-        <div class="pt-1">
-          <a href="./reports.html" class="btn-sky text-sm">${escapeHtml(t('tkt_new_report_btn'))}</a>
-        </div>
-      </div>
+    ticketsWorkspace.classList.add('hidden');
+    ticketsList.innerHTML = '';
+    ticketsLoginBox.classList.remove('hidden');
+    ticketsLoginBox.innerHTML = `
+      <p class="text-base font-extrabold text-zinc-200">${escapeHtml(isEn ? 'You have no open tickets yet.' : 'لا توجد لديك تذاكر مفتوحة حالياً.')}</p>
+      <a href="./reports.html" class="btn-primary text-sm">${escapeHtml(isEn ? '➕ Submit a Report' : '➕ إرسال بلاغ جديد')}</a>
     `;
-    renderActiveTicketChat();
     return;
   }
 
+  ticketsWorkspace.classList.remove('hidden');
   ticketsList.innerHTML = loadedReports
     .map((r) => {
-      const isSelected = String(r.id) === String(activeTicketId);
-      const msgsCount = (loadedMsgsMap.get(r.id) || []).length;
-      const dateStr = formatDateLabel(r.updated_at || r.created_at);
-
+      const selected = String(r.id) === String(activeTicketId);
+      const count = (loadedMsgsMap.get(r.id) || []).length;
       return `
         <button
           type="button"
           data-select-ticket="${escapeHtml(r.id)}"
-          class="w-full text-start surface-card rounded-2xl p-4 space-y-2.5 transition cursor-pointer ${
-            isSelected
-              ? 'border-[var(--accent-primary)] ring-1 ring-[var(--accent-primary)] bg-[var(--bg-elevated)]'
-              : 'hover:border-[var(--border-accent)]'
+          class="w-full text-start bento-card p-4 space-y-1.5 cursor-pointer ${
+            selected ? 'border-[var(--accent-primary)] bg-[var(--bg-elevated)]' : 'hover:border-white/20'
           }"
         >
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <div class="text-xs font-black text-[var(--accent-secondary)] truncate" dir="ltr">
-                ${escapeHtml(r.game_title || r.game_id || 'General')}
-              </div>
-              <h3 class="text-base font-black text-white truncate mt-0.5">${escapeHtml(r.title)}</h3>
-            </div>
-            <span class="px-2.5 py-1 rounded-lg text-[11px] font-black border shrink-0 ${getStatusBadgeClass(r.status)}">
-              ${escapeHtml(translateStatus(r.status || 'مفتوح'))}
-            </span>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black text-[var(--accent-secondary)] truncate" dir="ltr">${escapeHtml(r.game_title || r.game_id)}</span>
+            <span class="text-[11px] font-black text-zinc-300">${escapeHtml(translateStatus(r.status))}</span>
           </div>
-
-          <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/[0.07] text-xs font-bold text-slate-400">
-            <span>${escapeHtml(t('tkt_last_update'))} ${escapeHtml(dateStr)}</span>
-            <span class="text-slate-300">💬 ${msgsCount} ${escapeHtml(t('tkt_messages_count'))}</span>
+          <h3 class="text-sm font-black text-white truncate">${escapeHtml(r.title)}</h3>
+          <div class="flex items-center justify-between text-[11px] text-zinc-400">
+            <span>${new Date(r.created_at).toLocaleDateString(isEn ? 'en-US' : 'ar-SA')}</span>
+            <span>💬 ${count}</span>
           </div>
         </button>
       `;
@@ -199,7 +153,7 @@ async function loadTickets() {
       .order('created_at', { ascending: false });
 
     if (error) {
-      ticketsList.innerHTML = `<div class="surface-card rounded-2xl p-6 text-red-300 font-bold">${escapeHtml(error.message)}</div>`;
+      ticketsList.innerHTML = `<div class="bento-card p-6 text-red-300 font-bold">${escapeHtml(error.message)}</div>`;
       return;
     }
 
@@ -215,7 +169,7 @@ async function loadTickets() {
 
     renderTicketsList();
   } catch (err) {
-    ticketsList.innerHTML = `<div class="surface-card rounded-2xl p-6 text-red-300 font-bold">${escapeHtml(err?.message || 'Unknown error')}</div>`;
+    ticketsList.innerHTML = `<div class="bento-card p-6 text-red-300 font-bold">${escapeHtml(err?.message || 'Unknown error')}</div>`;
   }
 }
 
@@ -238,7 +192,6 @@ async function init() {
     return;
   }
 
-  ticketsSection?.classList.remove('hidden');
   await loadTickets();
   subscribeReportMessages(() => {
     void loadTickets();

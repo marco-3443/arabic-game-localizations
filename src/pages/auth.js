@@ -1,7 +1,7 @@
-import '../styles/theme.css';
+import '../styles/platform.css';
 import { isAdminUser, supabase } from '../core/supabase.js';
-import { initFooter, initShell } from '../ui/shell.js';
-import { renderBrandLogo } from '../ui/brand-logo.js';
+import { getSiteLang } from '../lib/i18n.js';
+import { initFooter, initShell, renderBrandLogo } from '../ui/layout.js';
 import { initShield } from '../security/shield.js';
 
 const BASE = import.meta.env.BASE_URL;
@@ -24,20 +24,21 @@ let mode = 'signin';
 
 function showFeedback(msg, isError = false) {
   authFeedback.textContent = msg;
-  authFeedback.className = `text-sm font-extrabold ${isError ? 'text-red-300' : 'text-emerald-300'}`;
+  authFeedback.className = `text-xs font-extrabold ${isError ? 'text-red-300' : 'text-emerald-300'}`;
   authFeedback.classList.remove('hidden');
 }
 
 function setMode(next) {
   mode = next;
+  const isEn = getSiteLang() === 'en';
   if (mode === 'signin') {
     tabSignIn.classList.add('active');
     tabSignUp.classList.remove('active');
-    authSubmitBtn.textContent = 'تسجيل الدخول';
+    authSubmitBtn.textContent = isEn ? 'Sign In' : 'تسجيل الدخول';
   } else {
     tabSignUp.classList.add('active');
     tabSignIn.classList.remove('active');
-    authSubmitBtn.textContent = 'إنشاء حساب جديد';
+    authSubmitBtn.textContent = isEn ? 'Create Account' : 'إنشاء حساب جديد';
   }
 }
 
@@ -53,6 +54,7 @@ authForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const email = emailInput.value.trim();
   const password = passwordInput.value;
+  const isEn = getSiteLang() === 'en';
   authSubmitBtn.disabled = true;
 
   try {
@@ -65,11 +67,11 @@ authForm.addEventListener('submit', async (e) => {
     } else {
       const { error } = await supabase.auth.signUp({ email, password });
       if (error) throw error;
-      showFeedback('تم إنشاء الحساب بنجاح! يمكنك تسجيل الدخول الآن.');
+      showFeedback(isEn ? 'Account created! You can sign in now.' : 'تم إنشاء الحساب بنجاح! يمكنك تسجيل الدخول الآن.');
       setMode('signin');
     }
   } catch (err) {
-    showFeedback(err.message || 'تعذر إتمام العملية.', true);
+    showFeedback(err.message || (isEn ? 'Operation failed.' : 'تعذر إتمام العملية.'), true);
   } finally {
     authSubmitBtn.disabled = false;
   }
