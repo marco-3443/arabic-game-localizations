@@ -4,6 +4,66 @@
   "repo": "marco-3443/arabic-game-localizations",
   "games": [
     {
+      "id": "cosmonious-high",
+      "release_tag": "cosmonious-high-ar",
+      "title_en": "Cosmonious High",
+      "type": "لعبة",
+      "genre": "مغامرات / واقع افتراضي",
+      "genre_en": "VR Adventure / Comedy",
+      "engine": "Unity (IL2CPP)",
+      "status": "مكتمل",
+      "stage_note": "التعريب الكامل بنسبة 100% — القوائم والمهام والقدرات وكافة الحوارات الصوتية (10,697 نصاً)",
+      "status_note_en": "100% Complete — Menus, Quests, Powers & Full Voice Subtitles (10,697 strings)",
+      "progress": 100,
+      "version": "v1.0",
+      "file_size": "453.12 MB (182.56 MB مضغوط)",
+      "file_size_en": "453.12 MB (182.56 MB Compressed)",
+      "updated_at": "2026-12-09",
+      "cover": "covers/cosmonious-high.jpg",
+      "cover_mode": "cover",
+      "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/download/cosmonious-high-ar/CosmoniousHigh-Arabic-v1.0.zip",
+      "pak_file": "CosmoniousHigh_Data",
+      "sha256": "84d50f04adc16171333163c1a69561e2047c15ab0569b683a71e119285b76728",
+      "description": "التعريب الكامل بنسبة 100% للعبة الواقع الافتراضي المرحة Cosmonious High بإجمالي 10,697 نصاً وحواراً، مع حقن خط عربي ثلاثي الأبعاد (Dynamic SDF) متوافق مع نظارات VR، وربط الحروف وضبط الاتجاه (Arabic Reshaper + BiDi)، وتفعيل اللغة العربية تلقائياً منذ أول تشغيل.",
+      "description_en": "100% complete Arabic localization for the VR comedy adventure Cosmonious High (10,697 strings), featuring injected 3D Dynamic SDF Arabic fonts for VR World-Space UI, full Arabic Reshaper + BiDi shaping, and automatic Arabic language activation on first launch.",
+      "features": [
+        "تعريب كامل بنسبة 100% (10,697 نصاً): القوائم، الإعدادات، المهام، القدرات، التخاطر، و9,862 سطر حوار صوتي.",
+        "تفعيل اللغة العربية تلقائياً منذ أول تشغيل دون تدخل اللاعب.",
+        "حقن خط عربي ثلاثي الأبعاد واضح (Dynamic SDF) لواجهات الواقع الافتراضي.",
+        "ربط الحروف العربية وضبط الاتجاه (Arabic Reshaper + BiDi) مع حماية وسوم TextMeshPro."
+      ],
+      "features_en": [
+        "100% complete localization (10,697 strings): menus, VR settings, quests, crystal powers, telepathy, and 9,862 dialogue lines.",
+        "Automatic Arabic activation on first launch.",
+        "High-clarity 3D Dynamic SDF Arabic font injection for VR World-Space UI.",
+        "Full Arabic Reshaper + BiDi shaping with TextMeshPro rich-text tag protection."
+      ],
+      "changelog": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-09",
+          "notes": "الإصدار الكامل 100%: إتمام المراحل الثلاث (القوائم، المهام والقدرات والتخاطر، و9,862 سطر حوار صوتي + التمشيط الشامل) مع اجتياز جميع جولات التدقيق بصفر أخطاء."
+        }
+      ],
+      "changelog_en": [
+        {
+          "version": "v1.0",
+          "date": "2026-12-09",
+          "notes": "Full 100% release: completed all 3 phases (menus, gameplay/powers/telepathy, and 9,862 dialogue lines + full sweep) with zero audit errors."
+        }
+      ],
+      "install_steps": [
+        "حمّل ملف التعريب CosmoniousHigh-Arabic-v1.0.zip وفك الضغط عنه.",
+        "انسخ مجلد CosmoniousHigh_Data المرفق والصقه داخل مجلد اللعبة الرئيسي ووافق على الاستبدال.",
+        "شغّل اللعبة بنظارة الواقع الافتراضي وستعمل اللغة العربية تلقائياً."
+      ],
+      "install_steps_en": [
+        "Download CosmoniousHigh-Arabic-v1.0.zip and extract it.",
+        "Copy the included CosmoniousHigh_Data folder into the main game directory and overwrite when prompted.",
+        "Launch the game in VR and Arabic will be active automatically."
+      ]
+    },
+    {
       "id": "phantom-blade-zero",
       "release_tag": "pbz-ar",
       "title_en": "Phantom Blade Zero",
@@ -406,66 +466,6 @@
         "Copy the translations folder and ModOrganizer.ini into your Mod Organizer 2 directory and overwrite.",
         "If you already have a ModOrganizer.ini file, add language=ar under [Settings].",
         "Launch ModOrganizer.exe and the setup wizard and UI will start in Arabic."
-      ]
-    },
-    {
-      "id": "cosmonious-high",
-      "release_tag": "cosmonious-high-ar",
-      "title_en": "Cosmonious High",
-      "type": "لعبة VR",
-      "genre": "مغامرات / واقع افتراضي",
-      "genre_en": "VR Adventure / Comedy",
-      "engine": "Unity (IL2CPP)",
-      "status": "مكتمل",
-      "stage_note": "التعريب الكامل بنسبة 100% — القوائم والمهام والقدرات وكافة الحوارات الصوتية (10,697 نصاً)",
-      "status_note_en": "100% Complete — Menus, Quests, Powers & Full Voice Subtitles (10,697 strings)",
-      "progress": 100,
-      "version": "v1.0",
-      "file_size": "453.12 MB (182.56 MB مضغوط)",
-      "file_size_en": "453.12 MB (182.56 MB Compressed)",
-      "updated_at": "2026-12-09",
-      "cover": "covers/cosmonious-high.jpg",
-      "cover_mode": "cover",
-      "download_url": "https://github.com/marco-3443/arabic-game-localizations/releases/download/cosmonious-high-ar/CosmoniousHigh-Arabic-v1.0.zip",
-      "pak_file": "CosmoniousHigh_Data",
-      "sha256": "84d50f04adc16171333163c1a69561e2047c15ab0569b683a71e119285b76728",
-      "description": "التعريب الكامل بنسبة 100% للعبة الواقع الافتراضي المرحة Cosmonious High بإجمالي 10,697 نصاً وحواراً، مع حقن خط عربي ثلاثي الأبعاد (Dynamic SDF) متوافق مع نظارات VR، وربط الحروف وضبط الاتجاه (Arabic Reshaper + BiDi)، وتفعيل اللغة العربية تلقائياً منذ أول تشغيل.",
-      "description_en": "100% complete Arabic localization for the VR comedy adventure Cosmonious High (10,697 strings), featuring injected 3D Dynamic SDF Arabic fonts for VR World-Space UI, full Arabic Reshaper + BiDi shaping, and automatic Arabic language activation on first launch.",
-      "features": [
-        "تعريب كامل بنسبة 100% (10,697 نصاً): القوائم، الإعدادات، المهام، القدرات، التخاطر، و9,862 سطر حوار صوتي.",
-        "تفعيل اللغة العربية تلقائياً منذ أول تشغيل دون تدخل اللاعب.",
-        "حقن خط عربي ثلاثي الأبعاد واضح (Dynamic SDF) لواجهات الواقع الافتراضي.",
-        "ربط الحروف العربية وضبط الاتجاه (Arabic Reshaper + BiDi) مع حماية وسوم TextMeshPro."
-      ],
-      "features_en": [
-        "100% complete localization (10,697 strings): menus, VR settings, quests, crystal powers, telepathy, and 9,862 dialogue lines.",
-        "Automatic Arabic activation on first launch.",
-        "High-clarity 3D Dynamic SDF Arabic font injection for VR World-Space UI.",
-        "Full Arabic Reshaper + BiDi shaping with TextMeshPro rich-text tag protection."
-      ],
-      "changelog": [
-        {
-          "version": "v1.0",
-          "date": "2026-12-09",
-          "notes": "الإصدار الكامل 100%: إتمام المراحل الثلاث (القوائم، المهام والقدرات والتخاطر، و9,862 سطر حوار صوتي + التمشيط الشامل) مع اجتياز جميع جولات التدقيق بصفر أخطاء."
-        }
-      ],
-      "changelog_en": [
-        {
-          "version": "v1.0",
-          "date": "2026-12-09",
-          "notes": "Full 100% release: completed all 3 phases (menus, gameplay/powers/telepathy, and 9,862 dialogue lines + full sweep) with zero audit errors."
-        }
-      ],
-      "install_steps": [
-        "حمّل ملف التعريب CosmoniousHigh-Arabic-v1.0.zip وفك الضغط عنه.",
-        "انسخ مجلد CosmoniousHigh_Data المرفق والصقه داخل مجلد اللعبة الرئيسي ووافق على الاستبدال.",
-        "شغّل اللعبة بنظارة الواقع الافتراضي وستعمل اللغة العربية تلقائياً."
-      ],
-      "install_steps_en": [
-        "Download CosmoniousHigh-Arabic-v1.0.zip and extract it.",
-        "Copy the included CosmoniousHigh_Data folder into the main game directory and overwrite when prompted.",
-        "Launch the game in VR and Arabic will be active automatically."
       ]
     }
   ]
