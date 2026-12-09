@@ -3,6 +3,7 @@ import { escapeHtml, initFooter, initShell, PATREON_URL } from '../ui/layout.js'
 import { supabase } from '../core/supabase.js';
 import { getSiteSettings } from '../core/theme-engine.js';
 import { getSiteLang, t, translateStatus } from '../lib/i18n.js';
+import { applyDynamicGameLocks, fetchGameLocksMap } from '../lib/game-locks.js';
 import { mountGameComments } from '../ui/comments.js';
 import {
   initShield,
@@ -483,7 +484,8 @@ async function init() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const rawText = await res.text();
     const data = await verifyGamesJsonOrBlock(rawText);
-    const games = Array.isArray(data.games) ? data.games : [];
+    const locksMap = await fetchGameLocksMap();
+    const games = applyDynamicGameLocks(Array.isArray(data.games) ? data.games : [], locksMap);
     const found = games.find((g) => g.id === gameId);
     if (!found) {
       renderNotFound(t('game_not_found_id', { id: gameId }));

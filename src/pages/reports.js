@@ -1,6 +1,7 @@
 import '../styles/platform.css';
 import { supabase } from '../core/supabase.js';
 import { getSiteLang } from '../lib/i18n.js';
+import { applyDynamicGameLocks, fetchGameLocksMap } from '../lib/game-locks.js';
 import { escapeHtml, initFooter, initShell } from '../ui/layout.js';
 import { fetchMessagesGrouped } from '../ui/ticket-chat.js';
 import {
@@ -104,7 +105,8 @@ async function loadGamesDropdown() {
   const res = await fetch(`${BASE}data/games.json?t=${Date.now()}`, { cache: 'no-store' });
   const rawText = await res.text();
   const data = await verifyGamesJsonOrBlock(rawText);
-  const rawGames = Array.isArray(data.games) ? data.games : [];
+  const locksMap = await fetchGameLocksMap();
+  const rawGames = applyDynamicGameLocks(Array.isArray(data.games) ? data.games : [], locksMap);
   const games = rawGames.filter((g) => !g.is_locked);
 
   reportGame.innerHTML = games

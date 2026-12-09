@@ -136,6 +136,16 @@ const saveUpcomingGameBtn = document.getElementById('saveUpcomingGameBtn');
 const upcomingGamesList = document.getElementById('upcomingGamesList');
 const upcomingStatusMsg = document.getElementById('upcomingStatusMsg');
 
+const lockGameSelect = document.getElementById('lockGameSelect');
+const lockGameStateSelect = document.getElementById('lockGameStateSelect');
+const lockGameReasonAr = document.getElementById('lockGameReasonAr');
+const saveGameLockBtn = document.getElementById('saveGameLockBtn');
+const gameLockStatusMsg = document.getElementById('gameLockStatusMsg');
+const gameLocksList = document.getElementById('gameLocksList');
+
+let allGamesCatalog = [];
+let gameLocksMap = new Map();
+
 let currentAdmin = null;
 let fetchedUpcomingGame = null;
 
@@ -367,20 +377,164 @@ function readSettingsForm() {
 });
 
 async function loadSpotlightGames() {
-  if (!settingSpotlightGameId) return;
   try {
     const res = await fetch(`${BASE}data/games.json?t=${Date.now()}`, { cache: 'no-store' });
     const data = await res.json();
-    const games = Array.isArray(data.games) ? data.games.filter((g) => !g.is_locked) : [];
-    const currentVal = getSiteSettings().spotlight_game_id;
-    settingSpotlightGameId.innerHTML =
-      '<option value="auto">تلقائي (أحدث لعبة مكتملة)</option>' +
-      games.map((g) => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.title_en)}</option>`).join('');
-    settingSpotlightGameId.value = currentVal || 'auto';
+    allGamesCatalog = Array.isArray(data.games) ? data.games : [];
+
+    if (settingSpotlightGameId) {
+      const unlockedGames = allGamesCatalog.filter((g) => !g.is_locked);
+      const currentVal = getSiteSettings().spotlight_game_id;
+      settingSpotlightGameId.innerHTML =
+        '<option value="auto">تلقائي (أحدث لعبة مكتملة)</option>' +
+        unlockedGames.map((g) => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.title_en)}</option>`).join('');
+      settingSpotlightGameId.value = currentVal || 'auto';
+    }
+
+    if (lockGameSelect) {
+      lockGameSelect.innerHTML = allGamesCatalog
+        .map((g) => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.title_en)}</option>`)
+        .join('');
+    }
   } catch {
     // Ignore
   }
 }
+
+function syncLockFormForSelectedGame() {
+  if (!lockGameSelect) return;
+  const gameId = lockGameSelect.value;
+  const dbLock = gameLocksMap.get(gameId);
+  const jsonGame = allGamesCatalog.find((g) => g.id === gameId);
+  const locked = dbLock ? Boolean(dbLock.is_locked) : Boolean(jsonGame?.is_locked);
+  const reasonAr = dbLock?.lock_message || jsonGame?.lock_message || '';
+  if (lockGameStateSelect) lockGameStateSelect.value = locked ? 'locked' : 'unlocked';
+  if (lockGameReasonAr) lockGameReasonAr.value = reasonAr;
+}
+
+lockGameSelect?.addEventListener('change', syncLockFormForSelectedGame);
+
+async function loadGameLocksManager() {
+  if (!gameLocksList) return;
+  const { data, error } = await supabase
+    .from('game_locks')
+    .select('*')
+    .order('updated_at', { ascending: false });
+
+  if (error) {
+    gameLocksList.innerHTML = `<div class="text-xs font-bold text-red-300">${escapeHtml(error.message)}</div>`;
+    return;
+  }
+
+  gameLocksMap = new Map();
+  const rows = Array.isArray(data) ? data : [];
+  for (const r of rows) {
+    if (r?.game_id) gameLocksMap.set(r.game_id, r);
+  }
+  syncLockFormForSelectedGame();
+
+  if (rows.length === 0) {
+    gameLocksList.innerHTML = '<div class="theme-elevated p-3 text-xs font-bold text-zinc-400">لا توجد سجلات أقفال مخصصة في قاعدة البيانات حالياً.</div>';
+    return;
+  }
+
+  gameLocksList.innerHTML = rows
+    .map((r) => {
+      const gameObj = allGamesCatalog.find((g) => g.id === r.game_id);
+      const title = gameObj?.title_en || r.game_id;
+      return `
+        <div class="theme-elevated p-3 flex items-center justify-between gap-3">
+          <div class="min-w-0 space-y-0.5">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-black text-white truncate" dir="ltr">${escapeHtml(title)}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-black ${
+                r.is_locked
+                  ? 'bg-rose-500/15 text-rose-300 border border-rose-500/35'
+                  : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35'
+              }">${r.is_locked ? '🔒 مقفلة' : '🔓 مفتوحة'}</span>
+            </div>
+            <p class="text-[11px] font-bold text-zinc-400 truncate">${escapeHtml(r.lock_message || '—')}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-edit-lock="${escapeHtml(r.game_id)}" class="btn-ghost px-2.5 py-1 text-xs">تعديل</button>
+            ${
+              r.is_locked
+                ? `<button type="button" data-unlock-game="${escapeHtml(r.game_id)}" class="btn-sky px-2.5 py-1 text-xs">فتح</button>`
+                : ''
+            }
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+
+  gameLocksList.querySelectorAll('button[data-edit-lock]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!lockGameSelect) return;
+      lockGameSelect.value = btn.getAttribute('data-edit-lock') || '';
+      syncLockFormForSelectedGame();
+    });
+  });
+
+  gameLocksList.querySelectorAll('button[data-unlock-game]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const gid = btn.getAttribute('data-unlock-game');
+      if (!gid || !currentAdmin) return;
+      btn.disabled = true;
+      try {
+        const { error: upErr } = await supabase
+          .from('game_locks')
+          .update({
+            is_locked: false,
+            updated_by: currentAdmin.email,
+            updated_at: new Date().toISOString(),
+          })
+          .eq('game_id', gid);
+        if (upErr) throw upErr;
+        setStatus(gameLockStatusMsg, '✓ تم فتح اللعبة بنجاح.', true);
+        await loadGameLocksManager();
+      } catch (err) {
+        setStatus(gameLockStatusMsg, err.message, false);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  });
+}
+
+saveGameLockBtn?.addEventListener('click', async () => {
+  if (!isAdminUser(currentAdmin) || !lockGameSelect) return;
+  const gameId = lockGameSelect.value;
+  if (!gameId) return;
+  const isLocked = lockGameStateSelect?.value === 'locked';
+  const reasonAr = lockGameReasonAr?.value.trim() || 'تم التوقف العمل عنها الي اشعار اخر';
+
+  saveGameLockBtn.disabled = true;
+  setStatus(gameLockStatusMsg, 'جاري الترجمة التلقائية والحفظ...', true);
+  try {
+    const reasonEn = isLocked
+      ? await autoTranslateToEn(reasonAr, 'Work on this localization has been suspended until further notice.')
+      : '';
+    const { error } = await supabase.from('game_locks').upsert(
+      {
+        game_id: gameId,
+        is_locked: isLocked,
+        lock_message: reasonAr,
+        lock_message_en: reasonEn || '',
+        updated_by: currentAdmin.email,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: 'game_id' }
+    );
+    if (error) throw error;
+    setStatus(gameLockStatusMsg, isLocked ? '✓ تم قفل اللعبة وحفظ السبب باللغتين.' : '✓ تم فتح اللعبة بنجاح.', true);
+    await loadGameLocksManager();
+  } catch (err) {
+    setStatus(gameLockStatusMsg, `تعذر الحفظ: ${err.message}`, false);
+  } finally {
+    saveGameLockBtn.disabled = false;
+  }
+});
 
 saveSiteSettingsBtn?.addEventListener('click', async () => {
   if (!isAdminUser(currentAdmin)) return;
@@ -707,6 +861,7 @@ async function init() {
   renderThemeCatalog();
   syncSettingsForm(settings);
   await loadSpotlightGames();
+  await loadGameLocksManager();
   await loadUpcomingGamesList();
 }
 

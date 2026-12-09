@@ -464,6 +464,42 @@
             </label>
           </div>
         </div>
+
+        <!-- Dynamic Game Locks Control -->
+        <div class="pt-5 border-t border-white/[0.08] space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-black text-white">🔒 التحكم الديناميكي بقفل الألعاب وإيقافها</h3>
+              <p class="text-xs text-zinc-400 font-bold">اختر أي لعبة لقفلها أو فتحها فوراً مع ترجمة سبب الإيقاف تلقائياً للإنجليزية.</p>
+            </div>
+            <span id="gameLockStatusMsg" class="text-xs font-extrabold"></span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+            <label class="md:col-span-4 space-y-1.5">
+              <span class="block text-xs font-extrabold text-zinc-300">اختر اللعبة</span>
+              <select id="lockGameSelect" class="ui-select text-sm"></select>
+            </label>
+            <label class="md:col-span-2 space-y-1.5">
+              <span class="block text-xs font-extrabold text-zinc-300">الحالة</span>
+              <select id="lockGameStateSelect" class="ui-select text-sm">
+                <option value="locked">🔒 مقفلة</option>
+                <option value="unlocked">🔓 مفتوحة</option>
+              </select>
+            </label>
+            <label class="md:col-span-4 space-y-1.5">
+              <span class="block text-xs font-extrabold text-zinc-300">سبب الإيقاف (بالعربية)</span>
+              <input id="lockGameReasonAr" type="text" placeholder="مثال: تم التوقف العمل عنها الي اشعار اخر" class="ui-input text-sm" />
+            </label>
+            <div class="md:col-span-2">
+              <button id="saveGameLockBtn" type="button" class="btn-primary w-full py-2.5 text-xs sm:text-sm">💾 حفظ القفل</button>
+            </div>
+          </div>
+
+          <div id="gameLocksList" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="theme-elevated p-3 text-xs font-bold text-zinc-400">جاري تحميل الأقفال...</div>
+          </div>
+        </div>
       </section>
 
       <!-- TAB 9: Security & SEO -->

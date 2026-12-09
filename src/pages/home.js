@@ -3,6 +3,7 @@ import { escapeHtml, initFooter, initShell } from '../ui/layout.js';
 import { supabase } from '../core/supabase.js';
 import { getSiteSettings } from '../core/theme-engine.js';
 import { getSiteLang, t, translateStatus } from '../lib/i18n.js';
+import { applyDynamicGameLocks, fetchGameLocksMap } from '../lib/game-locks.js';
 import { verifyGamesJsonOrBlock } from '../security/shield.js';
 
 const BASE = import.meta.env.BASE_URL;
@@ -523,7 +524,8 @@ async function init() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const rawText = await res.text();
     const data = await verifyGamesJsonOrBlock(rawText);
-    publishedGames = Array.isArray(data.games) ? data.games : [];
+    const locksMap = await fetchGameLocksMap();
+    publishedGames = applyDynamicGameLocks(Array.isArray(data.games) ? data.games : [], locksMap);
 
     let upcomingList = [];
     try {
