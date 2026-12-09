@@ -19,11 +19,6 @@
           ابحث في Steam أو أضف رابط برنامج/أداة ليتمكن المجتمع من التصويت عليه.
         </p>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="translateAllSuggestionsBtn" type="button" class="btn-sky text-xs sm:text-sm" data-i18n="tr_translate_all_sugg">
-          🌐 ترجمة الكل
-        </button>
-      </div>
     </section>
 
     <section id="suggLoginBox" class="hidden bento-card p-6 text-center space-y-4">
@@ -96,7 +91,7 @@
     </section>
 
     <!-- Status Filters -->
-    <section class="bento-card p-3.5 flex flex-wrap items-center gap-2">
+    <section class="bento-card p-3.5 flex flex-wrap items-center justify-between gap-3">
       <div id="suggestionFilterPills" class="inline-flex flex-wrap items-center gap-1.5">
         <button type="button" data-status-filter="all" class="filter-btn active"><span data-i18n="sugg_filter_all">الكل</span> (<span data-count="all">0</span>)</button>
         <button type="button" data-status-filter="قيد التصويت" class="filter-btn"><span data-i18n="sugg_filter_voting">قيد التصويت</span> (<span data-count="قيد التصويت">0</span>)</button>
@@ -105,6 +100,9 @@
         <button type="button" data-status-filter="مكتمل" class="filter-btn"><span data-i18n="sugg_filter_completed">مكتمل</span> (<span data-count="مكتمل">0</span>)</button>
         <button type="button" data-status-filter="مرفوض" class="filter-btn"><span data-i18n="sugg_filter_rejected">مرفوض</span> (<span data-count="مرفوض">0</span>)</button>
       </div>
+      <button id="translateAllSuggestionsBtn" type="button" class="btn-sky text-xs sm:text-sm shrink-0" data-i18n="tr_translate_all_sugg">
+        🌐 ترجمة الاقتراحات والردود
+      </button>
     </section>
 
     <section id="suggestionsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 pb-4">

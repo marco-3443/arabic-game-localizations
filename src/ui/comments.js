@@ -202,24 +202,30 @@ export async function mountGameComments({ container, gameId }) {
     }
   }
 
+  let allCommentsTranslated = false;
   translateAllBtn?.addEventListener('click', async () => {
     const btns = Array.from(listSlot.querySelectorAll('button[data-tr-target]'));
     if (btns.length === 0) return;
     translateAllBtn.disabled = true;
     translateAllBtn.textContent = t('tr_translating');
     try {
+      const wantShow = !allCommentsTranslated;
       await Promise.all(
         btns.map(async (btn) => {
           const targetId = btn.getAttribute('data-tr-target');
           const outEl = listSlot.querySelector(`[data-tr-output="${CSS.escape(targetId)}"]`);
-          if (outEl && outEl.classList.contains('hidden')) {
+          const isShowing = outEl && !outEl.classList.contains('hidden');
+          if (wantShow && !isShowing) {
+            await toggleTranslateBox(btn);
+          } else if (!wantShow && isShowing) {
             await toggleTranslateBox(btn);
           }
         })
       );
+      allCommentsTranslated = wantShow;
     } finally {
       translateAllBtn.disabled = false;
-      translateAllBtn.textContent = t('tr_translate_all_comments');
+      translateAllBtn.textContent = allCommentsTranslated ? t('tr_show_orig_all_comments') : t('tr_translate_all_comments');
     }
   });
 

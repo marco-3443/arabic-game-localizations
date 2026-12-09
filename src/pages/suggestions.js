@@ -550,10 +550,28 @@ suggestionForm.addEventListener('submit', async (e) => {
   }
 });
 
+let allSuggestionsTranslated = false;
 translateAllBtn?.addEventListener('click', async () => {
   const btns = Array.from(suggestionsGrid.querySelectorAll('button[data-translate-sugg]'));
-  for (const b of btns) {
-    await toggleTranslateSuggestion(b);
+  if (btns.length === 0) return;
+  translateAllBtn.disabled = true;
+  translateAllBtn.textContent = t('tr_translating');
+  try {
+    const wantShow = !allSuggestionsTranslated;
+    for (const b of btns) {
+      const id = b.getAttribute('data-translate-sugg');
+      const outEl = suggestionsGrid.querySelector(`[data-sugg-tr-out="${CSS.escape(id)}"]`);
+      const isShowing = outEl && !outEl.classList.contains('hidden');
+      if (wantShow && !isShowing) {
+        await toggleTranslateSuggestion(b);
+      } else if (!wantShow && isShowing) {
+        await toggleTranslateSuggestion(b);
+      }
+    }
+    allSuggestionsTranslated = wantShow;
+  } finally {
+    translateAllBtn.disabled = false;
+    translateAllBtn.textContent = allSuggestionsTranslated ? t('tr_show_orig_all_sugg') : t('tr_translate_all_sugg');
   }
 });
 
