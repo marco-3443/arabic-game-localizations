@@ -1,6 +1,6 @@
 import '../styles/platform.css';
 import { supabase } from '../core/supabase.js';
-import { getSiteLang } from '../lib/i18n.js';
+import { getSiteLang, t } from '../lib/i18n.js';
 import { applyDynamicGameLocks, fetchGameLocksMap } from '../lib/game-locks.js';
 import { escapeHtml, initFooter, initShell } from '../ui/layout.js';
 import { fetchMessagesGrouped } from '../ui/ticket-chat.js';
@@ -109,12 +109,14 @@ async function loadGamesDropdown() {
   const rawGames = applyDynamicGameLocks(Array.isArray(data.games) ? data.games : [], locksMap);
   const games = rawGames.filter((g) => !g.is_locked);
 
-  reportGame.innerHTML = games
-    .map((g) => {
-      gamesMap.set(g.id, g.title_en);
-      return `<option value="${escapeHtml(g.id)}">${escapeHtml(g.title_en)}</option>`;
-    })
-    .join('');
+  reportGame.innerHTML =
+    `<option value="" disabled selected data-i18n="rep_select_game_placeholder">${escapeHtml(t('rep_select_game_placeholder'))}</option>` +
+    games
+      .map((g) => {
+        gamesMap.set(g.id, g.title_en);
+        return `<option value="${escapeHtml(g.id)}">${escapeHtml(g.title_en)}</option>`;
+      })
+      .join('');
 
   const params = new URLSearchParams(window.location.search);
   const preselect = params.get('game');
@@ -201,6 +203,12 @@ reportForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!currentUser) return;
   const isEn = getSiteLang() === 'en';
+  const selectedGameId = reportGame.value;
+  if (!selectedGameId) {
+    showFeedback(t('rep_select_game_required'), true);
+    reportGame.focus();
+    return;
+  }
   if (!shieldCheckRateLimit('submit_report')) {
     showFeedback(isEn ? 'Please wait a moment before submitting another report.' : 'يرجى الانتظار لحظات قبل إرسال بلاغ آخر.', true);
     return;

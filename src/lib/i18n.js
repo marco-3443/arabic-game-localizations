@@ -214,6 +214,8 @@ const DICT = {
     rep_goto_tickets: '💬 متابعة تذاكري',
     rep_issue_title: 'عنوان المشكلة',
     rep_issue_ph: 'مثال: تداخل نص في قائمة الإعدادات',
+    rep_select_game_placeholder: 'اختار اللعبة التي تريد الابلاغ عنها',
+    rep_select_game_required: 'يرجى اختيار اللعبة التي تريد الإبلاغ عنها أولاً.',
     rep_my_reports: '📋 بلاغاتي السابقة',
 
     sugg_search_steam: 'ابحث باسم اللعبة في Steam',
@@ -478,6 +480,8 @@ const DICT = {
     rep_goto_tickets: '💬 My Tickets',
     rep_issue_title: 'Issue Title',
     rep_issue_ph: 'e.g. Text overlap in settings menu',
+    rep_select_game_placeholder: 'Select the game you want to report',
+    rep_select_game_required: 'Please select the game you want to report first.',
     rep_my_reports: '📋 My Previous Reports',
 
     sugg_search_steam: 'Search Game on Steam',
