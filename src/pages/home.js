@@ -169,6 +169,13 @@ function renderHeroSpotlight(games, settings) {
               ${escapeHtml(translateStatus(featured.status || 'مكتمل'))} ${pct}%
             </span>
             ${
+              featured.requires_vr
+                ? `<span class="px-2.5 py-1 rounded-md text-[11px] font-black bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                     🥽 ${escapeHtml(isEn ? featured.vr_badge_en || 'VR Headset Required' : featured.vr_badge || 'تتطلب نظارة VR')}
+                   </span>`
+                : ''
+            }
+            ${
               settings.card_show_date
                 ? `<span class="text-xs font-bold text-zinc-400 ms-auto">${escapeHtml(featured.updated_at || '')}</span>`
                 : ''
@@ -414,6 +421,16 @@ function renderGames() {
       }
 
       const progressPct = Number(game.progress) || 0;
+      const vrBadgeText = game.requires_vr
+        ? isEn
+          ? game.vr_badge_en || 'VR Headset Required'
+          : game.vr_badge || 'تتطلب نظارة VR'
+        : '';
+      const vrNoticeText = game.requires_vr
+        ? isEn
+          ? game.vr_notice_en || '⚠️ Requires a VR headset (not playable on flat screen).'
+          : game.vr_notice || '⚠️ تنبيه: هذه اللعبة تتطلب نظارة واقع افتراضي (VR) ولا تعمل على الشاشة العادية.'
+        : '';
 
       return `
         <a
@@ -428,6 +445,13 @@ function renderGames() {
             <span class="absolute top-2.5 end-2.5 px-2 py-0.5 rounded-md text-[11px] font-black ${badgeCls}">
               ${escapeHtml(badgeText)}
             </span>
+            ${
+              vrBadgeText
+                ? `<span class="absolute bottom-2.5 start-2.5 px-2.5 py-0.5 rounded-md text-[11px] font-black bg-[#1c1608]/95 text-amber-300 border border-amber-500/45">
+                     🥽 ${escapeHtml(vrBadgeText)}
+                   </span>`
+                : ''
+            }
           </div>
 
           <div class="p-4 flex flex-col gap-3 flex-1">
@@ -439,6 +463,14 @@ function renderGames() {
                 ${escapeHtml(genreText)}
               </div>
             </div>
+
+            ${
+              vrNoticeText
+                ? `<div class="rounded-lg bg-amber-500/10 border border-amber-500/35 px-3 py-1.5 text-[11px] sm:text-xs font-extrabold text-amber-200 leading-relaxed">
+                     ${escapeHtml(vrNoticeText)}
+                   </div>`
+                : ''
+            }
 
             ${
               techSummary

@@ -254,6 +254,11 @@ function renderGamePage(game) {
               <span class="text-[var(--accent-secondary)]">${escapeHtml(game.version)}</span>
               ${genreText ? `<span>·</span><span>${escapeHtml(genreText)}</span>` : ''}
               ${workDurationLabel ? `<span>·</span><span class="text-white">⏱️ ${escapeHtml(workDurationLabel)}</span>` : ''}
+              ${
+                game.requires_vr
+                  ? `<span>·</span><span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-black">🥽 ${escapeHtml(isEn ? game.vr_badge_en || 'VR Headset Required' : game.vr_badge || 'تتطلب نظارة VR')}</span>`
+                  : ''
+              }
             </div>
             <h1 dir="ltr" class="text-2xl sm:text-4xl font-black text-white text-start">
               ${escapeHtml(game.title_en)}
@@ -287,9 +292,19 @@ function renderGamePage(game) {
             </div>`
           : `<div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
               <div class="lg:col-span-8 space-y-5">
+                ${
+                  game.requires_vr
+                    ? `<section class="bento-card p-4 sm:p-5 border-amber-500/45 bg-amber-500/10 flex items-center gap-3">
+                         <span class="text-2xl shrink-0" aria-hidden="true">🥽</span>
+                         <p class="text-sm sm:text-base font-black text-amber-200 leading-relaxed">
+                           ${escapeHtml(isEn ? game.vr_notice_en || '⚠️ Notice: This game requires a VR headset and cannot be played on a standard flat screen.' : game.vr_notice || '⚠️ تنبيه: هذه اللعبة تتطلب نظارة واقع افتراضي (VR) ولا تعمل على الشاشة العادية.')}
+                         </p>
+                       </section>`
+                    : ''
+                }
                 <section class="bento-card p-5 sm:p-6 space-y-3">
                   <h2 class="text-lg font-black text-white">📖 ${escapeHtml(t('game_desc_title'))}</h2>
-                  <p class="text-sm sm:text-base text-zinc-200 leading-relaxed">${escapeHtml(descriptionText)}</p>
+                  <p class="text-sm sm:text-base text-zinc-200 leading-relaxed whitespace-pre-line">${escapeHtml(descriptionText)}</p>
                   <div class="rounded-lg bg-[var(--bg-elevated)] border border-white/[0.08] px-4 py-2.5 text-xs sm:text-sm font-extrabold text-[var(--accent-secondary)]">
                     ✨ ${isEn ? 'Professionally localized with AI & full linguistic proofreading and RTL font engineering.' : 'مُعرَّب باحترافية باستخدام الذكاء الاصطناعي مع التدقيق الشامل وضبط الخطوط'}
                   </div>
